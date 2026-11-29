@@ -518,8 +518,8 @@
     "City branch: the ATM is closed for maintenance on Sunday."
    ],
    [
-    "يمكنكم السحب والإيداع في الفرع من ٨ صباحًا إلى ٢ ظهرًا.",
-    "You can withdraw and deposit at the branch from 8 a.m. to 2 p.m."
+    "يمكنكم السحب والإيداع في الفرع من ٨ صباحًا إلى ٢ ظهرًا، عدا الجمعة.",
+    "You can withdraw and deposit at the branch from 8 a.m. to 2 p.m., except Friday."
    ],
    [
     "التحويل بين حسابات الْعُمَلَاء مجانًا.",
@@ -542,8 +542,8 @@
     "Enquiries are on the first floor, and reception is in front of the lift."
    ],
    [
-    "ساعات العمل من الأحد إلى الخميس فقط.",
-    "Opening hours are Sunday to Thursday only."
+    "ساعات العمل من الاثنين إلى السبت، والجمعة حتى ١٢ ظهرًا.",
+    "Opening hours are Monday to Saturday; Friday until noon."
    ],
    [
     "الرقم السري مطلوب عند السحب.",
