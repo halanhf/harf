@@ -12,6 +12,156 @@ vm.runInContext(block("logic"),ctx);
 vm.runInContext(block("data")+";this.D={LETTERS,VOWELS,SHIFTS,PAIRS,COURSE,STAGE_LEVELS,MSA,READINGS,GRAMMAR,NUMBERS};",ctx);
 const L=ctx.module.exports, D=ctx.D;
 const DAY=86400000, now=1e12;
+const easyEnv={S:{settings:{}}};
+vm.createContext(easyEnv);
+vm.runInContext(html.slice(html.indexOf('const EASY_EXCEPTIONS='),html.indexOf('// ===== navigation',html.indexOf('const EASY_EXCEPTIONS='))),easyEnv);
+const easy=s=>easyEnv.easyTr(s), display=(s,id,field)=>easyEnv.displayTr(s,id,field);
+test("easy spelling maps every symbol, capitals, and learner examples",()=>{
+  for(const [a,b] of Object.entries({ā:"aa",ī:"ee",ū:"oo",ē:"ay",ō:"oh",ʿ:"'",ʼ:"'",ʾ:"'",ḥ:"h",ṣ:"s",ḍ:"d",ṭ:"t",ẓ:"dh",Ā:"Aa",Ī:"Ee",Ū:"Oo",Ē:"Ay",Ō:"Oh",Ḥ:"H",Ṣ:"S",Ḍ:"D",Ṭ:"T",Ẓ:"Dh"})) assert.equal(easy(a),b,a);
+  for(const [a,b] of [["ṣabāḥ il-khēr","sabaah il-khayr"],["maʿlēsh","ma'laysh"],["shlōnak","shlohnak"],["ḥayyāk allāh","hayyaak allaah"],["ʿindich","'indich"],["gāʿid","gaa'id"],["ṭilaʿ","tila'"],["miskīn","miskeen"],["mā shāʼ allāh","maa shaa' allaah"],["il-muḥāẓra","il-muhaadhra"],["Ḥiṣṣa","Hissa"]]) assert.equal(easy(a),b,a);
+  assert.equal(easy("kh gh sh th dh ch q ss -"),"kh gh sh th dh ch q ss -");
+  assert.equal(easy("H\u0323is\u0323s\u0323a A\u0304 D\u0323 T\u0323 Z\u0323"),"Hissa Aa D T Dh");
+  assert.equal(easy("Café قُرْآن"),"Café قُرْآن");
+});
+const exactFields=["s1u027.tip","s3u004.tip","s5u060.culture","s5u062.culture","s5u069.goal"];
+test("easy is the read-time default; detailed and explicit exceptions preserve stored spelling",()=>{
+  assert.equal(display("shlōnak"),"shlohnak"); easyEnv.S.settings.trStyle="detailed"; assert.equal(display("shlōnak"),"shlōnak");
+  delete easyEnv.S.settings.trStyle;
+  const exceptions=vm.runInContext("Object.entries(EASY_EXCEPTIONS).flatMap(([id,fields])=>fields.map(field=>id+'.'+field))",easyEnv);
+  assert.deepEqual([...exceptions].sort(),[...exactFields].sort());
+  for(const key of exactFields){ const [id,field]=key.split("."); const unit=D.COURSE.find(u=>u.id===id); assert.ok(unit?.[field]); assert.equal(display(unit[field],id,field),unit[field]); }
+});
+function spellingCollisions(value){
+  const seen=new Map(), collisions=[];
+  for(const raw of (value||"").match(/[\p{L}\p{M}'’-]+/gu)||[]){
+    const token=raw.replace(/^['’-]+|['’-]+$/g,"").normalize("NFC").toLowerCase();
+    if(!token) continue;
+    const key=easy(token), old=seen.get(key);
+    if(old&&old!==token) collisions.push([old,token]);
+    else seen.set(key,token);
+  }
+  return collisions;
+}
+function courseFields(units,check){
+  for(const u of units){
+    for(const f of ["title","goal","tip","grammar","culture","task"]) check(u.id+"."+f,u[f]);
+    for(const [i,row] of u.items.entries()) for(const [f,j] of [["tr",1],["en",2],["note",4]]) check(`${u.id}.items.${i}.${f}`,row[j]);
+    for(const [i,row] of u.dialogue.entries()) for(const [f,j] of [["tr",2],["en",3]]) check(`${u.id}.dialogue.${i}.${f}`,row[j]);
+  }
+}
+function readingFields(readings,check){
+  for(const r of readings){
+    check(r.id+".title",r.title); r.lines.forEach((l,i)=>check(`${r.id}.lines.${i}`,l[1]));
+    r.questions.forEach(([q,options,a],i)=>{
+      const key=`${r.id}.questions.${i}`;
+      check(key+".question",q); check(key+".answer",a); options.forEach((v,j)=>check(key+".options."+j,v));
+      assert.equal(new Set(options.map(easy)).size,options.length,key+" has duplicate Easy answers");
+    });
+  }
+}
+function rowFields(group,rows,columns,check){
+  rows.forEach((row,i)=>columns.forEach(j=>check(`${group}.${i}.${j}`,row[j])));
+}
+function otherFields(check){
+  readingFields(D.READINGS,check);
+  rowFields("msa",D.MSA,[1,2,3],check);
+  rowFields("numbers",D.NUMBERS,[2,3],check);
+  rowFields("letters",D.LETTERS,[2,3,4],check);
+  rowFields("vowels",D.VOWELS,[1,2,4,5],check);
+  rowFields("shifts",D.SHIFTS,[1,2,4,5,6],check);
+  rowFields("ear",D.PAIRS.flat(),[1,2],check);
+  D.GRAMMAR.forEach((g,i)=>{
+    check(`grammar.${i}.title`,g.title); check(`grammar.${i}.note`,g.note);
+    rowFields(`grammar.${i}.rows`,g.rows,[1,2],check);
+  });
+}
+test("collision scanner catches the two throat marks at the ends of tokens",()=>{
+  assert.deepEqual(spellingCollisions("ʿabad ʼabad ʾabad"),[["ʿabad","ʼabad"],["ʿabad","ʾabad"]]);
+  assert.deepEqual(spellingCollisions("samāʿ samāʼ"),[["samāʿ","samāʼ"]]);
+});
+test("all authored pronunciation and explanation fields have only reviewed token collisions",()=>{
+  const allowed=new Set([...exactFields,
+    // greeting and ordinary suffix in one line, with both original words available on tap
+    "s3u085.dialogue.0.tr","s4u013.dialogue.0.tr",
+    // stage 0 supplies plain descriptions and uses glyphs for the sun-letter list
+    "vowels.9.2","vowels.9.4","vowels.14.2","shifts.3.2"]);
+  const found=new Set(), unexpected=[];
+  const check=(key,value)=>{ for(const pair of spellingCollisions(value)){ found.add(key); if(!allowed.has(key)) unexpected.push(key+": "+pair.join(" / ")); } };
+  courseFields(D.COURSE,check); otherFields(check);
+  const dir=path.join(__dirname,"..","content");
+  for(const file of fs.readdirSync(dir,{recursive:true}).filter(f=>f.endsWith(".json"))){
+    const data=JSON.parse(fs.readFileSync(path.join(dir,file),"utf8"));
+    if(/^stage[1-5](?:[\\/]|\.json$)/.test(file)) courseFields(data,check);
+    else if(/^readings(?:[\\/]|\.json$)/.test(file)) readingFields(data,check);
+    else if(/^msa(?:[\\/]|\.json$)/.test(file)) rowFields(file,data,[1,2,3],check);
+  }
+  assert.deepEqual(unexpected,[]); assert.deepEqual([...found].sort(),[...allowed].sort());
+});
+test("sound-teaching wording is flagged for human review",t=>{
+  const flagged=[]; const check=(key,value)=>{
+    if(/\b(?:sun[- ]letters?|heavy|deep|emphatic|long vowels?|hamza|ain)\b/i.test(value||"")) flagged.push(key);
+  };
+  courseFields(D.COURSE,check); otherFields(check);
+  for(const key of ["s1u027.tip","s1u027.items.1.note","vowels.14.2","shifts.3.2","letters.0.4"]) assert.ok(flagged.includes(key),key);
+  t.diagnostic("sound wording review: "+flagged.join(", "));
+});
+test("older settings boot and merge without a new style or timestamp bump",async()=>{
+  const old={updatedAt:1234,settings:{translit:"tap",harakat:"never"},cards:{}};
+  const raw=JSON.stringify(old), t=loadUi({boot:true,saved:{[KEY]:raw}});
+  await tick(); assert.equal(t.S().updatedAt,1234); assert.equal(t.S().settings.trStyle,undefined); assert.equal(t.store.get(KEY),raw);
+  const m=L.mergeProgress(t.serialize(),{updatedAt:1233,settings:{translit:"always"},cards:{}});
+  assert.equal(m.updatedAt,1234); assert.equal(m.settings.translit,"tap"); assert.equal(m.settings.trStyle,undefined); assert.equal(m.settings.trStyleAt,undefined);
+});
+test("a newer copy from the old app preserves an explicit style, and a reset or newer explicit choice wins",()=>{
+  const detailed={updatedAt:10,settings:{trStyle:"detailed",translit:"always"}};
+  const olderApp={updatedAt:20,settings:{translit:"tap"}};
+  for(const [a,b] of [[detailed,olderApp],[olderApp,detailed]]){
+    const m=L.mergeProgress(a,b); assert.equal(m.settings.translit,"tap"); assert.equal(m.settings.trStyle,"detailed"); assert.equal(m.updatedAt,20);
+  }
+  const easyChoice={...olderApp,settings:{trStyle:"easy",translit:"tap"}};
+  assert.equal(L.mergeProgress(detailed,easyChoice).settings.trStyle,"easy");
+  assert.equal(L.mergeProgress(detailed,{...olderApp,resetAt:20,resetDay:"2026-11-25"}).settings.trStyle,undefined);
+  assert.equal(loadUi({saved:{[KEY]:JSON.stringify({...detailed,settings:{trStyle:"unknown"}})}}).S().settings.trStyle,undefined);
+});
+test("the latest explicit spelling choice wins across merge orders and later saves",()=>{
+  const detailed={updatedAt:10,settings:{trStyle:"detailed",trStyleAt:10}};
+  const easy={updatedAt:20,settings:{trStyle:"easy",trStyleAt:20}};
+  const oldApp={updatedAt:30,settings:{translit:"tap"}};
+  assert.equal(L.mergeProgress(L.mergeProgress(detailed,oldApp),easy).settings.trStyle,"easy");
+  for(const [a,b,c] of [[detailed,easy,oldApp],[detailed,oldApp,easy],[easy,detailed,oldApp],[easy,oldApp,detailed],[oldApp,detailed,easy],[oldApp,easy,detailed]]){
+    for(const m of [L.mergeProgress(L.mergeProgress(a,b),c),L.mergeProgress(a,L.mergeProgress(b,c))]){
+      assert.equal(m.settings.trStyle,"easy"); assert.equal(m.settings.trStyleAt,20);
+      assert.equal(m.settings.translit,"tap"); assert.equal(m.updatedAt,30);
+    }
+  }
+  const tied={...detailed,settings:{trStyle:"easy",trStyleAt:10}};
+  assert.equal(L.mergeProgress(detailed,tied).settings.trStyle,L.mergeProgress(tied,detailed).settings.trStyle);
+  const legacy={...detailed,settings:{trStyle:"detailed"}};
+  const t=loadUi({saved:{[KEY]:JSON.stringify(legacy)}}); t.save();
+  assert.ok(t.S().updatedAt>easy.updatedAt); assert.equal(t.serialize().settings.trStyleAt,10);
+  assert.equal(L.mergeProgress(t.serialize(),easy).settings.trStyle,"easy");
+});
+test("a style-only sync redraws without feeding waiting sentence cards or restamping progress",async()=>{
+  const unitsDone=Object.fromEntries(D.COURSE.slice(0,5).map(u=>[u.id,"2026-11-25"]));
+  const old={updatedAt:10,unitsDone,settings:{trStyle:"easy",trStyleAt:10}};
+  const changed={...old,updatedAt:20,settings:{trStyle:"detailed",trStyleAt:20}};
+  const db=fakeDb(), hub=hubWith(saved({}));
+  const tab=loadUi({boot:true,items:true}), account=loadUi({boot:true,items:true});
+  const offline=loadUi({boot:true,items:true,pwa:true,fetch:hub.fetch});
+  for(const t of [tab,account,offline]){ await tick(); t.setS(old); t.calls.length=0; }
+  tab.on.storage({key:KEY,newValue:JSON.stringify(changed)});
+  db.m.set(P+"progress",changed); account.use(db,"u1"); await account.pushRemote();
+  hub.set("progress.json",changed); assert.equal(offline.ghSave(JSON.parse(CFG)).ok,true); await offline.ghSync("manual");
+  for(const t of [tab,account,offline]){
+    assert.ok(t.calls.includes("render"),"style alone redraws the current view");
+    assert.equal(t.S().settings.trStyle,"detailed"); assert.equal(t.S().updatedAt,20);
+    assert.deepEqual(Object.keys(t.S().cards),[],"no sentence cards are fed on a style-only sync");
+  }
+  tab.on.storage({key:KEY,newValue:JSON.stringify({...changed,streak:1,updatedAt:30})});
+  assert.ok(Object.keys(tab.S().cards).some(id=>id.startsWith(D.COURSE[0].id+".s")),"a progress change still feeds sentence cards");
+  assert.ok(tab.S().cards["m.0"],"a progress change still feeds Standard Arabic cards");
+  assert.equal(tab.S().updatedAt,30,"automatic feeding keeps the incoming progress timestamp");
+});
 // the page's own state, sync and boot code, run against fakes (no browser, no network)
 const main=html.match(/<script>\r?\n\(function\(\)\{([\s\S]*?)<\/script>/)[1];
 const cut=(a,b,m=main)=>{ const i=m.indexOf(a), j=b?m.indexOf(b,i):m.lastIndexOf("})();"); assert.ok(i>=0&&j>i,`section ${a} missing`); return m.slice(i,j); };
@@ -37,6 +187,7 @@ function loadUi(o={}){
   else vm.runInContext(block("logic"),env);
   vm.runInContext(cut("// ===== state =====","// ===== items index =====",m)+";this.T={"+EXPOSE+"};",env);
   if(o.dom){ vm.runInContext(cut("const ap=","const arSpan=",main),env); env.rootEl=fakeEl("div"); env.renderMe=()=>{ calls.push("renderMe"); }; }
+  if(o.items){ vm.runInContext(block("data"),env); vm.runInContext(cut("// ===== items index =====","const plannedOf="),env); }
   if(o.boot) vm.runInContext(cut("// ===== boot =====",undefined,m),env);
   const runTimers=()=>{ const all=[...timers.values()]; timers.clear(); all.forEach(x=>x.f()); };
   return Object.assign(env.T,{store,note,on,calls,timers,runTimers,env,fed:()=>calls.filter(c=>c==="msa"||c==="sentences")});
@@ -1056,17 +1207,19 @@ test("harakat: the vowelled form is display-only: no audio, speech, matching or 
 });
 
 // the screens themselves, run against a small fake dom with the audio and checking calls recorded
-function uiEl(tag){ const e={tag,attrs:{},children:[],parent:null,style:{},hidden:false,className:"",
+function uiEl(tag){ const e={tag,tagName:tag.toUpperCase(),attrs:{},children:[],parent:null,style:{},hidden:false,className:"",
   setAttribute(k,v){ e.attrs[k]=String(v); },
   detached:false, get isConnected(){ for(let n=e;n;n=n.parent) if(n.detached) return false; return true; },
   // like the browser: a node is added as it is, anything else (null, undefined, false, a number) becomes a text node of its string form
   append(...k){ for(const c of k){ if(c&&typeof c==="object"){ c.parent=e; c.detached=false; } e.children.push(c&&typeof c==="object"?c:String(c)); } },
   remove(){ if(e.parent) e.parent.children=e.parent.children.filter(x=>x!==e); e.parent=null; e.detached=true; },
+  replaceWith(n){ const p=e.parent; if(!p) return; n.remove(); p.children[p.children.indexOf(e)]=n; n.parent=p; n.detached=false; e.parent=null; e.detached=true; },
   contains(n){ return n===e||e.children.some(c=>c&&typeof c==="object"&&c.contains(n)); },
   classList:{add:c=>{ e.className=(e.className+" "+c).trim(); },remove:c=>{ e.className=e.className.split(/\s+/).filter(x=>x&&x!==c).join(" "); },contains:c=>e.className.split(/\s+/).includes(c)},
   get lastChild(){ return e.children[e.children.length-1]||null; },
+  get firstElementChild(){ return e.children.find(c=>typeof c==="object")||null; },
   querySelectorAll(sel){ const c=sel.slice(1); return walk(e).slice(1).filter(n=>n.className.split(/\s+/).includes(c)); },
-  scrollIntoView(){}, focus(){} };
+  scrollIntoView(){}, focus(){ e.focused=true; } };
   const own={}; e.dataset=new Proxy(own,{get:(o,k)=>k in o?o[k]:e.attrs["data-"+String(k).replace(/[A-Z]/g,c=>"-"+c.toLowerCase())]});
   Object.defineProperty(e,"textContent",{get:()=>e._t||"",set:v=>{ e._t=String(v); e.children.forEach(c=>{ if(c&&typeof c==="object"){ c.parent=null; c.detached=true; } }); e.children=[]; }}); return e; }
 const walk=n=>typeof n==="string"||!n?[]:[n,...n.children.flatMap(walk)];
@@ -1079,23 +1232,27 @@ const MARKS=/[\u064B-\u0652\u0670]/;
 const UNIT={id:"u1",stage:1,title:"Greetings",goal:"g",tip:"t",
   items:[{ar:"هلا",tr:"hala",en:"hi",arv:"هَلَا"},{ar:"شلونك",tr:"shlōnak",en:"how are you",arv:"شْلَوْنَكْ"},{ar:"زين",tr:"zēn",en:"good",arv:"زَيْنْ"},{ar:"مع السلامة",tr:"maʿ is-salāma",en:"bye",arv:"مَعْ السَّلَامَة"}],
   dialogue:[{who:"A",ar:"شلونك",tr:"shlōnak",en:"how are you",arv:"شْلَوْنَكْ"},{who:"B",ar:"زين",tr:"zēn",en:"good",arv:"زَيْنْ"}]};
-function loadScreens({harakat="auto",stage=1,autoplay=true,ui={}}={}){
-  const t=loadUi(ui), env=t.env; t.setS({settings:{harakat,autoplay}}); env.__stage=stage; env.currentStage=()=>env.__stage;
+function loadScreens({harakat="auto",stage=1,autoplay=true,trStyle="detailed",translit="always",ui={}}={}){
+  const t=loadUi(ui), env=t.env; t.setS({settings:{harakat,autoplay,trStyle,translit}}); env.__stage=stage; env.currentStage=()=>env.__stage;
   const spy={say:[],queue:[],auto:[],played:[],widget:[],view:null}; env.document.createElement=uiEl;
-  const rec=name=>text=>{ spy.widget.push([name,text]); return uiEl("span"); };
+  const rec=name=>(text,label)=>{ spy.widget.push([name,text,label]); return uiEl("span"); };
   Object.assign(env,{say(text){ spy.say.push(text); spy.played.push(text); return Promise.resolve(); },sayQueue(parts){ spy.queue.push(parts.map(p=>p.text)); parts.forEach(p=>{ if(p.text) spy.played.push(p.text); }); return Promise.resolve(); },auto:text=>{ spy.auto.push(text); if(t.S().settings.autoplay!==false) spy.played.push(text); },
-    voiceRow:()=>null,playBtn:rec("play"),slowBtn:rec("slow"),shadowBtn:rec("shadow"),recordWidget:rec("record"),speakWidget:rec("speak"),nativeLink:()=>uiEl("span"),shiftChip:()=>null,
-    trLine:tr=>{ const p=uiEl("p"); p.textContent=tr; return p; },icon:()=>uiEl("span"),
-    focusView:()=>{ spy.view={body:uiEl("div"),progress(){},alive:()=>true}; return spy.view; },focusCard(){},announce(){},buzz(){},stopAudio(){},keepAwake(){},
+    voiceRow:()=>null,playBtn:rec("play"),slowBtn:rec("slow"),shadowBtn:rec("shadow"),recordWidget:rec("record"),speakWidget:rec("speak"),nativeLink:()=>uiEl("span"),soundShift:L.soundShift,
+    icon:()=>uiEl("span"),
+    focusView:opts=>{ spy.view={title:opts.title,body:uiEl("div"),progress(){},alive:()=>true}; return spy.view; },announce(){},buzz(){},stopAudio(){},keepAwake(){},
     sched:c=>c,touchDay(){},logActivity(){},addSentenceCards(){},show(){},refresh(){},heatmap:()=>uiEl("div"),forecastBars:()=>uiEl("div"),savedMsg:()=>"",
     STAGE_NAMES:[],stageInfo:()=>({}),shownStreak:()=>0,lessonsDone:()=>0,standalone:()=>false,ghPanel(){},installEvt:null,cleanIn:x=>x,DAY:86400000,SAMPLE:null,micBlocked:false,SR:null,DB:null,GH:null});
   vm.runInContext("var enVoice=null, TTS=null, chatLog=[], generating=false, DICT=null, dictSink=null, dictLang='ar-AE'; let keyHandler=null;",env);
+  vm.runInContext(cut("const EASY_EXCEPTIONS=","// ===== navigation"),env);
   for(const s of [cut("const ap=","const SVG="),cut("let ITEMS={}","function rebuild"),cut("const liveCards=","const lessonsDone"),
-      cut("const harOn=","\n"),cut("const bigAr=","\n"),cut("// the lesson's place is kept","// ===== role-play"),cut("function roleplay(","// ===== review tab"),cut("let talkMode=","// ===== progress"),cut("function startReview","// ===== hands-free"),cut("let curLetter=0","function renderGrammar"),cut("function numbersDrill","// ===== talk"),cut("function audioDrill","// ===== course"),cut("function renderMe","// ===== boot")])
+      cut("const harOn=","\n"),cut("const bigAr=","\n"),cut("const focusCard=","\n"),cut("function showTr(","\n"),
+      cut("function roleplayUnit(","// ===== lesson"),cut("// the lesson's place is kept","// ===== role-play"),cut("function roleplay(","// ===== review tab"),
+      cut("let talkMode=","// ===== progress"),cut("function startReview","// ===== hands-free"),cut("function renderLessons","// ===== talk"),
+      cut("function audioDrill","// ===== course"),cut("function renderMe","// ===== boot")])
     vm.runInContext(s,env);
   const items={}, unitOf={}; UNIT.items.forEach((it,i)=>{ items["u1."+i]=Object.assign({id:"u1."+i,unit:"u1",stage:1},it); unitOf["u1."+i]="u1"; });
   const s0=Object.assign({id:"u1.s0",unit:"u1",stage:"s1",sentence:true},UNIT.items[3]); items["u1.s0"]=s0; unitOf["u1.s0"]="u1";
-  Object.assign(env,{PAIRS:[[["قلب","qalb","heart"],["كلب","kalb","dog"]]],NUMBERS:[["١","واحد","wāhid","one"],["٢","ثنين","thnayn","two"],["٣","ثلاثة","thalātha","three"],["٤","أربعة","arbaʿa","four"]],LETTERS:[]});
+  Object.assign(env,{PAIRS:[[["قلب","qalb","heart"],["كلب","kalb","dog"]]],NUMBERS:[["١","واحد","wāhid","one"],["٢","ثنين","thnayn","two"],["٣","ثلاثة","thalātha","three"],["٤","أربعة","arbaʿa","four"]],LETTERS:D.LETTERS,VOWELS:D.VOWELS,SHIFTS:D.SHIFTS,READINGS:D.READINGS,GRAMMAR:D.GRAMMAR});
   vm.runInContext("this.__set=(i,u,m)=>{ ITEMS=i; UNITS=u; ITEM_UNIT=m; };",env); env.__set(items,[UNIT],unitOf);
   const card=(st,i,r)=>({s:1,k:5,d:1,t:0,r,l:0,st,i});
   return {t,env,spy,items,card,shown:root=>walk(root).filter(n=>n.lang==="ar").map(txt)};
@@ -1129,7 +1286,7 @@ test("harakat on: lesson and role-play screens show the vowelled form, audio and
     assert.deepEqual(o.step2Labels,PLAIN.map(a=>"Hear: "+a)); assert.equal(o.rpALabel,"Hear: شلونك");
     for(const s of [...o.step1Labels,...o.step2Labels,o.rpALabel]) assert.ok(!MARKS.test(s),s);
     // everything handed to audio, recording and speech scoring is the plain text
-    const heard=[...sc.spy.auto,...sc.spy.say,...sc.spy.queue.flat(),...sc.spy.widget.map(w=>w[1])];
+    const heard=[...sc.spy.auto,...sc.spy.say,...sc.spy.queue.flat(),...sc.spy.widget.filter(w=>!["Hear kh","Hear gh"].includes(w[2])).map(w=>w[1])];
     assert.ok(heard.length>=8,"audio and widgets were reached"); for(const h of heard) assert.ok(PLAIN.includes(h),"plain text only: "+h);
   }
 });
@@ -1197,7 +1354,7 @@ test("harakat: Progress shows tricky cards vowelled when marks are on, and the c
   for(const [hk,stage,want] of [["always",4,"شْلَوْنَكْ"],["auto",1,"شْلَوْنَكْ"],["never",1,"شلونك"],["auto",3,"شلونك"]]){
     const sc=loadScreens({harakat:hk,stage}); const me=uiEl("div"); me.id="me"; sc.env.rootEl=me; sc.t.S().cards["u1.1"]=Object.assign(sc.card(-1,3,6),{l:5});
     sc.env.renderMe(); const row=walk(me).find(n=>n.lang==="ar"&&/\bmid\b/.test(n.className)); assert.equal(txt(row),want);
-    assert.deepEqual(sc.spy.widget.filter(w=>w[0]==="play").map(w=>w[1]),["شلونك"]);
+    assert.deepEqual(sc.spy.widget.filter(w=>w[0]==="play"&&!["Hear kh","Hear gh"].includes(w[2])).map(w=>w[1]),["شلونك"]);
   }
   const sc=loadScreens({harakat:"auto",stage:1}); const me=uiEl("div"); me.id="me"; sc.env.rootEl=me; sc.env.renderMe();
   const sel=walk(me).find(n=>n.id==="set-harakat"); assert.ok(sel,"the control is there"); assert.deepEqual(sel.children.map(o=>[o.value,txt(o)]),[["auto","Auto"],["always","Always"],["never","Never"]]);
@@ -1213,6 +1370,198 @@ test("harakat: the memory-aid prompt for a tricky card is built from the plain s
 // native append() prints the text "null" for a null child: lessons, review answers and stories must never show that
 const texts=root=>{ const out=[]; const go=n=>{ if(typeof n==="string") out.push(n); else if(n){ if(n._t) out.push(n._t); n.children.forEach(go); } }; go(root); return out; };
 const junk=root=>texts(root).filter(t=>/^\s*(null|undefined|false|true)\s*$/.test(t));
+const SCHOLARLY=/[āīūēōʿʼʾḥṣḍṭẓ]/iu;
+const exactControls=root=>walk(root).filter(n=>n.className==="tr-control");
+function plainScreen(root){
+  for(const s of texts(root).concat(walk(root).map(n=>n.attrs["aria-label"]||""))) assert.ok(!SCHOLARLY.test(s),s);
+}
+test("pronunciation visibility follows all four settings in both styles on lesson cards and role-play answers",()=>{
+  for(const trStyle of ["easy","detailed"]) for(const [translit,stage,mode] of [
+    ["always",5,"always"],["tap",1,"tap"],["never",1,"never"],["auto",1,"always"],["auto",2,"tap"],["auto",3,"never"]
+  ]){
+    const sc=loadScreens({trStyle,translit,stage}); const {env,spy}=sc;
+    const expected=trStyle==="easy"?"shlohnak":"shlōnak";
+    const check=body=>{
+      const reveal=byText(body,"Show pronunciation");
+      assert.equal(Boolean(reveal),mode==="tap");
+      if(mode==="tap"){ assert.ok(!txt(body).includes(expected)); press(reveal); }
+      assert.equal(txt(body).includes(expected),mode!=="never");
+    };
+    const unit={...UNIT,dialogue:[UNIT.dialogue[0],{...UNIT.dialogue[0],who:"B"}]};
+    env.openLesson(unit); check(spy.view.body);
+    press(byText(spy.view.body,"Learn the phrases →")); press(byText(spy.view.body,"Next →")); check(spy.view.body);
+    env.roleplay(unit); press(byText(spy.view.body,"Your turn →")); press(byText(spy.view.body,"Show the answer")); check(spy.view.body);
+  }
+});
+test("reveal moves focus to the Easy toggle or the detailed text, and exact spelling is a separate native button",()=>{
+  for(const trStyle of ["easy","detailed"]){
+    const sc=loadScreens({trStyle,translit:"tap",autoplay:false});
+    sc.env.openLesson(UNIT); const body=sc.spy.view.body;
+    const arabic=walk(body).find(n=>n.className==="line-play");
+    assert.equal(arabic.tagName,"BUTTON"); press(arabic); assert.deepEqual(sc.spy.say,["شلونك"]);
+    const frozen=JSON.stringify(sc.t.serialize()), reveal=byText(body,"Show pronunciation"); press(reveal);
+    if(trStyle==="detailed"){
+      const line=walk(body).find(n=>n.className==="tr");
+      assert.equal(txt(line),"shlōnak"); assert.ok(line.focused); assert.equal(line.attrs.tabindex,"-1");
+    }else{
+      const [toggle]=exactControls(body);
+      assert.equal(toggle.tagName,"BUTTON"); assert.equal(toggle.type,"button"); assert.ok(toggle.focused);
+      plainScreen(body); assert.match(toggle.attrs["aria-label"],/^shlohnak.*Show exact spelling/);
+      press(toggle); assert.equal(txt(toggle),"shlōnak"); assert.match(toggle.attrs["aria-label"],/^shlōnak.*Show easy spelling/);
+      press(toggle); assert.equal(txt(toggle),"shlohnak"); plainScreen(body);
+    }
+    assert.deepEqual(sc.spy.say,["شلونك"]); assert.equal(JSON.stringify(sc.t.serialize()),frozen);
+  }
+});
+test("review keyboard activation of exact spelling does not reveal or grade the answer, and the spelling is carried into the answer",()=>{
+  const sc=loadScreens({trStyle:"easy",translit:"tap",autoplay:false});
+  const body=reviewOf(sc,"u1.1",sc.card(0,0,0));
+  press(byText(body,"Show pronunciation")); const [toggle]=exactControls(body);
+  vm.runInContext("this.reviewKey=keyHandler",sc.env);
+  sc.env.reviewKey({key:"Enter",target:toggle,preventDefault(){ assert.fail("review took over Enter"); }});
+  press(toggle);
+  assert.equal(txt(toggle),"shlōnak"); assert.ok(byText(body,"Show answer"));
+  press(byText(body,"Show answer")); assert.deepEqual(exactControls(body),[toggle]); assert.equal(txt(toggle),"shlōnak");
+  const never=loadScreens({trStyle:"easy",translit:"never"});
+  const hidden=reviewOf(never,"u1.s0",never.card(-1,3,6)); press(byText(hidden,"Check"));
+  assert.ok(!txt(hidden).includes("salaama")); assert.ok(!byText(hidden,"Show pronunciation"));
+});
+test("review keeps focus on the Detailed pronunciation after Enter reveals the answer",()=>{
+  const sc=loadScreens({trStyle:"detailed",translit:"tap",autoplay:false});
+  const body=reviewOf(sc,"u1.1",sc.card(0,0,0));
+  press(byText(body,"Show pronunciation"));
+  const line=walk(body).find(n=>n.className==="tr"), doc=sc.env.document;
+  assert.ok(line.focused); assert.equal(txt(line),"shlōnak");
+  const remove=line.remove;
+  line.remove=()=>{ remove(); if(doc.activeElement===line) doc.activeElement=null; };
+  line.focus=()=>{ doc.activeElement=line; };
+  line.focus();
+  vm.runInContext("this.reviewKey=keyHandler",sc.env);
+  let handled=false;
+  sc.env.reviewKey({key:"Enter",target:line,preventDefault(){ handled=true; }});
+  assert.ok(handled); assert.ok(walk(body).some(n=>n.className==="grades"));
+  assert.equal(line.parent.hidden,false); assert.ok(doc.activeElement===line,"focus returns to the moved pronunciation line");
+});
+test("Today converts the next lesson and role-play labels, respecting the goal exception",()=>{
+  const sc=loadScreens({trStyle:"easy"}); const unit=D.COURSE.find(u=>u.id==="s1u025"), except=D.COURSE.find(u=>u.id==="s5u069");
+  sc.env.__set(sc.items,[unit],{}); sc.t.S().unitsDone[unit.id]="2026-11-25";
+  sc.env.plan=()=>({reviews:[],allowNew:true}); sc.env.nextUnit=()=>({kind:"unit",unit});
+  const [,,speak]=sc.env.todaySteps(); assert.match(speak.desc,/Sayf's dad's car/);
+  assert.match(sc.env.todaySteps()[1].desc,/Sayf's dad's car/);
+  sc.env.nextUnit=()=>({kind:"unit",unit:except});
+  assert.ok(sc.env.todaySteps()[1].desc.includes(except.goal));
+});
+test("lesson explanations use Easy spelling and hiding pronunciation leaves a usable wrong-answer message",()=>{
+  const sc=loadScreens({trStyle:"easy",translit:"never"});
+  const unit={...UNIT,tip:"Use shlōnak.",grammar:"The vowel ō.",culture:"Say salām.",
+    items:UNIT.items.map((it,i)=>i===0?{...it,ar:"قهوة",tr:"gahwa ḥārra",note:"Say it with ḥalīb."}:it)};
+  sc.env.openLesson(unit); const body=sc.spy.view.body;
+  assert.match(txt(body),/Grammar: The vowel oh.*Tip: Use shlohnak.*Culture: Say salaam/s);
+  press(byText(body,"Learn the phrases →"));
+  assert.match(txt(body),/Say it with haleeb.*Gulf pronunciation differs/s);
+  assert.doesNotMatch(txt(body),/gahwa haarra/); plainScreen(body);
+  for(let k=0;k<3;k++) press(byText(body,"Next →"));
+  press(byText(body,"Quick check →"));
+  const english=walk(body).find(n=>n.className==="en"), item=unit.items.find(it=>it.en===txt(english));
+  press(walk(body).find(n=>n.dataset.ar&&n.dataset.ar!==item.ar));
+  assert.match(txt(body),/Not quite\./); assert.ok(!byText(body,"Show pronunciation")); plainScreen(body);
+});
+test("Stage 0 letters show distinct easy names and reveal their exact sounds only on request",()=>{
+  const sc=loadScreens({trStyle:"easy",translit:"never"}); const sec=uiEl("div");
+  const before=sc.t.S().updatedAt; sc.env.renderSounds(sec); plainScreen(sec);
+  assert.equal(sc.t.serialize().seen.letters,1); assert.equal(sc.t.S().updatedAt,before);
+  const names=walk(sec).filter(n=>n.className==="n").map(txt);
+  assert.equal(names.length,28); assert.equal(new Set(names).size,28);
+  for(const label of ["haa' · deep h","haa' · plain h","taa' · deep t","taa' · plain t"]) assert.ok(names.includes(label),label);
+  assert.ok(txt(sec).includes("Easy spelling key")); assert.ok(txt(sec).includes("لا (laa)"));
+  assert.deepEqual(sc.spy.widget.filter(w=>["Hear kh","Hear gh"].includes(w[2])),[["play","خالي","Hear kh"],["play","غالي","Hear gh"]]);
+  const [toggle]=exactControls(sec); assert.equal(txt(toggle),"alif · aa"); press(toggle); assert.equal(txt(toggle),"alif · ā");
+});
+test("Stage 0 vowels and Gulf shifts explain contrasts that Easy spelling collapses",()=>{
+  const sc=loadScreens({trStyle:"easy",translit:"never"});
+  vm.runInContext('soundTab="vowels"',sc.env);
+  const vowels=uiEl("div"); sc.env.renderSounds(vowels);
+  const key=walk(vowels).find(n=>txt(n).startsWith("Long vowels:")&&n.tag==="p");
+  assert.equal(txt(key),"Long vowels: ā → aa, ī → ee, ū → oo, ē → ay, ō → oh.");
+  key.remove(); plainScreen(vowels);
+  const rows=walk(vowels).filter(n=>n.className==="vowel").map(txt);
+  assert.match(rows[9],/Standard Arabic: a \+ y.*one steady vowel.*bayt.*bayt, with a \+ y/);
+  assert.match(rows[10],/Standard Arabic: a \+ w.*one steady vowel.*yohm.*yawm/);
+  assert.match(rows[14],/sun letters.*ص ض ط ظ.*ish-shams/); assert.doesNotMatch(rows[14],/a \+ w/);
+  vm.runInContext('soundTab="gulf"',sc.env);
+  const gulf=uiEl("div"); sc.env.renderSounds(gulf); plainScreen(gulf);
+  assert.match(txt(gulf),/ay \(a \+ y\).*ay \/ oh \(steady vowels\).*bayt \(a \+ y\).*bayt/);
+  assert.match(txt(gulf),/shlohnak \/ shlohnich.*barooh/);
+  const bayt=byText(gulf,"bayt"); press(bayt); assert.equal(txt(bayt),"bēt");
+});
+test("Stage 0 ear choices and feedback present distinct descriptions without scholarly lettering",()=>{
+  for(const pair of D.PAIRS){
+    const sc=loadScreens({trStyle:"easy"}); sc.env.PAIRS=[pair];
+    vm.runInContext('soundTab="ear"; Math.random=()=>0.9',sc.env);
+    const sec=uiEl("div"); sc.env.renderSounds(sec);
+    const opts=walk(sec).filter(n=>n.dataset.w);
+    assert.equal(opts.length,2);
+    const labels=opts.map(n=>txt(n.children[1])); assert.equal(new Set(labels).size,2);
+    if(pair[0][1]==="ṣayf"){ assert.ok(labels.some(x=>x.includes("deep s"))); assert.ok(labels.some(x=>x.includes("plain s"))); }
+    if(pair[0][1]==="ʿayn"){ assert.ok(labels.some(x=>x.includes("throat sound"))); assert.ok(labels.some(x=>x.includes("short catch"))); }
+    press(opts.find(n=>n.dataset.w===pair[0][0]));
+    assert.match(txt(sec),/That was /); plainScreen(sec);
+  }
+});
+test("numbers convert the introduction, choice captions and feedback and keep audio independent of spelling",()=>{
+  const sc=loadScreens({trStyle:"easy",autoplay:false}); const sec=uiEl("div");
+  sc.env.renderNumbers(sec); plainScreen(sec); assert.match(txt(sec),/khamsata 'ashar/);
+  const tile=walk(sec).find(n=>n.className==="number"), audio=tile.firstElementChild, [exact]=exactControls(tile);
+  assert.equal(audio.tagName,"BUTTON"); assert.notEqual(exact.parent,audio);
+  press(audio); assert.deepEqual(sc.spy.say,["واحد"]); press(exact); assert.equal(txt(exact),"wāhid"); assert.deepEqual(sc.spy.say,["واحد"]);
+  sc.env.NUMBERS[0][2]="arbaʼa"; // the wrong answer and the correct one share an easy caption
+  assert.notEqual(sc.env.NUMBERS[0][2],sc.env.NUMBERS[3][2]);
+  assert.equal(easy(sc.env.NUMBERS[0][2]),easy(sc.env.NUMBERS[3][2]));
+  vm.runInContext("Math.random=()=>0.9",sc.env); sc.env.numbersDrill();
+  const body=sc.spy.view.body; assert.match(txt(body),/arba'a/);
+  const one=walk(body).find(n=>n.dataset.k==="one"), four=walk(body).find(n=>n.dataset.k==="four");
+  press(one);
+  assert.match(txt(body),/It's four arba'a/); plainScreen(body);
+  assert.ok(one.classList.contains("wrong")); assert.ok(four.classList.contains("right"));
+});
+test("number drill pronunciation controls reveal and toggle choice spelling before grading",()=>{
+  for(const translit of ["tap","always","never"]){
+    const sc=loadScreens({trStyle:"easy",translit,autoplay:false});
+    vm.runInContext("Math.random=()=>0.9",sc.env); sc.env.numbersDrill();
+    const body=sc.spy.view.body, four=walk(body).find(n=>n.dataset.k==="four");
+    if(translit==="never") assert.doesNotMatch(txt(body),/Show pronunciation|arba'a/);
+    else{
+      if(translit==="tap"){
+        assert.doesNotMatch(txt(body),/arba'a/);
+        press(byText(four.parent,"Show pronunciation"));
+      }
+      const exact=byText(four.parent,"arba'a");
+      assert.ok(exact); assert.ok(!four.contains(exact));
+      press(exact); assert.equal(txt(exact),"arbaʿa");
+      press(exact); assert.equal(txt(exact),"arba'a");
+      assert.ok(!byText(body,"Next"),"pronunciation controls do not submit an answer");
+    }
+    press(four); assert.match(txt(body),/Yes: four/); assert.ok(byText(body,"Next"));
+  }
+});
+test("authored readings convert titles, English and question text while retaining the raw answer identity",()=>{
+  const sc=loadScreens({trStyle:"easy",stage:5}), sec=uiEl("div"); sc.env.renderReading(sec);
+  assert.match(txt(sec),/Children's Qur'an competition/); plainScreen(sec);
+  const reading=D.READINGS.find(r=>r.id==="r4-15"); sc.env.openReading(reading);
+  const body=sc.spy.view.body; assert.match(sc.spy.view.title,/Qur'an/);
+  press(byText(body,"Show all English")); assert.match(txt(body),/whole Qur'an/); plainScreen(body);
+  const mosque=D.READINGS.find(r=>r.id==="r3-09"); sc.env.openReading(mosque);
+  const quiz=sc.spy.view.body; press(byText(quiz,"Questions →")); press(byText(quiz,mosque.questions[0][2]));
+  press(byText(quiz,"Next")); assert.match(txt(quiz),/How many rak'as/);
+  const r={...mosque,questions:[["What did they say?",["Shlōnak","Shlohnak"],"Shlōnak"],["And then?",["Shlōnak","Shlohnak"],"Shlōnak"]]};
+  sc.env.openReading(r); const answer=sc.spy.view.body; press(byText(answer,"Questions →"));
+  const choices=()=>walk(answer).filter(n=>n.dataset.o);
+  assert.deepEqual(choices().map(txt),["Shlohnak","Shlohnak"]);
+  press(choices().find(n=>n.dataset.o==="Shlohnak")); assert.match(txt(answer),/Answer: Shlohnak/); plainScreen(answer);
+  press(byText(answer,"Next"));
+  press(choices().find(n=>n.dataset.o==="Shlōnak")); assert.match(txt(answer),/Right/);
+  press(byText(answer,"Next")); assert.match(txt(answer),/1 of 2 right/);
+});
 const gulfRow=gulf=>({id:"m.0",unit:"msa",stage:"msa",msaTrack:true,ar:"ماء",tr:"maa",en:"water",gulf});
 const msaAnswer=gulf=>{ const sc=loadScreens({harakat:"never",stage:3}); sc.items["m.0"]=gulfRow(gulf); return reviewOf(sc,"m.0",sc.card(0,0,0)); };
 test("a lesson without grammar or culture shows no stray null text, and still shows title, tip and dialogue",()=>{
@@ -1229,7 +1578,7 @@ test("a lesson with grammar and culture shows the Grammar chip and the Culture n
 test("a fuṣḥā review answer shows no null text, whatever the gulf field holds",()=>{
   for(const g of ["","  ","G?","M x","nonsense"]){ const body=msaAnswer(g); assert.deepEqual(junk(body),[],JSON.stringify(g)); assert.ok(!texts(body).some(t=>/^Gulf speech/.test(t))); assert.ok(texts(body).includes("water")); }
   assert.ok(texts(msaAnswer("G=")).includes("Gulf speech uses this word too."));
-  assert.ok(texts(msaAnswer("G~ maay")).includes("Gulf speech says it: maay"));
+  assert.ok(walk(msaAnswer("G~ maay")).some(n=>n.className==="msa"&&txt(n)==="Gulf speech says it: maay"));
   const m=msaAnswer("M مي maay"); assert.deepEqual(junk(m),[]); assert.ok(texts(m).includes("Gulf speech uses ")&&texts(m).includes("maay")&&texts(m).includes(" instead."),texts(m).join("|"));
 });
 test("the AI story shows no null text for a plain story and the fuṣḥā chip only for a fuṣḥā one",async()=>{
@@ -1238,8 +1587,98 @@ test("the AI story shows no null text for a plain story and the fuṣḥā chip 
     sc.env.SAMPLE={json:async()=>({title:"The market",lines:[{ar:"هلا",tr:"hala",en:"hi"}],question:{q:"Who?",options:["a","b","c"],answer:"a"},new_words:[]})};
     const sec=uiEl("div"); sc.env.renderStory(sec); press(byText(sec,"Write me a story")); await tick();
     const all=texts(sec); assert.ok(all.includes("The market"),all.join("|")); assert.deepEqual(junk(sec),[]);
-    assert.equal(all.some(t=>/^Fuṣḥā story/.test(t)),chip);
+    assert.equal(all.some(t=>/^Standard Arabic story/.test(t)),chip);
   }
+});
+test("Talk converts replies, hints, corrections and word labels without changing the learner message or saved word",async()=>{
+  const sc=loadScreens({trStyle:"easy"}), sec=talkOf(sc), asked=[];
+  const word={ar:"سلام",tr:"salām",en:"the greeting salām"};
+  sc.env.SAMPLE={json:async prompt=>{ asked.push(prompt); return {arabic:"هلا",translit:"Ḥayyāk",english:"The greeting salām.",
+    hint:"Check shlōnak.",correction:"Use shlōnich.",new_words:[word]}; }};
+  sc.env.renderTalk(); plainScreen(sec);
+  const input=byId(sec,"chat-input"); input.value="I typed ḥayyāk";
+  await walk(sec).find(n=>n.tag==="form").onsubmit({preventDefault(){}});
+  assert.match(asked[0],/Learner: I typed ḥayyāk/); assert.match(asked[0],/Accept Easy spelling/);
+  const messages=walk(sec).filter(n=>n.className==="msg ");
+  assert.ok(txt(sec).includes("I typed ḥayyāk"));
+  const reply=messages.at(-1);
+  assert.match(txt(reply),/Hayyaak.*the greeting salaam/is); assert.match(txt(reply),/Check shlohnak/);
+  press(byText(reply,"Show the Gulf version")); assert.match(txt(reply),/Use shlohnich/); plainScreen(reply);
+  press(byText(reply,"+ سلام (the greeting salaam)"));
+  assert.equal(sc.t.serialize().custom[0].tr,word.tr); assert.equal(sc.t.serialize().custom[0].en,word.en);
+});
+test("Make a sentence displays Easy prompts and feedback and submits the original question and answer to AI",async()=>{
+  const sc=loadScreens({trStyle:"easy"}), sec=talkOf(sc), asked=[];
+  const q={english:"Greet Ḥamad.",hint:"Start with salām."};
+  const r={verdict:"close",hint:"Check ḥayyāk.",best:{ar:"حياك",tr:"ḥayyāk"},explanation:"Try ḥayyāk with a long ā."};
+  sc.env.SAMPLE={json:async prompt=>{ asked.push(prompt); return asked.length===1?q:r; }};
+  sc.env.renderPractice(sec); await tick();
+  assert.match(txt(sec),/Greet Hamad.*Start with salaam/s); plainScreen(sec);
+  const input=byId(sec,"practice-input"); input.value="ḥayyaak";
+  press(byText(sec,"Check")); await tick();
+  assert.match(asked[1],/translate: "Greet Ḥamad\.". They wrote: "ḥayyaak"/);
+  assert.match(asked[1],/Accept Easy spelling/); assert.match(txt(sec),/Close\. Check hayyaak/);
+  press(byText(sec,"Show the answer")); assert.match(txt(sec),/Try hayyaak with a long aa/); plainScreen(sec);
+  press(byText(sec,"+ Add to my cards"));
+  assert.equal(sc.t.serialize().custom[0].tr,r.best.tr); assert.equal(sc.t.serialize().custom[0].en,q.english);
+});
+test("the AI story converts all learner-facing prose and grades the original answer",async()=>{
+  const sc=loadScreens({trStyle:"easy",stage:3}), sec=talkOf(sc); vm.runInContext("Math.random=()=>0.1",sc.env);
+  sc.env.SAMPLE={json:async()=>({title:"Ḥamad",lines:[{ar:"سلام",tr:"salām",en:"He says salām."}],
+    question:{q:"Who said salām?",options:["Ḥamad","Sēf","Sayf"],answer:"Sēf"},new_words:[{ar:"سلام",tr:"salām",en:"the greeting salām"}]})};
+  sc.env.renderStory(sec); press(byText(sec,"Write me a story")); await tick();
+  assert.match(txt(sec),/Hamad.*Standard Arabic story.*salaam/s);
+  press(byText(sec,"English")); assert.match(txt(sec),/He says salaam\.?.*Who said salaam/s);
+  assert.ok(byText(sec,"Hamad")); assert.equal(easy("Sēf"),easy("Sayf"));
+  press(byText(sec,"Sayf")); assert.match(txt(sec),/Answer: Sēf/); plainScreen(walk(sec).find(n=>n.className==="panel dialogue"));
+  press(byText(sec,"+ سلام (the greeting salaam)")); assert.equal(sc.t.serialize().custom[0].tr,"salām");
+});
+test("AI story quiz distinguishes colliding Easy labels and grades each original choice",async()=>{
+  const sc=loadScreens({trStyle:"easy"}), sec=talkOf(sc);
+  sc.env.SAMPLE={json:async()=>({lines:[],question:{q:"Who?",options:["Sēf","Sayf","Ḥamad","Sayf"],answer:"Sēf"}})};
+  sc.env.renderStory(sec); press(byText(sec,"Write me a story")); await tick();
+  const choices=()=>walk(sec).find(n=>n.className==="options").children.map(txt);
+  assert.deepEqual(choices(),["Sēf","Sayf","Hamad"]);
+  press(byText(sec,"Sayf")); assert.match(txt(sec),/Answer: Sēf/); assert.ok(byText(sec,"Sayf").classList.contains("wrong"));
+  press(byText(sec,"Another story")); await tick();
+  press(byText(sec,"Sēf")); assert.match(txt(sec),/Right/); assert.ok(byText(sec,"Sēf").classList.contains("right"));
+});
+test("Progress converts the memory hook and example while sending the saved transliteration to AI",async()=>{
+  const sc=loadScreens({trStyle:"easy"}), me=uiEl("div"), asked=[]; me.id="me"; sc.env.rootEl=me; sc.env.DIALECT="Gulf Arabic";
+  sc.env.SAMPLE={json:async q=>{ asked.push(q); return {hook:"Imagine shlōnak.",example_ar:"شلونك",example_tr:"shlōnak",example_en:"The word shlōnak."}; }};
+  sc.t.S().cards["u1.1"]={...sc.card(-1,3,6),l:5}; sc.env.renderMe();
+  assert.match(txt(me),/Standard Arabic words in rotation.*shlohnak/s); plainScreen(me);
+  press(byText(me,"Help me remember")); await tick();
+  assert.match(asked[0],/\(shlōnak\)/); assert.match(txt(me),/Imagine shlohnak.*The word shlohnak/s); plainScreen(me);
+  assert.equal(exactControls(me).length,2);
+  const style=byId(me,"set-tr-style"), before=sc.t.S().updatedAt; style.value="detailed"; style.onchange();
+  assert.equal(sc.t.serialize().settings.trStyle,"detailed"); assert.ok(sc.t.S().updatedAt>before);
+  const chosenAt=sc.t.serialize().settings.trStyleAt; assert.ok(chosenAt>0&&chosenAt<=sc.t.S().updatedAt);
+  assert.ok(byId(me,"set-tr-style").focused); assert.match(txt(me),/shlōnak/);
+  const visibility=byId(me,"set-translit"); visibility.value="never"; visibility.onchange();
+  assert.equal(sc.t.serialize().settings.trStyleAt,chosenAt);
+  assert.ok(byId(me,"set-translit").focused); assert.doesNotMatch(txt(me),/shlōnak/);
+});
+test("review displays a saved custom word and both Standard Arabic row variants through the pronunciation setting",()=>{
+  for(const [gulf,expected] of [["G~ shlōnak","shlohnak"],["M الحين il-ḥīn","il-heen"]]){
+    const sc=loadScreens({trStyle:"easy"});
+    sc.items["m.0"]={...gulfRow(gulf),tr:"ṣifr",en:"zero, ṣifr"};
+    const body=reviewOf(sc,"m.0",sc.card(0,0,0)); press(byText(body,"Show answer"));
+    assert.ok(byText(body,expected)); assert.match(txt(body),/sifr.*zero, sifr/s); plainScreen(body);
+  }
+  const sc=loadScreens({trStyle:"easy",translit:"tap"});
+  sc.env.addCustom({ar:"حياك",tr:"ḥayyāk",en:"welcome"});
+  const [word]=sc.t.S().custom, body=reviewOf(sc,word.id,sc.card(0,0,0));
+  press(byText(body,"Show answer")); assert.doesNotMatch(txt(body),/hayyaak/);
+  press(byText(body,"Show pronunciation")); assert.ok(byText(body,"hayyaak")); plainScreen(body);
+  assert.equal(sc.t.serialize().custom[0].tr,"ḥayyāk");
+});
+test("grammar and hands-free drill use Easy spelling and keep exact spelling on a separate action",()=>{
+  const sc=loadScreens({trStyle:"easy"}), sec=uiEl("div");
+  sc.env.renderGrammar(sec); plainScreen(sec); assert.match(txt(sec),/Verbs with a long aa/); assert.ok(exactControls(sec).length>0);
+  sc.t.S().cards["u1.1"]=sc.card(-1,3,6); sc.env.audioDrill();
+  const [toggle]=exactControls(sc.spy.view.body); assert.equal(txt(toggle),"shlohnak");
+  press(toggle); assert.equal(txt(toggle),"shlōnak");
 });
 test("guard: no screen the harness can reach shows a bare null or undefined",async()=>{
   const sc=loadScreens({harakat:"always",stage:3}); const {env,spy}=sc, seen=[];
