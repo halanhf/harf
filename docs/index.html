@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fDBLnztpyR5NDmjSr0nNw9Wrr4mxPSs/pGQt3hRhm/Q=' 'sha256-CJdIYHg7TdI/3ieH8L1BNGEmMvWw6W25m4xxO48oRj8=' 'sha256-q00GjqwdN6MIZqGrPBSJw8qgcPL1IB7nbaAUko25hTQ=' 'sha256-T63KiZZ78DiMGTQWdb1yvejhlZvhAO/JeJUl+M7Lzbk=' 'sha256-+XgoAk8AU6081FeaHuZvBob5vrUBLkeo2lkksYJKAIk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fDBLnztpyR5NDmjSr0nNw9Wrr4mxPSs/pGQt3hRhm/Q=' 'sha256-CJdIYHg7TdI/3ieH8L1BNGEmMvWw6W25m4xxO48oRj8=' 'sha256-H7Q+J5k1RGr0M3lYq+fs7JS0IngzYVHQ9h+vuyl+yUg=' 'sha256-9zmNCyzNsvMiqmpQs/c73s3CHhBPNMbSCK9Zg72l+Wo=' 'sha256-+XgoAk8AU6081FeaHuZvBob5vrUBLkeo2lkksYJKAIk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Harf Gulf Arabic</title>
 <meta name="description" content="Learn to speak Gulf Arabic from zero.">
@@ -79,6 +79,7 @@ p{margin:0}
 .lede{color:var(--muted);max-width:62ch;margin-bottom:14px}
 .ar{font-family:var(--ar);direction:rtl;unicode-bidi:isolate}
 .tr{color:var(--muted);font-style:normal;letter-spacing:.01em}
+.tr-control{border:0;padding:0;background:none;color:inherit;font:inherit;letter-spacing:inherit;cursor:pointer}
 .tag{font-size:13px;color:var(--muted)}
 .stack{display:grid;gap:12px}
 .row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
@@ -173,6 +174,7 @@ button.say{background:none;border:0;color:var(--ink);cursor:pointer;padding:0 8p
 .options .btn.wrong{border-color:var(--bad);background:color-mix(in srgb,var(--bad) 12%,var(--card))}
 .options .btn.right::after{content:"✓";color:var(--good);font-weight:600}
 .options .btn.wrong::after{content:"✗";color:var(--bad);font-weight:600}
+.number-option > .btn{width:100%}
 .mode{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:var(--muted)}
 .built{direction:rtl;min-height:60px;justify-content:center;border-bottom:2px solid var(--line);width:100%;padding-bottom:8px}
 .built:empty::before{content:"Tap the words in order. Arabic starts on the right →";direction:ltr;font-size:14px;color:var(--muted);align-self:center}
@@ -238,8 +240,9 @@ details.grp>summary .tag{margin-left:auto}
 .gtable td .ar{font-size:24px}
 .gtable td:last-child{text-align:right;width:44px}
 .numgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px}
-.numgrid button{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;text-align:left;border:1px solid var(--line);border-radius:var(--r);background:var(--card);color:var(--ink);padding:8px 10px;cursor:pointer;font:inherit}
-.numgrid .d{font:400 26px/1.3 var(--ar);grid-row:span 2;min-width:44px;text-align:center}
+.numgrid .number{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:8px 10px}
+.numgrid .number-play{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;align-items:center;text-align:left;width:100%;border:0;background:none;color:var(--ink);padding:0;cursor:pointer;font:inherit}
+.numgrid .d{font:400 26px/1.3 var(--ar);min-width:44px;text-align:center}
 .numgrid .ar{font-size:20px}
 /* talk */
 .chat{display:grid;gap:10px;margin-bottom:12px}
@@ -2181,6 +2184,13 @@ function afterReset(o,R,RD,behind){
   if(behind){ o.seen={}; o.talks=0; }
   return o;
 }
+function spellingChoice(o){
+  const {trStyle,trStyleAt}=o.settings||{};
+  if(trStyle!=="easy"&&trStyle!=="detailed") return null;
+  // a legacy explicit choice gets its save time once
+  const at=Number.isFinite(trStyleAt)&&trStyleAt>=0?trStyleAt:Math.max(0,Number.isFinite(o.updatedAt)?o.updatedAt:0);
+  return {trStyle,trStyleAt:at};
+}
 // combine two saved copies of progress (packed form) so no device's work is lost: each card keeps its most recent
 // review, finished lessons and added words are unioned, and day counters come from whichever copy saw the later day
 function mergeProgress(a,b){
@@ -2194,6 +2204,13 @@ function mergeProgress(a,b){
   a=afterReset(a,cut,RD,(a.resetAt||0)<R); b=afterReset(b,cut,RD,(b.resetAt||0)<R);
   const aNew=(a.updatedAt||0)>=(b.updatedAt||0), newer=aNew?a:b, older=aNew?b:a;
   const out=Object.assign({},older,newer);
+  // only explicit choices from this reset count; simultaneous choices agree on easy
+  const [choice]=[a,b].filter(o=>(o.resetAt||0)===R).map(spellingChoice).filter(Boolean)
+    .sort((x,y)=>y.trStyleAt-x.trStyleAt||Number(y.trStyle==="easy")-Number(x.trStyle==="easy"));
+  if(choice||out.settings?.trStyle!==undefined||out.settings?.trStyleAt!==undefined){
+    const {trStyle,trStyleAt,...settings}=out.settings||{};
+    out.settings={...settings,...choice};
+  }
   const keys=(x,y)=>new Set([...Object.keys(x||{}),...Object.keys(y||{})]);
   const lastReview=c=>!Array.isArray(c)?-1:c.length===8?c[5]:c[3]-Math.round(c[1]*1440);
   // a card nobody has graded since it was added (as a feed, a finished lesson or "add my own word" makes it) has exactly 1 rep, and any grade adds one: it never replaces a graded copy, whatever the clocks say
@@ -2425,6 +2442,8 @@ function hydrate(raw){ const o=clone(raw); const b=blank(); const s=Object.assig
   const st=s.settings, r=+st.retention; st.retention=r>=0.7&&r<=0.99?r:0.9; st.newPerDay=+st.newPerDay===2?2:1; st.autoplay=st.autoplay!==false;
   if(!["auto","always","tap","never"].includes(st.translit)) st.translit="auto"; if(!["auto","always","never"].includes(st.harakat)) st.harakat="auto"; if(!["","m","f"].includes(st.gender)) st.gender=""; if(!["auto","device","claude"].includes(st.voice)) st.voice="auto";
   for(const f of ["streak","freezes","reviewsToday","newToday","talks","resetAt","updatedAt"]) s[f]=isFinite(+s[f])?+s[f]:0;
+  const choice=spellingChoice(s);
+  if(choice) st.trStyleAt=choice.trStyleAt; else{ delete st.trStyle; delete st.trStyleAt; }
   for(const f of ["lastDay","freezeUsed","msaDay","resetDay"]) if(typeof s[f]!=="string") s[f]="";
   s.custom=Array.isArray(s.custom)?s.custom.filter(c=>c&&typeof c.id==="string"&&/^c[0-9a-z]+$/.test(c.id)&&typeof c.ar==="string"&&c.ar).map(c=>({id:c.id,ar:c.ar.slice(0,80),tr:String(c.tr||"").slice(0,80),en:String(c.en||"").slice(0,80)})):[];
   const cards={}; for(const [k,a] of Object.entries(o.cards&&typeof o.cards==="object"?o.cards:{})) if(validCard(a)) cards[k]=unpackCard(a);
@@ -2456,7 +2475,8 @@ const holdCheck=()=>{ if(undoHold&&!undoHold.open()){ undoHold=null; heldSince=0
 const holdLeft=now=>{ holdCheck(); return undoHold?holdWait(now,undoHold.at,heldSince||now):0; };
 const pushStarts=()=>{ sentFrom=saveSeq; heldSince=0; };
 function timerPush(){ const w=holdLeft(Date.now()); if(w>0) saveTimer=setTimeout(timerPush,w); else pushRemote(); }
-function save(){ S.updatedAt=stamp("updatedAt",S.updatedAt); saveSeq++; persistLocal(); holdCheck(); if(undoHold&&!heldSince) heldSince=Date.now(); if(GH){ ghDirty=true; ghSync("save"); } if(synced){ clearTimeout(saveTimer); saveTimer=setTimeout(timerPush,undoHold?Math.max(0,Math.min(1500,heldSince+30000-Date.now())):1500); } } // while an undo is open it never lands after the 30 s cap
+function save(){ S.updatedAt=stamp("updatedAt",S.updatedAt); saveSeq++; queueSave(); }
+function queueSave(){ persistLocal(); holdCheck(); if(undoHold&&!heldSince) heldSince=Date.now(); if(GH){ ghDirty=true; ghSync("save"); } if(synced){ clearTimeout(saveTimer); saveTimer=setTimeout(timerPush,undoHold?Math.max(0,Math.min(1500,heldSince+30000-Date.now())):1500); } } // while an undo is open it never lands after the 30 s cap
 const progressRef=()=>DB.doc(`data/users/${UID}/progress`);
 const shardRef=n=>DB.doc(`data/users/${UID}/cards_${n}`);
 // what this browser last read or wrote for each card group, so unchanged groups aren't fetched or rewritten
@@ -2474,8 +2494,7 @@ async function readRemote(){
 // a group counts as read only once all of them arrived and were merged, so a failed fetch can't let a later write overwrite what was never merged
 async function pullRemote(){
   const r=await readRemote(); if(!r) return;
-  const changed=applyMerged(mergeProgress(serialize(),r.data)); Object.assign(shardStamp,r.seen);
-  if(changed) afterRemoteChange();
+  receiveMerged(mergeProgress(serialize(),r.data)); Object.assign(shardStamp,r.seen);
 }
 // card groups first, then the main document that points at them, so a reader never follows a stamp to an unwritten group
 async function writeRemote(){
@@ -2487,7 +2506,14 @@ async function writeRemote(){
   meta.shards=stamps; await progressRef().set(meta);
 }
 const sig=s=>{ let t=0; for(const c of Object.values(s.cards)) t+=c.t; return [Object.keys(s.cards).length,t,Object.keys(s.unitsDone).length,s.streak,s.lastDay,s.custom.length,Object.values(s.suspended).filter(v=>v>0).length,Object.keys(s.stageOpen||{}).join()].join("|"); };
-function applyMerged(merged){ const before=sig(S); const gen=S.gen; S=hydrate(merged); S.gen=gen; persistLocal(); return sig(S)!==before; }
+const pronunciationSig=s=>[s.settings.trStyle||"easy",s.settings.translit].join("|");
+function applyMerged(merged,persist=true){ S=hydrate(merged); if(persist) persistLocal(); }
+function receiveMerged(merged,persist){
+  const before=sig(S), pronunciation=pronunciationSig(S);
+  applyMerged(merged,persist);
+  if(sig(S)!==before) afterRemoteChange();
+  else if(pronunciationSig(S)!==pronunciation&&!busy) RENDER[currentTab]();
+}
 function pushRemote(opts){
   clearTimeout(saveTimer); if(!synced||!DB) return Promise.resolve();
   if(pushing){ if(opts&&opts.replace) replaceNext=true; else pushAgain=true; return pushing; }
@@ -2528,7 +2554,7 @@ async function setupSync(){
 addEventListener("storage",e=>{
   if(e.key===KEY+"-gh"){ ghCancel(); ghLoad(); if(!GH) ghForget(); else{ ghMem={sha:{},body:{}}; ghHalted=false; ghDirty=true; } if(!busy) RENDER[currentTab](); return; }
   if(e.key!==KEY||!e.newValue) return;
-  try{ const before=sig(S), gen=S.gen; S=hydrate(mergeProgress(serialize(),cleanIn(JSON.parse(e.newValue)))); S.gen=gen; if(sig(S)!==before) afterRemoteChange(); }catch(x){} });
+  try{ receiveMerged(mergeProgress(serialize(),cleanIn(JSON.parse(e.newValue))),false); }catch(x){} });
 document.addEventListener("visibilitychange",()=>{ const q=synced?pushRemote():null; const p=ghSync(document.visibilityState==="hidden"?"hide":"show"); if(document.visibilityState==="visible") dayTurn(q||p); });
 addEventListener("pagehide",()=>{ if(synced) pushRemote(); ghSync("hide"); });
 addEventListener("online",()=>{ ghSync("online"); });
@@ -2594,7 +2620,7 @@ function ghSync(trigger,opts){
     try{
       if(GH===cfg&&mine){
         const end=Date.now();
-        if(r.merged){ const changed=applyMerged(mergeProgress(serialize(),r.merged)); ghMem=r.mem; if(changed) afterRemoteChange(); }
+        if(r.merged){ receiveMerged(mergeProgress(serialize(),r.merged)); ghMem=r.mem; }
         ghSt=ghAfter(ghSt,r.kind,end); ghHalted=r.kind==="auth"||r.kind==="repo"; if(r.kind!=="ok") ghDirty=true;
         if(ghHalted){ ghRaised=true; setSync("error",ghLine(true,ghSt,end)+".",GH_TAIL[r.kind]); } else if(ghRaised){ ghRaised=false; setSync("local","This browser only"); }
         ghNote();
@@ -2672,13 +2698,13 @@ function addSentenceCards(unitId,limit){
   for(const it of Object.values(ITEMS)) if(it.sentence&&it.unit===unitId&&!S.cards[it.id]&&n<limit){ S.cards[it.id]=Object.assign(gradedCard(it.id,{},2,now),{d:now+DAY}); n++; }
   return n;
 }
-function feedSentences(){ let n=0; for(const u of UNITS) if(S.unitsDone[u.id]&&n<6) n+=addSentenceCards(u.id,6-n); if(n) save(); }
+function feedSentences(){ let n=0; for(const u of UNITS) if(S.unitsDone[u.id]&&n<6) n+=addSentenceCards(u.id,6-n); if(n) queueSave(); }
 const lessonsDone=()=>Object.keys(S.unitsDone).filter(k=>k!=="sounds"&&S.unitsDone[k]).length;
 function feedMsa(){
   if(lessonsDone()<5) return; const t=today(); if(S.msaDay===t) return;
   let added=0; const now=Date.now();
   for(let i=0;i<MSA.length&&added<3;i++){ const id="m."+i; if(!S.cards[id]){ S.cards[id]=Object.assign(gradedCard(id,{},2,now),{d:now}); added++; } }
-  S.msaDay=t; save();
+  S.msaDay=t; queueSave();
 }
 const unitsOfStage=n=>UNITS.filter(u=>u.stage===n);
 function stageInfo(n){ const us=unitsOfStage(n); const ids=Object.values(ITEMS).filter(it=>it.stage===n).map(it=>it.id); return stageStatus(us.map(u=>u.id),ids,S); }
@@ -2880,12 +2906,36 @@ function nativeLink(it){
   const href=words.length<=2?`https://forvo.com/word/${encodeURIComponent(words.join(" "))}/#ar`:`https://www.youtube.com/results?search_query=${encodeURIComponent(normalizeArabic(it.ar)+" خليجي")}`;
   return el("a",{className:"btn small ghost",href,target:"_blank",rel:"noopener",textContent:words.length<=2?"Hear native speakers ↗":"Find native audio ↗"});
 }
-function trLine(tr,force){
-  const mode=force&&showTr()!=="never"?force:showTr(); if(mode==="never"||!tr) return null;
-  if(mode==="tap"){ const b=el("button",{className:"btn ghost small",type:"button",textContent:"Show pronunciation"}); b.onclick=()=>b.replaceWith(el("p",{className:"tr",textContent:tr})); return b; }
-  return el("p",{className:"tr",textContent:tr});
+const EASY_EXCEPTIONS={"s1u027":["tip"],"s3u004":["tip"],"s5u060":["culture"],"s5u062":["culture"],"s5u069":["goal"]};
+function easyTr(s){ return String(s??"").replace(/(?:[aeiou]\u0304|[hsdtz]\u0323)/gi,c=>c.normalize("NFC"))
+  .replace(/[āīūēōʿʼʾḥṣḍṭẓĀĪŪĒŌḤṢḌṬẒ]/g,c=>({ā:"aa",ī:"ee",ū:"oo",ē:"ay",ō:"oh",ʿ:"'",ʼ:"'",ʾ:"'",ḥ:"h",ṣ:"s",ḍ:"d",ṭ:"t",ẓ:"dh",Ā:"Aa",Ī:"Ee",Ū:"Oo",Ē:"Ay",Ō:"Oh",Ḥ:"H",Ṣ:"S",Ḍ:"D",Ṭ:"T",Ẓ:"Dh"})[c]); }
+function displayTr(s,unit,field){ return S.settings.trStyle==="detailed"||(Object.hasOwn(EASY_EXCEPTIONS,unit)&&EASY_EXCEPTIONS[unit].includes(field))?String(s??""):easyTr(s); }
+function earChoiceLabel(w){
+  const sounds={ṣayf:"deep s",sayf:"plain s",ṭīn:"deep t",tīn:"plain t",ḥāl:"deep h",hāl:"plain h",ʿayn:"throat sound",ayn:"short catch",ẓill:"deep dh",dhull:"plain dh",ḍārr:"deep d",dār:"plain d"};
+  return displayTr(w[1])+" · "+displayTr(w[2])+(S.settings.trStyle!=="detailed"&&sounds[w[1]]?" · "+sounds[w[1]]:"");
 }
-function shiftChip(it){ const s=soundShift(it.ar,it.tr); return s.length?el("p",{},el("span",{className:"chip",textContent:"Gulf: "+it.tr+" · the voice reads it the standard way"})):null; }
+function trText(tr,tag="p"){
+  tr=String(tr??"");
+  const easy=displayTr(tr);
+  if(easy===tr) return el(tag,{className:"tr",textContent:easy});
+  const b=el("button",{className:"tr-control",type:"button"}); let exact=false;
+  const draw=()=>{ const text=exact?tr:easy; b.textContent=text;
+    b.setAttribute("aria-label",text+(exact?". Exact spelling. Show easy spelling.":". Easy spelling. Show exact spelling.")); };
+  b.onclick=()=>{ exact=!exact; draw(); }; draw();
+  return el(tag,{className:"tr"},b);
+}
+function trLine(tr,force,tag="p"){
+  const mode=showTr(); if(mode==="never"||!tr) return null;
+  const line=trText(tr,tag);
+  if((force||mode)!=="tap") return line;
+  const b=el("button",{className:"btn ghost small",type:"button",textContent:"Show pronunciation"});
+  b.onclick=()=>{ b.replaceWith(line); const control=line.firstElementChild;
+    if(control) control.focus({preventScroll:true}); else focusCard(line); };
+  return b;
+}
+function pronunciationKey(){ return el("details",{className:"more"},el("summary",{textContent:"Easy spelling key"}),el("p",{className:"tag",textContent:"Easy spelling is an approximation. aa, ee and oo are long; ay sounds like day, oh like go. Hold doubled letters. th is as in think; dh as in this. kh is like loch; gh is voiced in the same place, like a French r. ' marks a throat sound or a short catch: listen to the audio. h, s, d, t and dh can be deeper, heavy sounds: listen. In Easy spelling, tap a pronunciation line for the exact spelling. The phone voice may say some Gulf words the Standard Arabic way (q instead of g, k instead of ch, j instead of y); trust the spelling for those."}),
+  el("div",{className:"row"},playBtn("خالي","Hear kh"),playBtn("غالي","Hear gh"))); }
+function shiftChip(it){ const s=soundShift(it.ar,it.tr); return s.length?el("p",{},el("span",{className:"chip",textContent:"Gulf pronunciation differs from the phone voice"})):null; }
 
 // ===== navigation, focus mode =====
 const TABS=[["today","Today"],["review","Review"],["course","Course"],["talk","Talk"],["me","Progress"]];
@@ -2971,12 +3021,12 @@ function todaySteps(){
   if(cap){ L.desc=S.settings.newPerDay>1?"Today's new lessons are done.":"Today's new lesson is done. More tomorrow: spacing beats cramming."; L.done=true; }
   else if(!p.allowNew){ L.desc=`Paused: ${p.backlog} reviews are waiting. Clear them first so nothing slips.`; }
   else if(nu.kind==="sounds"){ L.title="Sounds and script"; L.desc="Stage 0: letters, vowel marks and Gulf sounds, then a short listening test (about 15 min)"; L.avail=true; L.run=()=>show("course","sounds"); }
-  else if(nu.kind==="unit"){ L.desc=`${nu.unit.title}: ${nu.unit.goal} (about 10 min)`; L.avail=true; L.run=()=>openLesson(nu.unit,()=>show("today")); }
+  else if(nu.kind==="unit"){ L.desc=`${displayTr(nu.unit.title)}: ${displayTr(nu.unit.goal,nu.unit.id,"goal")} (about 10 min)`; L.avail=true; L.run=()=>openLesson(nu.unit,()=>show("today")); }
   else if(nu.kind==="generate"){ L.avail=!!SAMPLE; L.desc=SAMPLE?`A topic you choose: written for you at your level`:"Next lessons are written for you in the claude.ai version"; L.run=()=>generateUnit(nu.stage,nu.topic,u=>openLesson(u,()=>show("today"))); }
   else L.desc="Keep reviewing: this stage completes once 80% of its phrases stick for a week.";
   steps.push(L);
   const rp=roleplayUnit();
-  steps.push({key:"speak",title:"Speak",desc:rp?`Act out “${rp.title}”. You answer as B.`:"Unlocks after your first lesson",avail:!!rp&&!done.speak,done:!!done.speak,run:()=>roleplay(rp,()=>{ markDone("speak"); show("today"); })});
+  steps.push({key:"speak",title:"Speak",desc:rp?`Act out “${displayTr(rp.title)}”. You answer as B.`:"Unlocks after your first lesson",avail:!!rp&&!done.speak,done:!!done.speak,run:()=>roleplay(rp,()=>{ markDone("speak"); show("today"); })});
   if(SAMPLE&&rp) steps.push({key:"talk",title:"Story or chat",desc:"A short story at your level, or a conversation",avail:!done.talk,done:!!done.talk,run:()=>{ markDone("talk"); show("talk"); }});
   return steps;
 }
@@ -3020,7 +3070,7 @@ function readResume(u){ let p; try{ const v=localStorage.getItem(RESUME); if(v==
   return p.step===3?{step:3,k:p.k,order:p.order.slice(),q:p.q,right:p.right,missed:p.missed.slice()}:{step:2,k:p.k,order:[],q:0,right:0,missed:[]}; }
 function openLesson(u,onDone){
   let started=false;
-  const f=focusView({title:u.title,confirm:()=>started,onClose:()=>show(currentTab)}); const body=f.body;
+  const f=focusView({title:displayTr(u.title),confirm:()=>started,onClose:()=>show(currentTab)}); const body=f.body;
   const steps=u.items.length*2+1;
   const stepper=n=>el("div",{className:"stepper","aria-label":"Lesson steps"},["Listen","Phrases","Check"].map((t,i)=>el("span",{className:i===n?"on":i<n?"did":"",textContent:(i<n?"✓ ":"")+t})));
   // 1. understandable input: listen and work out the meaning before reading the translation
@@ -3031,7 +3081,7 @@ function openLesson(u,onDone){
       const end=()=>btn.classList.remove("playing");
       if(shadow) sayQueue([{text:l.ar,rate:0.6},{pause:2200},{text:l.ar},{pause:1800},{text:l.ar}]).then(end); else say(l.ar,slow?0.55:0.85).then(end); };
     const dl=el("div",{className:"dialogue panel"});
-    u.dialogue.forEach(l=>{ const en=el("p",{className:"en",textContent:l.en,hidden:true}); ens.push(en);
+    u.dialogue.forEach(l=>{ const en=el("p",{className:"en",textContent:displayTr(l.en),hidden:true}); ens.push(en);
       const b=el("button",{className:"line-play",type:"button","aria-label":`Play line: ${l.ar}`,onclick:()=>playLine(l,b)},arSpan(shownAr(l,hv)),icon("play")); lines.push(b);
       dl.append(el("div",{className:"line"+(l.who==="B"?" b":"")},el("span",{className:"who"+(l.who==="B"?" b":""),textContent:l.who,"aria-hidden":"true"}),el("div",{className:"txt"},b,trLine(l.tr),en))); });
     const playAll=el("button",{className:"btn primary",type:"button"},icon("play"),el("span",{textContent:"Play the conversation"}));
@@ -3039,10 +3089,10 @@ function openLesson(u,onDone){
       sayQueue(parts,{onPart:(i,p)=>{ lines.forEach(x=>x.classList.remove("playing")); if(p.text) lines[p.i].classList.add("playing"); },onDone:()=>lines.forEach(x=>x.classList.remove("playing"))}); };
     const tog=(t,get,set)=>{ const b=el("button",{className:"btn small",type:"button","aria-pressed":"false",textContent:t}); b.onclick=()=>{ set(!get()); b.setAttribute("aria-pressed",String(get())); }; return b; };
     const reveal=el("button",{className:"btn small",type:"button",textContent:"Reveal English"}); reveal.onclick=()=>{ ens.forEach(e=>e.hidden=false); reveal.remove(); };
-    ap(body,stepper(0),el("h2",{className:"title",textContent:u.title}),u.grammar?el("p",{},el("span",{className:"chip next",textContent:"Grammar: "+u.grammar})):null,
-      el("p",{className:"lede",textContent:"Listen first and work out what's happening. Tap any line to hear it again. Then reveal the English and check."}),
-      el("div",{className:"row"},playAll,tog("Slow",()=>slow,v=>slow=v),tog("Shadow",()=>shadow,v=>shadow=v),reveal),dl,el("p",{className:"notice",textContent:"Tip: "+u.tip}),
-      u.culture?el("p",{className:"notice",textContent:"Culture: "+u.culture}):null,
+    ap(body,stepper(0),el("h2",{className:"title",textContent:displayTr(u.title)}),u.grammar?el("p",{},el("span",{className:"chip next",textContent:"Grammar: "+displayTr(u.grammar,u.id,"grammar")})):null,
+      el("p",{className:"lede",textContent:"Listen first and work out what's happening. Tap the Arabic to hear it again. Then reveal the English and check."}),
+      el("div",{className:"row"},playAll,tog("Slow",()=>slow,v=>slow=v),tog("Shadow",()=>shadow,v=>shadow=v),reveal),dl,el("p",{className:"notice",textContent:"Tip: "+displayTr(u.tip,u.id,"tip")}),
+      u.culture?el("p",{className:"notice",textContent:"Culture: "+displayTr(u.culture,u.id,"culture")}):null,
       el("div",{className:"actions page"},el("button",{className:"btn primary wide",type:"button",textContent:"Learn the phrases →",onclick:()=>step2(0)})));
   };
   // 2. the new phrases, one at a time: hear, say, move on
@@ -3053,12 +3103,12 @@ function openLesson(u,onDone){
       const more=el("details",{className:"more"},el("summary",{textContent:"More practice"}),el("div",{className:"row"},shadowBtn(it.ar),recordWidget(it.ar)));
       const card=el("div",{className:"stage"},el("p",{className:"mode",textContent:`New phrase ${k+1} of ${u.items.length}`+(it.receptive?" · to understand":"")}),bigAr(it.ar,undefined,shownAr(it,hv)),
         el("div",{className:"row center"},slowBtn(it.ar),nativeLink(it)),
-        el("p",{className:"tr",textContent:it.tr}),el("p",{className:"en",textContent:it.en}),
-        it.msa&&normalizeArabic(it.msa)!==normalizeArabic(it.ar)?el("p",{className:"msa"},"In fuṣḥā: ",arSpan(it.msa)):null,
-        it.note?el("p",{className:"tag",textContent:it.note}):null, shiftChip(it),
+        trLine(it.tr),el("p",{className:"en",textContent:displayTr(it.en)}),
+        it.msa&&normalizeArabic(it.msa)!==normalizeArabic(it.ar)?el("p",{className:"msa"},"In Standard Arabic: ",arSpan(it.msa)):null,
+        it.note?el("p",{className:"tag",textContent:displayTr(it.note)}):null, shiftChip(it),
         speakWidget(it.ar), more,
         el("div",{className:"actions"},el("button",{className:"btn primary wide",type:"button",textContent:k<u.items.length-1?"Next →":"Quick check →",onclick:()=>{ k++; k<u.items.length?showItem():step3(); }})));
-      body.append(stepper(1),card); focusCard(card); auto(it.ar);
+      body.append(stepper(1),card); if(k===0) body.append(pronunciationKey()); focusCard(card); auto(it.ar);
     };
     showItem();
   };
@@ -3074,11 +3124,12 @@ function openLesson(u,onDone){
       opts.forEach(o=>box.append(el("button",{className:"btn",type:"button",lang:"ar",onclick:e=>{
         if(box.dataset.done) return; box.dataset.done="1"; const ok=o===it.ar; if(ok) right++; else missed.add(order[q]);
         [...box.children].forEach(b=>{ if(b.dataset.ar===it.ar) b.classList.add("right"); else if(b===e.currentTarget) b.classList.add("wrong"); });
-        fb.className="feedback "+(ok?"ok":"no"); fb.textContent=ok?"Yes":"It's "+it.tr; auto(it.ar); buzz(ok?10:[30,40,30]);
+        fb.className="feedback "+(ok?"ok":"no"); const pronunciation=ok?null:trLine(it.tr,undefined,"span");
+        fb.textContent=ok?"Yes":pronunciation&&showTr()==="always"?"It's ":"Not quite. "; ap(fb,pronunciation); auto(it.ar); buzz(ok?10:[30,40,30]);
         acts.append(el("button",{className:"btn primary wide",type:"button",textContent:"Next",onclick:go}));
         if(ok) setTimeout(go,1100);
       },"data-ar":o},arSpan(shownAr(u.items.find(x=>x.ar===o)||{ar:o},hv)))));
-      const card=el("div",{className:"stage"},el("p",{className:"mode",textContent:`Check ${q+1} of ${order.length}`}),el("p",{className:"en",textContent:it.en}),box,fb,acts);
+      const card=el("div",{className:"stage"},el("p",{className:"mode",textContent:`Check ${q+1} of ${order.length}`}),el("p",{className:"en",textContent:displayTr(it.en)}),box,fb,acts);
       body.append(stepper(2),card); focusCard(card);
     };
     const finish=()=>{
@@ -3088,7 +3139,7 @@ function openLesson(u,onDone){
       addSentenceCards(u.id,99); logActivity(u.items.length); save(); flush(); refresh(); f.progress(steps,steps);
       body.append(el("div",{className:"stage"},el("p",{className:"mode",textContent:"Lesson done"}),el("p",{className:"en",textContent:`${right} of ${u.items.length} right`}),
         el("p",{className:"tag",textContent:first?"These phrases are now in your reviews: missed ones come back in a minute, the rest in ten minutes, then at growing gaps. The dialogue lines arrive tomorrow as sentences to build.":"Good refresher. Your review schedule for these phrases hasn't changed."}),
-        u.task?el("div",{className:"notice",style:"text-align:left"},el("b",{textContent:"This week, out in the real world: "}),u.task,el("p",{className:"tag",style:"margin-top:6px",textContent:"Optional, and not part of today's 30 minutes. Real Gulf listening and talking is what takes you past what a course can."})):null,
+        u.task?el("div",{className:"notice",style:"text-align:left"},el("b",{textContent:"This week, out in the real world: "}),displayTr(u.task,u.id,"task"),el("p",{className:"tag",style:"margin-top:6px",textContent:"Optional, and not part of today's 30 minutes. Real Gulf listening and talking is what takes you past what a course can."})):null,
         el("div",{className:"actions"},el("button",{className:"btn primary wide",type:"button",textContent:"Continue",onclick:onDone||(()=>show(currentTab))}))));
       announce("Lesson done");
     };
@@ -3105,7 +3156,7 @@ function openLesson(u,onDone){
 
 // ===== role-play: you are B =====
 function roleplay(u,onDone){
-  let k=0; const f=focusView({title:"Role-play · "+u.title,confirm:()=>k>0,onClose:()=>show(currentTab)}); const body=f.body;
+  let k=0; const f=focusView({title:"Role-play · "+displayTr(u.title),confirm:()=>k>0,onClose:()=>show(currentTab)}); const body=f.body;
   const step=()=>{
     if(!f.alive()) return; body.textContent=""; f.progress(k,u.dialogue.length);
     if(k>=u.dialogue.length){ touchDay(); S.rp[u.id]=today(); logActivity(1); save(); flush();
@@ -3115,11 +3166,11 @@ function roleplay(u,onDone){
     if(l.who==="A"){ const card=el("div",{className:"stage"},el("p",{className:"mode",textContent:"They say"}),bigAr(l.ar,"mid",shownAr(l,hv)),trLine(l.tr),el("div",{className:"row center"},slowBtn(l.ar),shadowBtn(l.ar)),
         el("div",{className:"actions"},el("button",{className:"btn primary wide",type:"button",textContent:"Your turn →",onclick:()=>{ k++; step(); }})));
       body.append(card); focusCard(card); auto(l.ar); return; }
-    const ans=el("div",{className:"stack",hidden:true,style:"justify-items:center;width:100%"},bigAr(l.ar,"mid",shownAr(l,hv)),el("p",{className:"tr",textContent:l.tr}),el("div",{className:"row center"},slowBtn(l.ar),shadowBtn(l.ar)),recordWidget(l.ar));
+    const ans=el("div",{className:"stack",hidden:true,style:"justify-items:center;width:100%"},bigAr(l.ar,"mid",shownAr(l,hv)),trLine(l.tr),el("div",{className:"row center"},slowBtn(l.ar),shadowBtn(l.ar)),recordWidget(l.ar));
     const acts=el("div",{className:"actions"});
     const showAns=el("button",{className:"btn wide",type:"button",textContent:"Show the answer",onclick:()=>{ ans.hidden=false; showAns.remove(); auto(l.ar); }});
     acts.append(showAns,el("button",{className:"btn primary wide",type:"button",textContent:"Next →",onclick:()=>{ k++; step(); }}));
-    const card=el("div",{className:"stage"},el("p",{className:"mode",textContent:"You say (in Gulf Arabic)"}),el("p",{className:"en",textContent:l.en}),speakWidget(l.ar),ans,acts);
+    const card=el("div",{className:"stage"},el("p",{className:"mode",textContent:"You say (in Gulf Arabic)"}),el("p",{className:"en",textContent:displayTr(l.en)}),speakWidget(l.ar),ans,acts);
     body.append(card); focusCard(card);
   };
   step();
@@ -3190,9 +3241,10 @@ function startReview(onDone){
     const ans=el("div",{className:"stack",hidden:true,style:"justify-items:center;width:100%"});
     const acts=el("div",{className:"actions"});
     const labels={recognize:"What does it mean?",listen:"Listen: what does it mean?",produce:"Say it in Gulf Arabic",build:"Build the sentence"};
-    stage.append(el("p",{className:"mode",textContent:(it.msaTrack?"Fuṣḥā · ":"")+labels[mode]}));
+    stage.append(el("p",{className:"mode",textContent:(it.msaTrack?"Standard Arabic · ":"")+labels[mode]}));
     let suggest=-1;
-    const trTap=mode==="recognize"?trLine(it.tr,"tap"):null;
+    const hint=mode==="recognize"?trLine(it.tr,"tap"):null;
+    const trTap=hint?el("div",{},hint):null;
     if(mode==="recognize") ap(stage,bigAr(it.ar,undefined,shownAr(it,hv)),trTap);
     else if(mode==="listen"){ ap(stage,el("div",{className:"row center"},playBtn(it.ar,"Play",{vary:true}),slowBtn(it.ar))); setTimeout(()=>{ if(f.alive()&&stage.isConnected) auto(it.ar,{vary:true}); },150); }
     else if(mode==="build"){
@@ -3206,17 +3258,18 @@ function startReview(onDone){
       check.onclick=()=>{ const got=[...built.children]; stage.dataset.checked="1";
         let ok=got.length===target.length; got.forEach((b,i)=>{ const r=normalizeArabic(b.textContent)===normalizeArabic(target[i]||""); b.classList.add(r?"right":"wrong"); if(!r) ok=false; });
         built.classList.add(ok?"ok":"no"); fb.className="feedback "+(ok?"ok":"no"); fb.textContent=ok?"Right":"Not quite. Compare with the answer."; suggest=ok?2:0; buzz(ok?10:[30,40,30]); reveal(); };
-      ap(stage,el("p",{className:"en",textContent:it.en}),built,bank,fb); acts.append(check);
+      ap(stage,el("p",{className:"en",textContent:displayTr(it.en)}),built,bank,fb); acts.append(check);
     }
-    else ap(stage,el("p",{className:"en",textContent:it.en}),it.note?el("p",{className:"tag",textContent:it.note}):null,speakWidget(it.ar));
-    if(mode!=="recognize") ans.append(el("div",{className:"big",lang:"ar",textContent:shownAr(it,hv)}),el("p",{className:"tr",textContent:it.tr}));
-    else ans.append(el("p",{className:"tr",textContent:it.tr}));
-    if(mode!=="produce") ans.append(el("p",{className:"en",textContent:it.en}));
-    if(it.msa&&normalizeArabic(it.msa)!==normalizeArabic(it.ar)) ans.append(el("p",{className:"msa"},"In fuṣḥā: ",arSpan(it.msa)));
+    else ap(stage,el("p",{className:"en",textContent:displayTr(it.en)}),it.note?el("p",{className:"tag",textContent:displayTr(it.note)}):null,speakWidget(it.ar));
+    if(mode!=="recognize") ans.append(el("div",{className:"big",lang:"ar",textContent:shownAr(it,hv)}));
+    const answerTr=trLine(it.tr); ap(ans,answerTr);
+    if(mode!=="produce") ans.append(el("p",{className:"en",textContent:displayTr(it.en)}));
+    if(it.msa&&normalizeArabic(it.msa)!==normalizeArabic(it.ar)) ans.append(el("p",{className:"msa"},"In Standard Arabic: ",arSpan(it.msa)));
     // gulf column: "G=" same word in gulf speech, "G~ gahwa" said differently, "M الحين il-ḥīn" gulf uses another word
     if(it.gulf){ const g=String(it.gulf).trim(); const m=/^M\s+(\S+(?:\s+[\u0600-\u06FF]\S*)*)\s+(.+)$/.exec(g);
-      ap(ans,g==="G="?el("p",{className:"msa",textContent:"Gulf speech uses this word too."}):g.startsWith("G~")?el("p",{className:"msa",textContent:"Gulf speech says it: "+g.slice(2).trim()}):m?el("p",{className:"msa"},"Gulf speech uses ",arSpan(m[1])," ",el("span",{className:"tr",textContent:m[2]})," instead."):null); }
-    if(it.note&&mode!=="produce") ans.append(el("p",{className:"tag",textContent:it.note}));
+      const variant=g.startsWith("G~")?trLine(g.slice(2).trim(),undefined,"span"):null;
+      ap(ans,g==="G="?el("p",{className:"msa",textContent:"Gulf speech uses this word too."}):variant?el("p",{className:"msa"},"Gulf speech says it: ",variant):m?el("p",{className:"msa"},"Gulf speech uses ",arSpan(m[1])," ",trLine(m[2],undefined,"span")," instead."):null); }
+    if(it.note&&mode!=="produce") ans.append(el("p",{className:"tag",textContent:displayTr(it.note)}));
     ap(ans,shiftChip(it),el("div",{className:"row center"},mode==="produce"||mode==="build"?[playBtn(it.ar),slowBtn(it.ar)]:null,!it.sentence&&!it.msaTrack?nativeLink(it):null),
       isLeech(card)?el("p",{},el("span",{className:"chip",textContent:"Tricky card: get a memory aid in Progress"})):null,
       el("details",{className:"more"},el("summary",{textContent:"Problem with this card?"}),el("div",{className:"row"},el("button",{className:"btn small ghost",type:"button",textContent:"Hide it from reviews",onclick:()=>{ S.suspended[id]=Date.now(); save(); next(); }}),it.unit==="custom"?delBtn(id):null)));
@@ -3227,10 +3280,16 @@ function startReview(onDone){
       snap.stamp=saveSeq+1; undoHold={at:Date.now(),open:()=>undo===snap&&sentFrom<snap.stamp&&f.alive()&&!!S.cards[id]&&JSON.stringify(packCard(S.cards[id]))===snap.after}; // uploads wait a few seconds so this can still be taken back
       save(); if(onDone) S.session.done.review=1; next(); };
     const gr=el("div",{className:"grades",role:"group","aria-label":"How well did you know it?"});
-    const reveal=()=>{ if(!ans.hidden) return; ans.hidden=false; acts.textContent=""; if(trTap&&trTap.tagName==="BUTTON") trTap.remove(); const now=Date.now();
+    const reveal=()=>{ if(!ans.hidden) return; ans.hidden=false; acts.textContent="";
+      const opened=trTap?.firstElementChild, focused=document.activeElement;
+      const restoreFocus=focused&&opened?.contains(focused);
+      if(answerTr&&opened?.classList.contains("tr")) answerTr.replaceWith(opened);
+      if(trTap) trTap.remove();
+      const now=Date.now();
       [["Forgot",0],["Hard",1],["Got it",2],["Easy",3]].forEach(([lab,g])=>{ const nx=sched(card,g,now);
         gr.append(el("button",{className:"btn"+(g===(suggest>=0?suggest:2)?" primary":""),type:"button",onclick:()=>grade(g)},el("span",{},lab,el("kbd",{textContent:String(g+1)})),el("small",{textContent:whenLabel(nx.st<0?nx.i*DAY:nx.d-now)}))); });
       acts.append(gr); if(mode!=="listen"&&mode!=="build") auto(it.ar);
+      if(restoreFocus&&focused.isConnected) focused.focus({preventScroll:true});
       try{ ans.scrollIntoView({block:"nearest"}); }catch(e){} }; // on a short screen (phone on its side) the answer would sit under the grade buttons
     if(mode!=="build") acts.append(el("button",{className:"btn primary wide",type:"button",textContent:"Show answer",onclick:reveal}));
     stage.append(ans,acts); focusCard(stage);
@@ -3255,11 +3314,12 @@ function audioDrill(){
     if(!f.alive()) return; f.progress(i,pick.length);
     if(i>=pick.length){ now_.textContent=""; ap(now_,el("p",{className:"en",textContent:"Drill done"}),el("div",{className:"actions"},el("button",{className:"btn primary wide",type:"button",textContent:"Again",onclick:audioDrill}))); return; }
     const it=ITEMS[pick[i++]]; now_.textContent="";
-    const ar=el("div",{className:"big",lang:"ar",textContent:shownAr(it,harOn()),style:"visibility:hidden"}); const tr=el("p",{className:"tr",textContent:it.tr,style:"visibility:hidden"});
-    ap(now_,el("p",{className:"mode",textContent:`${i} of ${pick.length}`}),el("p",{className:"en",textContent:it.en}),ar,tr,el("div",{className:"actions"},el("button",{className:"btn wide",type:"button",textContent:"Stop",onclick:()=>{ stopAudio(); show("review"); }})));
+    const ar=el("div",{className:"big",lang:"ar",textContent:shownAr(it,harOn()),style:"visibility:hidden"});
+    const line=trLine(it.tr), tr=line?el("div",{style:"visibility:hidden"},line):null;
+    ap(now_,el("p",{className:"mode",textContent:`${i} of ${pick.length}`}),el("p",{className:"en",textContent:displayTr(it.en)}),ar,tr,el("div",{className:"actions"},el("button",{className:"btn wide",type:"button",textContent:"Stop",onclick:()=>{ stopAudio(); show("review"); }})));
     const parts=[]; if(spokenEn) parts.push({text:"How do you say: "+it.en.replace(/\(.*?\)/g,""),lang:"en",rate:1});
     parts.push({pause:4000},{text:it.ar,reveal:true},{pause:1500},{text:it.ar,rate:0.65},{pause:1200});
-    sayQueue(parts,{onPart:(k,p)=>{ if(p.reveal){ ar.style.visibility="visible"; tr.style.visibility="visible"; } },onDone:next});
+    sayQueue(parts,{onPart:(k,p)=>{ if(p.reveal){ ar.style.visibility="visible"; if(tr) tr.style.visibility="visible"; } },onDone:next});
   };
   if(!spokenEn) now_.append(el("p",{className:"tag",textContent:"No English voice found, so prompts are shown on screen only."}));
   next();
@@ -3278,7 +3338,7 @@ function renderLessons(sec){
   const cur=currentStage(); const nu=nextUnit(); const nextId=nu.kind==="unit"?nu.unit.id:null;
   const unitBtn=(u,locked)=>{ const d=!!S.unitsDone[u.id]; const isNext=u.id===nextId;
     return el("button",{className:"unit"+(d?" done":"")+(isNext?" next":""),type:"button",disabled:locked,onclick:()=>openLesson(u,()=>show("course"))},
-      el("span",{className:"t"},el("b",{textContent:u.title}),el("p",{className:"tag",textContent:u.goal})),
+      el("span",{className:"t"},el("b",{textContent:displayTr(u.title)}),el("p",{className:"tag",textContent:displayTr(u.goal,u.id,"goal")})),
       isNext?el("span",{className:"chip next",textContent:"Next"}):el("span",{className:"st",textContent:d?"Done":locked?"Locked":"Open"})); };
   const s0=el("details",{className:"stg",open:cur===0},el("summary",{},el("b",{textContent:"Stage 0 · Foundations"}),el("span",{className:"tag",textContent:S.unitsDone.sounds?"Done":"Start here"})),
     el("div",{className:"units"},el("button",{className:"unit"+(S.unitsDone.sounds?" done":cur===0?" next":""),type:"button",onclick:()=>{ courseTab="sounds"; renderCourse(); }},
@@ -3298,14 +3358,14 @@ function renderLessons(sec){
   const l6=el("div",{className:"units"},open.map(u=>unitBtn(u,false)));
   sec.append(el("details",{className:"stg",open:cur===6},el("summary",{},el("b",{textContent:"Stage 6 · Open-ended"}),el("span",{className:"tag",textContent:"No end"})),el("p",{className:"tag",style:"margin-bottom:8px",textContent:"New topics for as long as you keep going, mixed with everything you already know."}),l6));
   const msaLearned=Object.keys(S.cards).filter(k=>k.startsWith("m.")).length;
-  sec.append(el("div",{className:"stagehead",style:"margin-top:18px"},el("h3",{textContent:"Understanding fuṣḥā"}),el("span",{className:"tag",textContent:`${msaLearned}/${MSA.length} words`})),
+  sec.append(el("div",{className:"stagehead",style:"margin-top:18px"},el("h3",{textContent:"Understanding Standard Arabic"}),el("span",{className:"tag",textContent:`${msaLearned}/${MSA.length} words`})),
     el("p",{className:"tag",textContent:"Standard Arabic for reading and understanding: news, signs, formal speech. Recognition only, three new words a day once you've done five lessons."}));
 }
 let curLetter=0, soundTab="letters", earLast=[], earGiven=0, earDone=false; // ear test: earLast = last 8 answers (true = right); earGiven = answers since reset; earDone = stage 0 was passed when the ear screen last drew
 function resetEar(){ earLast=[]; earGiven=0; earDone=false; }
 const S0=[["letters","Letters"],["vowels","Vowel marks"],["gulf","Gulf sounds"],["ear","Ear training"]];
 function renderSounds(sec){
-  if(!S.seen[soundTab]){ S.seen[soundTab]=1; save(); }
+  if(!S.seen[soundTab]){ S.seen[soundTab]=1; queueSave(); }
   // the section buttons double as the stage 0 checklist: a tick once visited, and ear training marked as the finish line
   const st=el("div",{className:"subtabs",role:"group","aria-label":"Stage 0 sections"});
   S0.forEach(([k,lab])=>{ const ticked=k==="ear"?!!S.unitsDone.sounds:!!S.seen[k];
@@ -3313,24 +3373,44 @@ function renderSounds(sec){
   sec.append(el("h2",{textContent:"Stage 0 · Foundations"}),st); const body=el("div",{className:"stack"}); sec.append(body);
   const nextBtn=k=>{ const i=S0.findIndex(x=>x[0]===k); const nx=S0[i+1]; return nx?el("button",{className:"btn primary",type:"button",textContent:`Next: ${nx[1]} →`,onclick:()=>{ soundTab=nx[0]; renderCourse(); window.scrollTo(0,0); }}):null; };
   if(soundTab==="letters"){
-    body.append(el("p",{className:"lede",textContent:"Tap a letter to hear it and see its four shapes. Arabic reads right to left and most letters join the next one, so a letter changes shape with its position. ل followed by ا is written as one shape: لا (lā)."}));
+    body.append(el("p",{className:"lede",textContent:displayTr("Tap a letter to hear it and see its four shapes. Arabic reads right to left and most letters join the next one, so a letter changes shape with its position. ل followed by ا is written as one shape: لا (lā).")}));
     const L=LETTERS[curLetter]; const f=letterForms(L[0],L[5]); const forms=el("div",{className:"forms"});
     [["isolated","Alone"],["initial","Start"],["medial","Middle"],["final","End"]].forEach(([k,lab])=>forms.append(el("div",{},el("div",{className:"f ar",lang:"ar",textContent:f[k]}),el("div",{className:"l",textContent:lab}))));
-    const detail=el("div",{className:"panel stack",id:"letter-detail"},el("div",{className:"row",style:"justify-content:space-between"},el("div",{},el("h3",{textContent:`${L[2]} · ${L[3]}`}),arSpan(L[1],"mid"),el("p",{className:"tag",textContent:L[4]+(L[5]?"":". Never joins the letter after it.")})),el("div",{className:"row"},playBtn(L[1]),slowBtn(L[1]))),forms);
-    const g=el("div",{className:"grid"}); LETTERS.forEach((x,i)=>g.append(el("button",{type:"button","aria-pressed":String(i===curLetter),"aria-label":`${x[2]}, ${x[3]}`,onclick:()=>{ curLetter=i; say(x[1]); renderCourse(); const d=$("#letter-detail"); if(d&&d.scrollIntoView) d.scrollIntoView({block:"nearest"}); }},el("span",{className:"g",lang:"ar",textContent:x[0]}),el("span",{className:"n",textContent:x[2]}))));
-    body.append(g,detail,el("div",{className:"row"},nextBtn("letters")));
+    const detail=el("div",{className:"panel stack",id:"letter-detail"},el("div",{className:"row",style:"justify-content:space-between"},el("div",{},el("h3",{},trText(L[2]+" · "+L[3],"span")),arSpan(L[1],"mid"),el("p",{className:"tag",textContent:displayTr(L[4])+(L[5]?"":". Never joins the letter after it.")})),el("div",{className:"row"},playBtn(L[1]),slowBtn(L[1]))),forms);
+    const names={"ح":"deep h","ه":"plain h","ط":"deep t","ت":"plain t"};
+    const g=el("div",{className:"grid"}); LETTERS.forEach((x,i)=>{
+      const sound=S.settings.trStyle!=="detailed"&&names[x[0]];
+      const name=displayTr(x[2])+(sound?" · "+sound:"");
+      g.append(el("button",{type:"button","aria-pressed":String(i===curLetter),"aria-label":name+(sound?"":", "+displayTr(x[3])),onclick:()=>{ curLetter=i; say(x[1]); renderCourse(); const d=$("#letter-detail"); if(d){ focusCard(d); d.scrollIntoView({block:"nearest"}); } }},el("span",{className:"g",lang:"ar",textContent:x[0]}),el("span",{className:"n",textContent:name}))); });
+    body.append(g,detail,pronunciationKey(),el("div",{className:"row"},nextBtn("letters")));
   }
   if(soundTab==="vowels"){
     body.append(el("p",{className:"lede",textContent:"Short vowels are small marks above or below letters. Everyday writing usually leaves them out, but learner texts and the Qur'an include them. Gulf speech drops most word endings."}));
-    const p=el("div",{className:"panel"}); VOWELS.forEach(([m,name,sound,ex,tr,en])=>p.append(el("div",{className:"vowel"},el("span",{className:"ar",lang:"ar",textContent:m}),el("div",{className:"min"},el("b",{textContent:name}),el("p",{className:"tag",textContent:sound}),el("p",{className:"ex"},arSpan(ex),el("span",{className:"tr",textContent:tr}),el("span",{textContent:"= "+en}))),playBtn(ex))));
+    const p=el("div",{className:"panel"}); VOWELS.forEach(([m,name,sound,ex,tr,en])=>{
+      let explanation=displayTr(sound), example=trText(tr,"span");
+      if(S.settings.trStyle!=="detailed"){
+        const glide=(m==="بَيْ"||m==="بَوْ")&&/^(.+) \(fuṣḥā (.+)\)$/.exec(tr);
+        if(glide){
+          const [letters,model]=m==="بَيْ"?["a + y","day"]:["a + w","go"];
+          explanation=`Standard Arabic: ${letters}. Gulf: one steady vowel, like the start of “${model}”.`;
+          example=[trText(glide[1],"span"),el("span",{className:"tag",textContent:`(Standard Arabic: ${glide[2]}, with ${letters})`})];
+        }
+        if(m==="الـ") explanation=["“the”; Gulf says il-. Before these sun letters, the l becomes the next sound, so that sound is doubled: ",arSpan("ت ث د ذ ر ز س ش ص ض ط ظ ل ن")];
+      }
+      p.append(el("div",{className:"vowel"},el("span",{className:"ar",lang:"ar",textContent:m}),el("div",{className:"min"},el("b",{textContent:displayTr(name)}),el("p",{className:"tag"},explanation),el("p",{className:"ex"},arSpan(ex),example,el("span",{textContent:"= "+displayTr(en)}))),playBtn(ex))); });
+    body.append(el("p",{className:"tag",textContent:"Long vowels: ā → aa, ī → ee, ū → oo, ē → ay, ō → oh."}));
     body.append(p,el("div",{className:"row"},nextBtn("vowels")));
   }
   if(soundTab==="gulf"){
     body.append(el("p",{className:"lede",textContent:"Gulf Arabic is written with the same letters but a few are said differently. Phone voices read the standard way, so trust the pronunciation line over the audio for these."}));
     const p=el("div",{className:"panel"});
-    SHIFTS.forEach(([l,fu,gu,ex,fr,gr,en])=>p.append(el("div",{className:"shiftrow"},arSpan(l),el("div",{className:"min"},el("p",{},el("span",{className:"tag",textContent:"Fuṣḥā "+fu+" → Gulf "}),el("b",{textContent:gu})),
-      el("p",{className:"ex"},arSpan(ex),el("span",{className:"tr",textContent:fr+" → "}),el("b",{textContent:gr}),el("span",{className:"tag",textContent:" "+en}))),playBtn(ex))));
-    body.append(p,el("p",{className:"notice",textContent:"Also: “your” is -ak to a man and -ich to a woman (shlōnak / shlōnich), and future is b- in front of a verb (barūḥ, I'll go)."}),el("div",{className:"row"},nextBtn("gulf")));
+    SHIFTS.forEach(([l,fu,gu,ex,fr,gr,en])=>{
+      const glide=S.settings.trStyle!=="detailed"&&l==="ـيـ / ـو";
+      const standard=glide?"ay (a + y) / aw (a + w)":displayTr(fu);
+      const gulf=glide?el("b",{textContent:"ay / oh (steady vowels)"}):trText(gu,"b");
+      p.append(el("div",{className:"shiftrow"},arSpan(l),el("div",{className:"min"},el("p",{},el("span",{className:"tag",textContent:"Standard Arabic "+standard+" → Gulf "}),gulf),
+        el("p",{className:"ex"},arSpan(ex),trText(glide?fr+" (a + y)":fr,"span"),el("span",{textContent:" → "}),trText(gr,"b"),el("span",{className:"tag",textContent:" "+displayTr(en)}))),playBtn(ex))); });
+    body.append(p,el("p",{className:"notice",textContent:displayTr("Also: “your” is -ak to a man and -ich to a woman (shlōnak / shlōnich), and future is b- in front of a verb (barūḥ, I'll go).")}),el("div",{className:"row"},nextBtn("gulf")));
   }
   if(soundTab==="ear"){
     body.append(el("p",{className:"lede",textContent:"These pairs differ by one sound English doesn't separate. Hearing the difference comes before saying it. Voices change between rounds where your device has several, which trains the ear faster."}));
@@ -3348,9 +3428,9 @@ function renderSounds(sec){
       const fb=el("p",{className:"feedback",role:"status"}); const opts=el("div",{className:"options"}); const acts=el("div",{className:"actions"});
       [...pair].sort(()=>Math.random()-0.5).forEach(w=>opts.append(el("button",{className:"btn",type:"button","data-w":w[0],onclick:e=>{ if(opts.dataset.done) return; opts.dataset.done="1"; const ok=w===pick; earLast.push(ok); if(earLast.length>8) earLast.shift(); earGiven++;
         [...opts.children].forEach(b=>{ if(b.dataset.w===pick[0]) b.classList.add("right"); else if(b===e.currentTarget) b.classList.add("wrong"); });
-        fb.className="feedback "+(ok?"ok":"no"); fb.textContent=(ok?"Right. ":"That was "+pick[1]+". ")+`${hits()}/${earLast.length}`; buzz(ok?10:[30,40,30]);
+        fb.className="feedback "+(ok?"ok":"no"); fb.textContent=(ok?"Right. ":"That was "+earChoiceLabel(pick)+". ")+`${hits()}/${earLast.length}`; buzz(ok?10:[30,40,30]);
         acts.append(el("button",{className:"btn primary wide",type:"button",textContent:"Next",onclick:doRound})); if(ok) setTimeout(()=>{ if(acts.isConnected) doRound(); },900);
-        hint.textContent=S.unitsDone.sounds?"Stage 0 is done. Practise as much as you like.":status(); }},arSpan(w[0]),el("span",{className:"tag",textContent:w[1]+" · "+w[2]}))));
+        hint.textContent=S.unitsDone.sounds?"Stage 0 is done. Practise as much as you like.":status(); }},arSpan(w[0]),el("span",{className:"tag",textContent:earChoiceLabel(w)}))));
       ap(stage,el("p",{className:"mode",textContent:"Which word did you hear?"}),el("div",{className:"row center"},playBtn(pick[0],"Play again",{vary:true}),slowBtn(pick[0])),opts,fb,acts); auto(pick[0],{vary:true});
       hint.textContent=S.unitsDone.sounds?"Stage 0 is done. Practise as much as you like.":`${status()} · 6 of your last 8 right finishes stage 0`;
     };
@@ -3359,8 +3439,8 @@ function renderSounds(sec){
 }
 function renderGrammar(sec){
   sec.append(el("p",{className:"lede",textContent:"The patterns behind the phrases, for when you want to see the whole set. You don't need to memorise these tables: the lessons and reviews build them up for you."}));
-  GRAMMAR.forEach(g=>{ const t=el("table",{className:"gtable"}); g.rows.forEach(([ar,tr,en])=>t.append(el("tr",{},el("td",{},arSpan(ar)),el("td",{},el("span",{className:"tr",textContent:tr})),el("td",{textContent:en}),el("td",{},el("button",{className:"btn small ghost",type:"button","aria-label":"Play: "+ar,onclick:()=>say(ar)},icon("play"))))));
-    sec.append(el("details",{className:"stg"},el("summary",{},el("b",{textContent:g.title})),el("div",{className:"panel stack"},el("div",{style:"overflow-x:auto"},t),g.note?el("p",{className:"tag",textContent:g.note}):null))); });
+  GRAMMAR.forEach(g=>{ const t=el("table",{className:"gtable"}); g.rows.forEach(([ar,tr,en])=>t.append(el("tr",{},el("td",{},arSpan(ar)),showTr()==="never"?null:el("td",{},trLine(tr,undefined,"span")),el("td",{textContent:displayTr(en)}),el("td",{},el("button",{className:"btn small ghost",type:"button","aria-label":"Play: "+ar,onclick:()=>say(ar)},icon("play"))))));
+    sec.append(el("details",{className:"stg"},el("summary",{},el("b",{textContent:displayTr(g.title)})),el("div",{className:"panel stack"},el("div",{style:"overflow-x:auto"},t),g.note?el("p",{className:"tag",textContent:displayTr(g.note)}):null))); });
 }
 // ===== fuṣḥā reading: short graded texts (news, signs, notices, stories), unlocked stage by stage, for understanding only
 // a reading is {id, level 1-5, stage it unlocks at, title, lines:[[ar, en]], questions:[[question, [options], answer]]}
@@ -3371,18 +3451,18 @@ function renderReading(sec){
   for(let lv=1;lv<=5;lv++){ const rs=READINGS.filter(r=>r.level===lv); if(!rs.length) continue;
     const box=el("div",{className:"units"});
     rs.forEach(r=>{ const locked=r.stage>cur, d=!!S.read[r.id];
-      box.append(el("button",{className:"unit"+(d?" done":""),type:"button",disabled:locked,onclick:()=>openReading(r)},el("span",{className:"t"},el("b",{textContent:r.title}),el("p",{className:"tag",textContent:`${r.lines.length} lines · ${r.questions.length} question${r.questions.length>1?"s":""}`})),
+      box.append(el("button",{className:"unit"+(d?" done":""),type:"button",disabled:locked,onclick:()=>openReading(r)},el("span",{className:"t"},el("b",{textContent:displayTr(r.title)}),el("p",{className:"tag",textContent:`${r.lines.length} lines · ${r.questions.length} question${r.questions.length>1?"s":""}`})),
         el("span",{className:"st",textContent:d?"Read":locked?`Stage ${r.stage}`:"Open"}))); });
     const doneN=rs.filter(r=>S.read[r.id]).length;
     sec.append(el("details",{className:"stg",open:rs.some(r=>r.stage<=cur&&!S.read[r.id])},el("summary",{},el("b",{textContent:`Level ${lv}`}),el("span",{className:"tag",textContent:`${doneN}/${rs.length} read`})),box)); }
 }
 function openReading(r){
-  const f=focusView({title:r.title}); let q=0, right=0;
+  const f=focusView({title:displayTr(r.title)}); let q=0, right=0;
   const text=()=>{ f.body.textContent=""; f.progress(0,r.questions.length+1);
     const p=el("div",{className:"panel dialogue"}); const ens=[];
     p.append(el("div",{className:"row"},el("button",{className:"btn small",type:"button",onclick:()=>sayQueue(r.lines.flatMap(l=>[{text:l[0],rate:0.8},{pause:500}]))},icon("play"),el("span",{textContent:"Play it all"})),
       el("button",{className:"btn small",type:"button",textContent:"Show all English",onclick:()=>ens.forEach(e=>e.hidden=false)})));
-    r.lines.forEach(([ar,en])=>{ const e=el("p",{className:"en",hidden:true,textContent:en}); ens.push(e);
+    r.lines.forEach(([ar,en])=>{ const e=el("p",{className:"en",hidden:true,textContent:displayTr(en)}); ens.push(e);
       p.append(el("div",{className:"line",style:"grid-template-columns:1fr"},el("div",{className:"txt"},el("button",{className:"line-play",type:"button","aria-label":"Play: "+ar,onclick:()=>say(ar,0.8)},arSpan(ar),icon("play")),e,
         el("div",{className:"row"},el("button",{className:"btn small ghost",type:"button",textContent:"English",onclick:()=>{ e.hidden=!e.hidden; }}))))); });
     f.body.append(el("p",{className:"lede",textContent:"Read it first and work out what you can. Tap a line to hear it, and look at the English only when you're stuck."}),p,
@@ -3393,19 +3473,19 @@ function openReading(r){
     f.progress(q+1,r.questions.length+1);
     const [qq,opts,ans]=r.questions[q]; const box=el("div",{className:"options"}); const fb=el("p",{className:"feedback",role:"status"}); const acts=el("div",{className:"actions"});
     // options are shuffled: in the files the answer is often first
-    [...opts].sort(()=>Math.random()-0.5).forEach(o=>box.append(el("button",{className:"btn",type:"button","data-o":o,textContent:o,onclick:e=>{ if(box.dataset.done) return; box.dataset.done="1"; const ok=o===ans; if(ok) right++;
+    [...opts].sort(()=>Math.random()-0.5).forEach(o=>box.append(el("button",{className:"btn",type:"button","data-o":o,textContent:displayTr(o),onclick:e=>{ if(box.dataset.done) return; box.dataset.done="1"; const ok=o===ans; if(ok) right++;
       [...box.children].forEach(b=>{ if(b.dataset.o===ans) b.classList.add("right"); else if(b===e.currentTarget) b.classList.add("wrong"); });
-      fb.className="feedback "+(ok?"ok":"no"); fb.textContent=ok?"Right":"Answer: "+ans; buzz(ok?10:[30,40,30]);
+      fb.className="feedback "+(ok?"ok":"no"); fb.textContent=ok?"Right":"Answer: "+displayTr(ans); buzz(ok?10:[30,40,30]);
       acts.append(el("button",{className:"btn primary wide",type:"button",textContent:"Next",onclick:()=>{ q++; ask(); }})); }})));
-    const card=el("div",{className:"stage"},el("p",{className:"mode",textContent:`Question ${q+1} of ${r.questions.length}`}),el("p",{className:"en",textContent:qq}),box,fb,acts,
+    const card=el("div",{className:"stage"},el("p",{className:"mode",textContent:`Question ${q+1} of ${r.questions.length}`}),el("p",{className:"en",textContent:displayTr(qq)}),box,fb,acts,
       el("details",{className:"more"},el("summary",{textContent:"See the text again"}),el("div",{className:"stack",style:"text-align:right"},r.lines.map(l=>arSpan(l[0])))));
     f.body.append(card); focusCard(card); };
   text();
 }
 function renderNumbers(sec){
-  sec.append(el("p",{className:"lede",textContent:"Gulf numbers, with the Arabic digits you'll see on prices and signs. Tap one to hear it. The voice reads the teens the standard way (khamsata ʿashar); the transliteration shows what Gulf speakers say."}),
+  sec.append(el("p",{className:"lede",textContent:displayTr("Gulf numbers, with the Arabic digits you'll see on prices and signs. Tap the digits to hear the number. The voice reads the teens the standard way (khamsata ʿashar); the pronunciation line shows what Gulf speakers say.")}),
     el("div",{className:"row",style:"margin-bottom:12px"},el("button",{className:"btn primary",type:"button",textContent:"Practise numbers",onclick:()=>numbersDrill()})));
-  const g=el("div",{className:"numgrid"}); NUMBERS.forEach(([d,ar,tr,en])=>g.append(el("button",{type:"button","aria-label":`${en}: ${tr}`,onclick:()=>say(ar)},el("span",{className:"d",lang:"ar",textContent:d}),arSpan(ar),el("span",{className:"tr",textContent:tr+" · "+en}))));
+  const g=el("div",{className:"numgrid"}); NUMBERS.forEach(([d,ar,tr,en])=>g.append(el("div",{className:"number"},el("button",{className:"number-play",type:"button","aria-label":"Play "+en,onclick:()=>say(ar)},el("span",{className:"d",lang:"ar",textContent:d}),arSpan(ar),el("span",{className:"tag",textContent:en})),trLine(tr))));
   sec.append(g);
 }
 function numbersDrill(){
@@ -3414,10 +3494,11 @@ function numbersDrill(){
     if(q>=N){ ap(f.body,el("div",{className:"stage"},el("p",{className:"en",textContent:`${right} of ${N} right`}),el("div",{className:"actions"},el("button",{className:"btn primary wide",type:"button",textContent:"Again",onclick:numbersDrill}),el("button",{className:"btn wide",type:"button",textContent:"Done",onclick:()=>show(currentTab)})))); touchDay(); logActivity(1); save(); return; }
     const n=NUMBERS[Math.floor(Math.random()*NUMBERS.length)]; const pool=NUMBERS.filter(x=>x!==n).sort(()=>Math.random()-0.5).slice(0,3).concat([n]).sort(()=>Math.random()-0.5);
     const listen=Math.random()<0.5; const box=el("div",{className:"options"}); const fb=el("p",{className:"feedback",role:"status"}); const acts=el("div",{className:"actions"});
-    pool.forEach(o=>box.append(el("button",{className:"btn",type:"button","data-k":o[3],onclick:e=>{ if(box.dataset.done) return; box.dataset.done="1"; const ok=o===n; if(ok) right++;
-      [...box.children].forEach(b=>{ if(b.dataset.k===n[3]) b.classList.add("right"); else if(b===e.currentTarget) b.classList.add("wrong"); });
-      fb.className="feedback "+(ok?"ok":"no"); fb.textContent=(ok?"Yes: ":"It's ")+n[2]+" ("+n[3]+")"; auto(n[1]); buzz(ok?10:[30,40,30]);
-      acts.append(el("button",{className:"btn primary wide",type:"button",textContent:"Next",onclick:()=>{ q++; ask(); }})); }},listen?el("span",{className:"en",textContent:o[3]}):arSpan(o[1]),listen?null:el("span",{className:"tag",textContent:o[2]}))));
+    const choices=pool.map(o=>el("button",{className:"btn",type:"button","data-k":o[3],onclick:e=>{ if(box.dataset.done) return; box.dataset.done="1"; const ok=o===n; if(ok) right++;
+      choices.forEach((b,i)=>{ if(pool[i]===n) b.classList.add("right"); else if(b===e.currentTarget) b.classList.add("wrong"); });
+      fb.className="feedback "+(ok?"ok":"no"); fb.textContent=(ok?"Yes: ":"It's ")+n[3]; ap(fb," ",trLine(n[2],undefined,"span")); auto(n[1]); buzz(ok?10:[30,40,30]);
+      acts.append(el("button",{className:"btn primary wide",type:"button",textContent:"Next",onclick:()=>{ q++; ask(); }})); }},listen?el("span",{className:"en",textContent:o[3]}):arSpan(o[1])));
+    choices.forEach((b,i)=>{ const line=listen?null:trLine(pool[i][2]); box.append(line?el("div",{className:"number-option"},b,line):b); });
     const card=el("div",{className:"stage"},el("p",{className:"mode",textContent:listen?"Which number did you hear?":"Which is it?"}),
       listen?el("div",{className:"row center"},playBtn(n[1],"Play again")):el("div",{className:"big",lang:"ar",textContent:n[0]}),box,fb,acts);
     f.body.append(card); focusCard(card); if(listen) auto(n[1]); };
@@ -3467,15 +3548,15 @@ function renderChat(sec){
   const scen=el("div",{className:"row",style:"margin-bottom:10px"}); ["Order at a café","Meet someone new","Take a taxi","Visit a friend's house"].forEach(s=>scen.append(el("button",{className:"btn small",type:"button",textContent:s,onclick:()=>{ inp.value=chatDraft="Let's role-play: "+s.toLowerCase()+". You start."; form.requestSubmit(); }})));
   sec.append(scen);
   const add=(cls,...kids)=>{ const m=el("div",{className:"msg "+cls},...kids); chat.append(m); return m; };
-  const renderReply=(m,r,userText)=>{ m.textContent=""; ap(m,arSpan(String(r.arabic||"")),el("span",{className:"tr",style:"display:block",textContent:String(r.translit||"")}),el("span",{textContent:String(r.english||"")}));
-    if(r.correction){ const fix=el("span",{className:"fix",hidden:true,textContent:String(r.correction)});
+  const renderReply=(m,r,userText)=>{ m.textContent=""; ap(m,arSpan(String(r.arabic||"")),trLine(r.translit),el("span",{textContent:displayTr(r.english)}));
+    if(r.correction){ const fix=el("span",{className:"fix",hidden:true,textContent:displayTr(r.correction)});
       const row=el("span",{className:"row",style:"margin-top:6px"},el("button",{className:"btn small",type:"button",textContent:"Try again",onclick:()=>{ chatDraft=userText||""; chatInp.value=chatDraft; chatInp.focus(); }}),el("button",{className:"btn small ghost",type:"button",textContent:"Show the Gulf version",onclick:e=>{ fix.hidden=false; e.currentTarget.remove(); }}));
-      ap(m,el("span",{className:"fix",textContent:"Something to fix: "+String(r.hint||"have another look at your Arabic.")}),row,fix); }
+      ap(m,el("span",{className:"fix",textContent:"Something to fix: "+displayTr(r.hint||"have another look at your Arabic.")}),row,fix); }
     const row=el("div",{className:"row",style:"margin-top:6px"},playBtn(String(r.arabic||""),"Hear")); m.append(row);
     (Array.isArray(r.new_words)?r.new_words:[]).slice(0,4).forEach(w=>{ if(!w||typeof w.ar!=="string"||typeof w.en!=="string") return;
-      const b=el("button",{className:"btn small",type:"button",textContent:"+ "+w.ar+" ("+w.en+")",onclick:()=>{ addCustom(w); b.disabled=true; b.textContent="Added: "+w.ar; }}); row.append(b); }); };
+      const b=el("button",{className:"btn small",type:"button",textContent:"+ "+w.ar+" ("+displayTr(w.en)+")",onclick:()=>{ addCustom(w); b.disabled=true; b.textContent="Added: "+w.ar; }}); row.append(b); }); };
   const fem=S.settings.gender==="f";
-  if(!chatLog.length) add("",arSpan(fem?"هلا والله! شلونج اليوم؟":"هلا والله! شلونك اليوم؟"),el("span",{className:"tr",style:"display:block",textContent:fem?"hala wallāh! shlōnich il-yōm?":"hala wallāh! shlōnak il-yōm?"}),el("span",{textContent:"Hi there! How are you today?"}));
+  if(!chatLog.length) add("",arSpan(fem?"هلا والله! شلونج اليوم؟":"هلا والله! شلونك اليوم؟"),trLine(fem?"hala wallāh! shlōnich il-yōm?":"hala wallāh! shlōnak il-yōm?"),el("span",{textContent:"Hi there! How are you today?"}));
   chatLog.forEach((m,i)=>{ if(m.role==="user") add("me",el("span",{textContent:m.content})); else renderReply(add(""),m.r,(chatLog[i-1]||{}).content); });
   const inp=typingBox(el("textarea",{id:"chat-input",placeholder:"زين الحمد لله … or: how do I say I'm tired?","aria-label":"your message"})); inp.value=chatDraft; inp.oninput=()=>{ chatDraft=inp.value; }; chatInp=inp;
   const send=el("button",{className:"btn primary",type:"submit",textContent:"Send",disabled:chatSending}); chatSendBtn=send; // a redrawn form stays off while a reply is awaited
@@ -3486,7 +3567,7 @@ function renderChat(sec){
 ${stageLine()} Words they already know: ${knownList(120)||"almost none yet"}.
 ${learnerGender()}
 Reply mostly with words they know plus at most 2 new ones, in 1-2 short sentences, and keep the conversation going with a question. If they ask how to say something, answer it.
-If their last message tried Arabic and had a mistake, or used Egyptian, Levantine or fuṣḥā forms where Gulf speakers say something else, don't just give the fix: give a hint first.
+If their last message tried Arabic and had a mistake, or used Egyptian, Levantine or fuṣḥā forms where Gulf speakers say something else, don't just give the fix: give a hint first. Accept Easy spelling in typed transliteration: aa/ee/oo/ay/oh for long vowels, apostrophes for both ʿ and hamza, and plain h/s/d/t/dh for dotted consonants.
 Return ONLY JSON: {"arabic": your Gulf reply in Arabic script, "translit": its transliteration, "english": its translation, "hint": if there was a mistake, one short English nudge that helps them find it without giving the answer (e.g. "check the word for 'want'"), else "", "correction": if there was a mistake, the corrected Gulf version of their sentence with one short reason, else "", "new_words": up to 2 objects {"ar","tr","en"} for new words in your reply}.
 Conversation so far:
 ${chatLog.slice(-12).map(m=>(m.role==="user"?"Learner: ":"Partner: ")+(m.role==="user"?m.content:m.r.arabic)).join("\n")}`;
@@ -3514,10 +3595,10 @@ Return ONLY JSON: {"english": the sentence, "hint": one short hint in English na
       if(!box.isConnected) return; box.textContent="";
       const inp=typingBox(el("textarea",{id:"practice-input",placeholder:"اكتب هنا … or transliteration","aria-label":"your translation"})); inp.value=practiceDraft; inp.oninput=()=>{ practiceDraft=inp.value; };
       const go=el("button",{className:"btn primary",type:"button",textContent:"Check"}); const res=el("div",{className:"stack",role:"status"});
-      box.append(el("div",{className:"stage",style:"padding-bottom:16px"},el("p",{className:"mode",textContent:"Say it in Gulf Arabic"}),el("p",{className:"en",textContent:String(q.english||"")}),
-        el("details",{},el("summary",{textContent:"Hint"}),el("p",{className:"tag",textContent:String(q.hint||"")})),el("div",{className:"compose",style:"width:100%"},inp,dictateBtn(inp)),go),res);
+      box.append(el("div",{className:"stage",style:"padding-bottom:16px"},el("p",{className:"mode",textContent:"Say it in Gulf Arabic"}),el("p",{className:"en",textContent:displayTr(q.english)}),
+        el("details",{},el("summary",{textContent:"Hint"}),el("p",{className:"tag",textContent:displayTr(q.hint)})),el("div",{className:"compose",style:"width:100%"},inp,dictateBtn(inp)),go),res);
       const full=(r,v)=>{ res.textContent=""; ap(res,el("div",{className:"stage"},el("p",{className:"feedback "+(v==="correct"?"ok":"no"),textContent:v==="correct"?"Correct":v==="close"?"Close":"Not quite"}),
-        r.best?arSpan(String(r.best.ar||""),"mid"):null,r.best?el("p",{className:"tr",textContent:String(r.best.tr||"")}):null,el("p",{textContent:String(r.explanation||"")}),
+        r.best?arSpan(String(r.best.ar||""),"mid"):null,r.best?trLine(r.best.tr):null,el("p",{textContent:displayTr(r.explanation)}),
         el("div",{className:"row center"},r.best?playBtn(String(r.best.ar||"")):null,r.best?el("button",{className:"btn small",type:"button",textContent:"+ Add to my cards",onclick:e=>{ addCustom({ar:r.best.ar,tr:r.best.tr,en:q.english}); e.currentTarget.disabled=true; e.currentTarget.textContent="Added"; }}):null),
         el("div",{className:"actions"},el("button",{className:"btn primary wide",type:"button",textContent:"Next sentence",onclick:()=>{ resetPractice(); ask(); }})))); };
       practiceUI={go,res,full,inp};
@@ -3527,13 +3608,13 @@ Return ONLY JSON: {"english": the sentence, "hint": one short hint in English na
           const r=await SAMPLE.json(`A learner of the dialect below was asked to translate: "${q.english}". They wrote: "${a}".
 Dialect: ${DIALECT}
 ${learnerGender()}
-Judge it as a friendly Gulf Arabic teacher. Accept any natural Gulf phrasing (Emirati, Kuwaiti, Qatari, Bahraini or Saudi), in script or transliteration, and ignore spelling variants (ة/ه, أ/ا, ك/چ, missing hamza). If the English names no gender, accept either.
+Judge it as a friendly Gulf Arabic teacher. Accept any natural Gulf phrasing (Emirati, Kuwaiti, Qatari, Bahraini or Saudi), in script or transliteration, and ignore spelling variants (ة/ه, أ/ا, ك/چ, missing hamza). Accept Easy spelling: aa/ee/oo/ay/oh for long vowels, a single apostrophe for ʿ or hamza, and plain h/s/d/t/dh for dotted consonants. If the English names no gender, accept either.
 "correct": natural Gulf with the right meaning. "close": right meaning, but with fuṣḥā, Egyptian or Levantine forms, the wrong gender, or a wrong verb prefix or ending. "wrong": the meaning is wrong.
 "best" stays as close to the learner's own wording as possible.
 Return ONLY JSON: {"verdict": "correct" | "close" | "wrong", "hint": one short English hint that points at what to fix WITHOUT giving the corrected words, "best": {"ar": a natural Gulf version in Arabic script, "tr": its transliteration}, "explanation": 1-2 short sentences in English on what to change and why (or why it's good)}`,{modelTier:"default",cache:false});
           practiceBusy=false; const u=practiceUI; u.go.disabled=false; const v=String(r.verdict||""); touchDay(); logActivity(1); save();
           if(v==="correct"||practiceTries>=2){ practiceRes={r,v}; u.go.remove(); u.full(r,v); return; }
-          u.res.textContent=""; ap(u.res,el("p",{className:"feedback no",textContent:(v==="close"?"Close. ":"Not quite. ")+String(r.hint||"Have another look.")}),
+          u.res.textContent=""; ap(u.res,el("p",{className:"feedback no",textContent:(v==="close"?"Close. ":"Not quite. ")+displayTr(r.hint||"Have another look.")}),
             el("div",{className:"row"},el("button",{className:"btn small",type:"button",textContent:"Try again",onclick:()=>{ u.inp.focus(); u.res.textContent=""; }}),el("button",{className:"btn small ghost",type:"button",textContent:"Show the answer",onclick:()=>{ practiceRes={r,v}; u.go.remove(); u.full(r,v); }})));
         }catch(err){ practiceBusy=false; const u=practiceUI; u.res.textContent=""; u.res.append(el("p",{className:"feedback no",textContent:"Couldn't check that just now. Try again."})); u.go.disabled=false; practiceTries--; }
       };
@@ -3559,15 +3640,17 @@ Set the story in the UAE or Kuwait with Gulf names. Each line is one complete se
 Return ONLY JSON: {"title": English title, "lines": [{"ar","tr","en"}], "question": {"q": an English comprehension question, "options": [3 English options], "answer": the correct option exactly}, "new_words": [{"ar","tr","en"}]}`;
     try{ const r=await SAMPLE.json(prompt,{modelTier:"default",cache:false}); if(!box.isConnected) return; box.textContent="";
       if(!r||!Array.isArray(r.lines)) throw new Error("bad");
-      const p=el("div",{className:"panel dialogue"}); ap(box,el("h3",{textContent:String(r.title||"Story")}),msa?el("p",{className:"chip",textContent:"Fuṣḥā story: new words are given in Gulf"}):null,p);
+      const p=el("div",{className:"panel dialogue"}); ap(box,el("h3",{textContent:displayTr(r.title||"Story")}),msa?el("p",{className:"chip",textContent:"Standard Arabic story: new words are given in Gulf"}):null,p);
       const lines=r.lines.slice(0,10).filter(l=>l&&typeof l.ar==="string");
       p.append(el("div",{className:"row"},el("button",{className:"btn small",type:"button",onclick:()=>sayQueue(lines.flatMap(l=>[{text:l.ar},{pause:500}]))},icon("play"),el("span",{textContent:"Play the story"}))));
-      lines.forEach(l=>{ const en=el("p",{className:"en",hidden:true,textContent:String(l.en||"")});
+      lines.forEach(l=>{ const en=el("p",{className:"en",hidden:true,textContent:displayTr(l.en)});
         p.append(el("div",{className:"line",style:"grid-template-columns:1fr"},el("div",{className:"txt"},el("button",{className:"line-play",type:"button",onclick:()=>say(l.ar)},arSpan(l.ar),icon("play")),trLine(String(l.tr||"")),en,el("div",{className:"row"},el("button",{className:"btn small ghost",type:"button",textContent:"English",onclick:()=>{ en.hidden=!en.hidden; }}))))); });
       if(r.question&&Array.isArray(r.question.options)){ const fb=el("p",{className:"feedback",role:"status"}); const o=el("div",{className:"options"});
-        r.question.options.forEach(op=>o.append(el("button",{className:"btn",type:"button",textContent:String(op),onclick:e=>{ if(o.dataset.done) return; o.dataset.done="1"; const ok=op===r.question.answer; e.currentTarget.classList.add(ok?"right":"wrong"); fb.className="feedback "+(ok?"ok":"no"); fb.textContent=ok?"Right":"Answer: "+r.question.answer; touchDay(); logActivity(1); save(); }})));
-        box.append(el("div",{className:"stage"},el("p",{className:"en",textContent:String(r.question.q||"")}),o,fb)); }
-      const nw=el("div",{className:"row"}); (Array.isArray(r.new_words)?r.new_words:[]).slice(0,4).forEach(w=>{ if(!w||typeof w.ar!=="string"||typeof w.en!=="string") return; const b=el("button",{className:"btn small",type:"button",textContent:"+ "+w.ar+" ("+w.en+")",onclick:()=>{ addCustom(w); b.disabled=true; b.textContent="Added"; }}); nw.append(b); });
+        const options=[...new Set(r.question.options)], labels=options.map(op=>displayTr(op));
+        const label=op=>{ const shown=displayTr(op); return labels.indexOf(shown)===labels.lastIndexOf(shown)?shown:op; };
+        options.forEach(op=>o.append(el("button",{className:"btn",type:"button",textContent:label(op),onclick:e=>{ if(o.dataset.done) return; o.dataset.done="1"; const ok=op===r.question.answer; e.currentTarget.classList.add(ok?"right":"wrong"); fb.className="feedback "+(ok?"ok":"no"); fb.textContent=ok?"Right":"Answer: "+label(r.question.answer); touchDay(); logActivity(1); save(); }})));
+        box.append(el("div",{className:"stage"},el("p",{className:"en",textContent:displayTr(r.question.q)}),o,fb)); }
+      const nw=el("div",{className:"row"}); (Array.isArray(r.new_words)?r.new_words:[]).slice(0,4).forEach(w=>{ if(!w||typeof w.ar!=="string"||typeof w.en!=="string") return; const b=el("button",{className:"btn small",type:"button",textContent:"+ "+w.ar+" ("+displayTr(w.en)+")",onclick:()=>{ addCustom(w); b.disabled=true; b.textContent="Added"; }}); nw.append(b); });
       if(nw.children.length) box.append(el("p",{className:"tag",textContent:"New words, tap to add to your cards:"}),nw);
     }catch(err){ box.textContent=""; box.append(el("p",{className:"feedback no",textContent:err&&err.code==="rate_limited"?"Too many requests. Try again in a minute.":"Couldn't write a story just now. Try again."})); }
     go.disabled=false; go.textContent="Another story"; };
@@ -3643,7 +3726,7 @@ function renderMe(){
     el("h3",{style:"margin:22px 0 8px",textContent:"Last 12 weeks"}),heatmap(),
     el("h3",{style:"margin:22px 0 8px",textContent:"Reviews coming up"}),forecastBars());
   const kv=el("div",{className:"kv",style:"margin-top:18px"});
-  [["Stage",`${st} · ${STAGE_NAMES[st]}`],["Gulf phrases in rotation",gulf],["Fuṣḥā words in rotation",cards.length-gulf],["Lessons done",lessonsDone()],["Reviews today",S.lastDay===today()?S.reviewsToday:0],["Conversations",S.talks||0],["Streak freezes (one per 7 days, hold 2)",S.freezes||0],["Progress saved",savedMsg()]]
+  [["Stage",`${st} · ${STAGE_NAMES[st]}`],["Gulf phrases in rotation",gulf],["Standard Arabic words in rotation",cards.length-gulf],["Lessons done",lessonsDone()],["Reviews today",S.lastDay===today()?S.reviewsToday:0],["Conversations",S.talks||0],["Streak freezes (one per 7 days, hold 2)",S.freezes||0],["Progress saved",savedMsg()]]
     .forEach(([a,b])=>kv.append(el("div",{},el("span",{textContent:a}),el("b",{textContent:String(b)}))));
   sec.append(kv);
   if(DB) sec.append(el("div",{className:"row",style:"margin-top:8px"},el("button",{className:"btn small",type:"button",textContent:"Sync now",onclick:async e=>{ const b=e.currentTarget; b.disabled=true; await pushRemote(); renderMe(); }})));
@@ -3651,13 +3734,13 @@ function renderMe(){
   const tricky=cards.filter(([,c])=>isLeech(c)).sort((a,b)=>b[1].l-a[1].l).slice(0,10);
   if(tricky.length){ const list=el("div",{className:"stack"});
     tricky.forEach(([id,c])=>{ const it=ITEMS[id]; const aid=el("p",{className:"tag",role:"status"});
-      const row=el("div",{className:"panel stack"},el("div",{className:"row",style:"justify-content:space-between"},el("div",{},arSpan(shownAr(it,hv),"mid"),el("p",{className:"tr",textContent:it.tr}),el("p",{textContent:it.en+" · forgotten "+c.l+" times"})),playBtn(it.ar)),aid);
+      const row=el("div",{className:"panel stack"},el("div",{className:"row",style:"justify-content:space-between"},el("div",{},arSpan(shownAr(it,hv),"mid"),trLine(it.tr),el("p",{textContent:displayTr(it.en)+" · forgotten "+c.l+" times"})),playBtn(it.ar)),aid);
       if(SAMPLE){ const b=el("button",{className:"btn small",type:"button",textContent:"Help me remember",onclick:async()=>{ b.disabled=true; aid.textContent="Thinking…";
         try{ const r=await SAMPLE.json(`An English speaker learning ${DIALECT}
 keeps forgetting "${it.ar}" (${it.tr}) = "${it.en}". Give a vivid memory hook linking its sound to its meaning, plus one short example sentence in Gulf Arabic.
 The example must use the same form (gender, person) as the card, use only very common words, and follow the dialect and transliteration rules above.
 Return ONLY JSON: {"hook": one or two sentences in English, "example_ar", "example_tr", "example_en"}`,{modelTier:"default"});
-          aid.textContent=""; ap(aid,el("span",{textContent:String(r.hook||"")+" "}),arSpan(String(r.example_ar||""))," ",el("span",{className:"tr",textContent:String(r.example_tr||"")})," = "+String(r.example_en||"")); }
+          aid.textContent=""; ap(aid,el("span",{textContent:displayTr(r.hook)+" "}),arSpan(String(r.example_ar||""))," ",trLine(r.example_tr,undefined,"span")," = "+displayTr(r.example_en)); }
         catch(e){ aid.textContent="Couldn't get a memory aid just now."; b.disabled=false; } }}); row.append(b); }
       list.append(row); });
     sec.append(el("h3",{style:"margin:22px 0 6px",textContent:"Tricky cards"}),el("p",{className:"tag",style:"margin-bottom:8px",textContent:"Cards you've forgotten four or more times. A memory hook usually works better than more repetition."}),list); }
@@ -3679,7 +3762,11 @@ Return ONLY JSON: {"hook": one or two sentences in English, "example_ar", "examp
   if(pwa) ghPanel(sec);
   sec.append(el("h2",{style:"margin-top:26px",textContent:"Settings"}));
   const select=(id,label,opts,val,onch)=>{ const s=el("select",{id}); opts.forEach(([v,l])=>s.append(el("option",{value:String(v),textContent:l,selected:String(val)===String(v)}))); s.onchange=()=>onch(s.value); return el("div",{className:"setting"},el("label",{htmlFor:id,textContent:label}),s); };
-  sec.append(select("set-translit","Pronunciation lines",[["auto","Fade out as I level up"],["always","Always show"],["tap","Show on tap"],["never","Never show"]],S.settings.translit,v=>{ S.settings.translit=v; save(); }),
+  const changePronunciation=(key,id)=>v=>{ S.settings[key]=v;
+    if(key==="trStyle") S.settings.trStyleAt=Math.max(Date.now(),(S.settings.trStyleAt||0)+1);
+    save(); renderMe(); $("#"+id)?.focus({preventScroll:true}); };
+  sec.append(pronunciationKey(),select("set-tr-style","Pronunciation style",[["easy","Easy spelling"],["detailed","Detailed symbols"]],S.settings.trStyle||"easy",changePronunciation("trStyle","set-tr-style")),
+    select("set-translit","Pronunciation lines",[["auto","Fade out as I level up"],["always","Always show"],["tap","Show on tap"],["never","Never show"]],S.settings.translit,changePronunciation("translit","set-translit")),
     select("set-harakat","Vowel marks",[["auto","Auto"],["always","Always"],["never","Never"]],S.settings.harakat,v=>{ S.settings.harakat=v; save(); }),
     select("set-new","New lessons",[[1,"1 lesson a day (about 30 min)"],[2,"2 lessons a day (about 45 min)"]],S.settings.newPerDay,v=>{ S.settings.newPerDay=+v; save(); }),
     select("set-ret","How much to remember",[[0.85,"85%: fewer reviews"],[0.9,"90%: balanced (recommended)"],[0.95,"95%: more reviews"]],S.settings.retention||0.9,v=>{ S.settings.retention=+v; save(); }),
@@ -3731,14 +3818,14 @@ function feed(){ if(merged){ feedMsa(); feedSentences(); } }
 function firstMergeDone(){ if(merged) return; merged=true; feed(); refresh(); if(!busy) RENDER[currentTab](); }
 function hasRemote(){ return !!(window.claude&&window.claude.use)||!!GH; }
 function afterRemoteChange(){ rebuild(); feed(); refresh(); if(!busy) RENDER[currentTab](); }
-// an app left open overnight: back in front on a later day it feeds and redraws. with sync on (github or account) the feed waits for the pull that comes with the return (feeding stamps updatedAt, so before the merge a stale device would win the settings). a lesson or review on screen is not redrawn
+// an app left open overnight feeds and redraws on return. with sync on (github or account) it pulls first so it feeds from current progress. a lesson or review on screen is not redrawn
 let openDay=today(), dayWait=false;
 function dayTurn(pull){
   if(today()<=openDay||dayWait) return;
   const running=()=>(GH&&ghRun)||(synced&&pushing), draw=()=>{ refresh(); if(!busy) RENDER[currentTab](); };
   const turn=()=>{ if(today()<=openDay) return; openDay=today(); feed(); draw(); };
   if(!(running()&&pull)) return turn();
-  // follow the whole chain (a push in flight queues a second pull behind it), then feed. after 30 s only redraw: feeding before the merge would stamp updatedAt, and the late pull still feeds once
+  // follow the whole chain (a push in flight queues a second pull behind it), then feed. after 30 s redraw while the pull catches up
   dayWait=true; const tm=setTimeout(()=>{ dayWait=false; draw(); },30000);
   const wait=p=>p.then(null,()=>{}).then(()=>{ const n=running(); return n&&n!==p?wait(n):0; });
   wait(pull).then(()=>{ clearTimeout(tm); dayWait=false; turn(); });
