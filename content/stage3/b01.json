@@ -210,7 +210,7 @@
   "goal": "At the office, hear Maryam's story about yesterday's meeting and ask her what she was doing",
   "tip": "kān gāʿid works for every person; both words agree: il-mudīr kān gāʿid yitkallam 'the manager was talking', kint gāʿda aktib 'I was writing (a woman)', kānaw gāʿdīn yṭālʿūnah 'they were staring at him'. To a woman: shu kinti gāʿda tsawwīn? 'what were you doing?'",
   "grammar": "Past progressive II: kān gāʿid for every person (kān, kānat, kinti, kānaw gāʿdīn)",
-  "culture": "A Gulf story often opens with simaʿt shu ṣār? 'did you hear what happened?', and the listener keeps it going with w baʿdēn? 'and then?'. Saying maskīn 'poor guy' about someone shows sympathy, not mockery.",
+  "culture": "A Gulf story often opens with simaʿt shu ṣār? 'did you hear what happened?', and the listener keeps it going with w baʿdēn? 'and then?'. Saying miskīn 'poor guy' about someone shows sympathy, not mockery.",
   "dialogue": [
    ["A", "سمعت شو صار أمس في الاجتماع؟", "simaʿt shu ṣār ams fi l-ijtimāʿ?", "Did you hear what happened in the meeting yesterday?"],
    ["B", "لا، كنت قاعد أذاكر في الجامعة. شو صار؟", "la, kint gāʿid adhākir fi l-jāmʿa. shu ṣār?", "No, I was revising at university. What happened?"],
@@ -219,7 +219,7 @@
    ["A", "كنت قاعدة أكتب. والموظف اليديد كان نايم!", "kint gāʿda aktib. w il-muwaẓẓaf il-yidīd kān nāyim!", "I was taking notes. And the new guy was asleep!"],
    ["B", "نايم؟! والمدير شافه؟", "nāyim?! w il-mudīr shāfah?", "Asleep?! And did the manager see him?"],
    ["A", "هيه! وكلهم كانوا قاعدين يطالعونه", "hē! w killhum kānaw gāʿdīn yṭālʿūnah", "Yes! And they were all staring at him."],
-   ["B", "مسكين! أكيد كان تعبان", "maskīn! akīd kān taʿbān", "Poor guy! He must have been tired."]
+   ["B", "مسكين! أكيد كان تعبان", "miskīn! akīd kān taʿbān", "Poor guy! He must have been tired."]
   ],
   "items": [
    ["كان قاعد", "kān gāʿid", "he was (…-ing)", "كان", "she was (…-ing): kānat gāʿda (كانت قاعدة); kān gāʿid yitkallam = he was talking"],
@@ -230,7 +230,7 @@
    ["الموظف اليديد", "il-muwaẓẓaf il-yidīd", "the new employee, the new guy at work", "الموظف الجديد", "a woman: il-muwaẓẓafa l-yidīda (الموظفة اليديدة)"],
    ["شافه", "shāfah", "he saw him, he saw it (m.)", "رآه", "she saw him: shāfatah (شافته)"],
    ["يطالعونه", "yṭālʿūnah", "(they're) looking at him, staring at him", "ينظرون إليه", "at her: yṭālʿūnha (يطالعونها)"],
-   ["مسكين", "maskīn", "poor thing, poor guy (a man)", "مسكين", "a woman: maskīna (مسكينة)"]
+   ["مسكين", "miskīn", "poor thing, poor guy (a man)", "مسكين", "a woman: miskīna (مسكينة)"]
   ]
  },
  {

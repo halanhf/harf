@@ -696,6 +696,31 @@ function hubWith(p){ const hub=fakeHub(); const {meta,shards}=L.splitProgress(p)
 const saved=o=>{ const d=loadUi(); d.setS(L.cleanSaved(o,now,"2026-11-14")); return d.serialize(); };
 const study=(t,id="u1.9")=>{ const p=t.serialize(); p.cards[id]=pcard(Math.floor(Date.now()/60000),2); t.setS(p); t.save(); };
 
+async function skewedEdits(offset){
+  const hub=fakeHub(), base=Date.UTC(2026,10,25,12), initial=saved({updatedAt:base-2*DAY,settings:{retention:0.9},cards:{"u1.0":pcard(Math.floor((base-3*DAY)/60000),2)}});
+  const a=loadUi({pwa:true,fetch:hub.fetch,saved:{[KEY+"-gh"]:CFG}}), b=loadUi({pwa:true,fetch:hub.fetch,saved:{[KEY+"-gh"]:CFG}});
+  for(const t of [a,b]){ t.setS(initial); vm.runInContext("globalThis.__now=0; Date.now=()=>globalThis.__now",t.env); }
+  a.env.__now=base+offset; b.env.__now=base;
+  const edit=(t,retention,g)=>{ t.S().settings.retention=retention; vm.runInContext(`S.cards["u1.0"]=gradedCard("u1.0",S.cards["u1.0"],${g},Date.now()); save()`,t.env); };
+  edit(a,0.85,1); await a.ghSync("manual"); await b.ghSync("manual");
+  const seen=b.serialize(); assert.equal(seen.settings.retention,0.85); assert.deepEqual([...seen.cards["u1.0"]],[...a.serialize().cards["u1.0"]]);
+  edit(b,0.95,0); const newer=b.serialize(); assert.ok(newer.updatedAt>seen.updatedAt); assert.ok(newer.cards["u1.0"][5]>seen.cards["u1.0"][5]);
+  assert.equal(L.dueAt(L.unpackCard(newer.cards["u1.0"])),L.schedule(L.unpackCard(seen.cards["u1.0"]),0,base,0.95).d,"Forgot keeps its real-time return step");
+  await b.ghSync("manual"); await a.ghSync("manual"); await b.ghSync("manual");
+  for(const t of [a,b]){ const p=t.serialize(); assert.equal(p.settings.retention,0.95); assert.deepEqual([...p.cards["u1.0"]],[...newer.cards["u1.0"]]); }
+  assert.equal(hub.json("progress.json").settings.retention,0.95);
+  assert.deepEqual(hub.json("cards_s1.json").cards["u1.0"],[...newer.cards["u1.0"]]);
+}
+test("clock skew: a fast device's setting and grade yield to later edits on the other device",async()=>skewedEdits(DAY));
+test("clock skew: a slow device's setting and grade yield to later edits on the other device",async()=>skewedEdits(-DAY));
+test("clock skew: an idle device keeps its old setting stamp until its first merge",async()=>{
+  const base=Date.UTC(2026,10,25,12), hub=hubWith(saved({updatedAt:base+1000,settings:{retention:0.95},cards:{}}));
+  const idle=loadUi({pwa:true,fetch:hub.fetch,saved:{[KEY+"-gh"]:CFG}}); idle.setS(saved({updatedAt:base-DAY,settings:{retention:0.85},cards:{}}));
+  vm.runInContext("Date.now=()=>globalThis.__now; globalThis.__now=0",idle.env); idle.env.__now=base+DAY;
+  const before=idle.serialize().updatedAt; assert.equal(before,base-DAY); await idle.ghSync("manual");
+  assert.equal(idle.S().settings.retention,0.95); assert.equal(idle.S().updatedAt,base+1000); assert.equal(hub.json("progress.json").settings.retention,0.95);
+});
+
 test("offline app: on open the remote copy is merged before daily cards are added, and a second sync sends nothing",async()=>{
   const hub=hubWith(saved({updatedAt:5,lastDay:"2026-03-01",streak:4,cards:{"u1.0":pcard(100,3),"m.0":pcard(200,5)}}));
   const t=loadUi({boot:true,pwa:true,fetch:hub.fetch,saved:{[KEY+"-gh"]:CFG}});
