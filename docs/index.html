@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fDBLnztpyR5NDmjSr0nNw9Wrr4mxPSs/pGQt3hRhm/Q=' 'sha256-CJdIYHg7TdI/3ieH8L1BNGEmMvWw6W25m4xxO48oRj8=' 'sha256-H7Q+J5k1RGr0M3lYq+fs7JS0IngzYVHQ9h+vuyl+yUg=' 'sha256-9zmNCyzNsvMiqmpQs/c73s3CHhBPNMbSCK9Zg72l+Wo=' 'sha256-+XgoAk8AU6081FeaHuZvBob5vrUBLkeo2lkksYJKAIk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fDBLnztpyR5NDmjSr0nNw9Wrr4mxPSs/pGQt3hRhm/Q=' 'sha256-CJdIYHg7TdI/3ieH8L1BNGEmMvWw6W25m4xxO48oRj8=' 'sha256-9nKvQN7Zf+HiHz00BT+1MPBRYri+BrVwUlyQ8QUCafs=' 'sha256-/qD5y/fAX2wQJcr7KDu9sytO9t+N6Jz3mMbQTlBv3LU=' 'sha256-+XgoAk8AU6081FeaHuZvBob5vrUBLkeo2lkksYJKAIk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Harf Gulf Arabic</title>
 <meta name="description" content="Learn to speak Gulf Arabic from zero.">
@@ -2150,6 +2150,38 @@ const tombs=x=>{ const r={}; if(x&&typeof x==="object"&&!Array.isArray(x)) for(c
 // a stage time from a clock set far ahead would outlast a reset, so cleaning drops times over a day ahead
 const pick1=(m,max)=>Object.fromEntries(Object.entries(m).filter(([k,v])=>v<=max));
 const opens=x=>{ const r={}; if(x&&typeof x==="object"&&!Array.isArray(x)) for(const [k,v] of Object.entries(x)) if(/^[2-6]$/.test(k)&&typeof v==="number"&&isFinite(v)&&v>0) r[k]=v; return r; };
+const LOG_DAYS=400, WRITER_DAYS=30;
+const activityDay=k=>/^\d{4}-\d\d-\d\d$/.test(k)&&new Date(dayNum(k)*DAY).toISOString().slice(0,10)===k;
+const countValue=n=>Number.isFinite(n)&&n>0?n:0;
+function mergeCounts(a,b){
+  const out={}; for(const m of [a,b]) if(m&&typeof m==="object"&&!Array.isArray(m))
+    for(const [k,n] of Object.entries(m)) if(/^[0-9a-f]{16}$/.test(k)&&Number.isSafeInteger(n)&&n>0) out[k]=Math.max(out[k]||0,n);
+  return out;
+}
+const countTotal=m=>Object.values(m).reduce((sum,n)=>Math.min(Number.MAX_SAFE_INTEGER,sum+n),0);
+function trimLog(log,counts,lastDay){
+  const keys=Object.keys(log); if(keys.length>LOG_DAYS) keys.sort().slice(0,keys.length-LOG_DAYS).forEach(k=>{ delete log[k]; delete counts[k]; });
+  const last=activityDay(lastDay)?dayNum(lastDay):NaN;
+  for(const k of Object.keys(counts)){ const age=last-dayNum(k); if(!(age>=0&&age<WRITER_DAYS)) delete counts[k]; }
+}
+function setActivity(o,reviews,log){
+  if(Object.keys(reviews).length||Object.keys(log).length) o.activity={reviews,log}; else delete o.activity;
+}
+function mergeActivity(out,a,b={}){
+  const day=out.lastDay||"", same=o=>(o.lastDay||"")===day;
+  const ax=a.activity, bx=b.activity, al=a.log||{}, bl=b.log||{}, ac=ax?.log||{}, bc=bx?.log||{};
+  const reviews=activityDay(day)?mergeCounts(same(a)?ax?.reviews:null,same(b)?bx?.reviews:null):{};
+  // Older copies carry only totals, which are a floor for the counts we can attribute.
+  out.reviewsToday=Math.max(countTotal(reviews),same(a)?countValue(a.reviewsToday):0,same(b)?countValue(b.reviewsToday):0);
+  const log={}, counts={};
+  for(const k of new Set([...Object.keys(al),...Object.keys(bl),...Object.keys(ac),...Object.keys(bc)])){
+    if(!activityDay(k)) continue;
+    const writers=mergeCounts(ac[k],bc[k]), total=countTotal(writers);
+    if(total) counts[k]=writers;
+    if(total||own(al,k)||own(bl,k)) log[k]=Math.max(total,countValue(al[k]),countValue(bl[k]));
+  }
+  trimLog(log,counts,day); out.log=log; setActivity(out,reviews,counts);
+}
 function cleanSaved(raw,now,todayKey){
   const o=raw&&typeof raw==="object"&&!Array.isArray(raw)?Object.assign({},raw):{};
   const cards={}; if(o.cards&&typeof o.cards==="object") for(const [k,a] of Object.entries(o.cards)) if(validCard(a)) cards[k]=a; o.cards=cards;
@@ -2157,6 +2189,10 @@ function cleanSaved(raw,now,todayKey){
   if(!Array.isArray(o.custom)) o.custom=[]; o.deleted=tombs(o.deleted); o.stageOpen=pick1(opens(o.stageOpen),now+DAY);
   // day fields must be real dates: a junk one sorts after every date, so it would win every merge and stop the streak counting
   for(const f of ["lastDay","freezeUsed","msaDay"]) if(!(typeof o[f]==="string"&&(o[f]===""||isFinite(dayNum(o[f]))))) o[f]="";
+  mergeActivity(o,o);
+  if(o.settings?.trStyle!==undefined||o.settings?.trStyleAt!==undefined){
+    const {trStyle,trStyleAt,...settings}=o.settings; o.settings={...settings,...spellingChoice(o,now+DAY)};
+  }
   if(!o.session||typeof o.session!=="object"||!(typeof o.session.day==="string"&&isFinite(dayNum(o.session.day)))) o.session={day:"",done:{}};
   // a marker from a clock a little ahead is kept as sent (so the sender still sees this copy as having heard of it), with a cut at this clock's now so work done here after it isn't removed; a date far ahead is junk and ignored, and so is a cut more than a day before the marker
   const R=+o.resetAt, cut=Math.min(R,now,+o.resetCut>=R-DAY?+o.resetCut:Infinity); o.resetAt=R>0&&R<=now+DAY?R:0; delete o.resetCut; if(o.resetAt&&cut<R) o.resetCut=cut;
@@ -2177,6 +2213,7 @@ function afterReset(o,R,RD,behind){
   o.deleted=pick(tombs(o.deleted),(k,v)=>v>=R); o.stageOpen=behind?{}:pick(opens(o.stageOpen),(k,v)=>v>=R); // a copy that never heard of the reset can only have derived its stage from progress the reset removes
   for(const f of ["unitsDone","rp","read"]) o[f]=pick(o[f],(k,v)=>!old(v));
   o.log=pick(o.log,k=>!old(k));
+  if(o.activity) setActivity(o,old(o.lastDay)?{}:o.activity.reviews||{},pick(o.activity.log,k=>!old(k)));
   if(old(o.lastDay)){ o.streak=0; o.freezes=0; o.reviewsToday=0; o.newToday=0; o.lastDay=""; o.freezeUsed=""; }
   else if(behind) o.streak=Math.min(o.streak||0,dayNum(o.lastDay)-dayNum(RD));
   if(o.session&&old(o.session.day)) o.session={day:"",done:{}};
@@ -2184,11 +2221,12 @@ function afterReset(o,R,RD,behind){
   if(behind){ o.seen={}; o.talks=0; }
   return o;
 }
-function spellingChoice(o){
+function spellingChoice(o,max=Infinity){
   const {trStyle,trStyleAt}=o.settings||{};
   if(trStyle!=="easy"&&trStyle!=="detailed") return null;
   // a legacy explicit choice gets its save time once
-  const at=Number.isFinite(trStyleAt)&&trStyleAt>=0?trStyleAt:Math.max(0,Number.isFinite(o.updatedAt)?o.updatedAt:0);
+  const valid=n=>Number.isSafeInteger(n)&&n>=0&&n<=max;
+  const at=valid(trStyleAt)?trStyleAt:valid(o.updatedAt)?o.updatedAt:0;
   return {trStyle,trStyleAt:at};
 }
 // combine two saved copies of progress (packed form) so no device's work is lost: each card keeps its most recent
@@ -2205,7 +2243,7 @@ function mergeProgress(a,b){
   const aNew=(a.updatedAt||0)>=(b.updatedAt||0), newer=aNew?a:b, older=aNew?b:a;
   const out=Object.assign({},older,newer);
   // only explicit choices from this reset count; simultaneous choices agree on easy
-  const [choice]=[a,b].filter(o=>(o.resetAt||0)===R).map(spellingChoice).filter(Boolean)
+  const [choice]=[a,b].filter(o=>(o.resetAt||0)===R).map(o=>spellingChoice(o)).filter(Boolean)
     .sort((x,y)=>y.trStyleAt-x.trStyleAt||Number(y.trStyle==="easy")-Number(x.trStyle==="easy"));
   if(choice||out.settings?.trStyle!==undefined||out.settings?.trStyleAt!==undefined){
     const {trStyle,trStyleAt,...settings}=out.settings||{};
@@ -2228,13 +2266,13 @@ function mergeProgress(a,b){
   out.cards=Object.fromEntries(Object.entries(out.cards).filter(([k])=>!gone(k))); out.custom=out.custom.filter(c=>!gone(c.id)); out.suspended=Object.fromEntries(Object.entries(out.suspended).filter(([k])=>!gone(k)));
   // a stage once opened stays open: every stage either copy reached, at the earlier time
   const oa=opens(a.stageOpen), ob=opens(b.stageOpen); out.stageOpen={}; for(const k of keys(oa,ob)) out.stageOpen[k]=Math.min(...[oa[k],ob[k]].filter(v=>v>0));
-  out.log={}; for(const k of keys(a.log,b.log)) out.log[k]=Math.max(+(a.log||{})[k]||0,+(b.log||{})[k]||0);
   for(const f of ["rp","read"]){ out[f]={}; for(const k of keys(a[f],b[f])){ const x=(a[f]||{})[k]||"", y=(b[f]||{})[k]||""; out[f][k]=x>y?x:y; } }
   out.seen=Object.assign({},a.seen,b.seen);
   const la=a.lastDay||"", lb=b.lastDay||"";
   const day=la===lb?newer:la>lb?a:b;
-  for(const f of ["streak","freezes","freezeUsed","lastDay","reviewsToday","newToday"]) out[f]=day[f];
-  if(la===lb){ out.streak=Math.max(a.streak||0,b.streak||0); out.reviewsToday=Math.max(a.reviewsToday||0,b.reviewsToday||0); out.newToday=Math.max(a.newToday||0,b.newToday||0); out.freezes=Math.min(a.freezes||0,b.freezes||0); }
+  for(const f of ["streak","freezes","freezeUsed","lastDay","newToday"]) out[f]=day[f];
+  if(la===lb){ out.streak=Math.max(a.streak||0,b.streak||0); out.newToday=Math.max(a.newToday||0,b.newToday||0); out.freezes=Math.min(a.freezes||0,b.freezes||0); }
+  mergeActivity(out,a,b);
   const sa=Object.assign({day:"",done:{}},a.session), sb=Object.assign({day:"",done:{}},b.session);
   out.session=sa.day===sb.day?{day:sa.day,done:Object.assign({},sa.done,sb.done)}:((sa.day||"")>(sb.day||"")?sa:sb);
   out.msaDay=(a.msaDay||"")>(b.msaDay||"")?a.msaDay:(b.msaDay||"");
@@ -2419,6 +2457,8 @@ document.documentElement.lang=document.documentElement.lang||"en";
 
 // ===== state =====
 const KEY="harf-gulf-v1";
+// Each page gets a new writer so tabs, restored backups and copied storage never reuse a live counter.
+const activityWriter=Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>n.toString(16).padStart(2,"0")).join("");
 const blank=()=>({cards:{},unitsDone:{},suspended:{},custom:[],deleted:{},stageOpen:{},gen:[],streak:0,lastDay:"",reviewsToday:0,newToday:0,
   session:{day:"",done:{}},settings:{translit:"auto",harakat:"auto",newPerDay:1,retention:0.9,gender:"",autoplay:true,voice:"auto"},
   talks:0,freezes:0,freezeUsed:"",log:{},rp:{},seen:{},read:{},msaDay:"",resetAt:0,resetDay:"",updatedAt:0});
@@ -2509,10 +2549,13 @@ const sig=s=>{ let t=0; for(const c of Object.values(s.cards)) t+=c.t; return [O
 const pronunciationSig=s=>[s.settings.trStyle||"easy",s.settings.translit].join("|");
 function applyMerged(merged,persist=true){ S=hydrate(merged); if(persist) persistLocal(); }
 function receiveMerged(merged,persist){
-  const before=sig(S), pronunciation=pronunciationSig(S);
+  const before=sig(S), pronunciation=pronunciationSig(S), reviews=S.reviewsToday, log=S.log;
   applyMerged(merged,persist);
   if(sig(S)!==before) afterRemoteChange();
-  else if(pronunciationSig(S)!==pronunciation&&!busy) RENDER[currentTab]();
+  else if(!busy){
+    const activityChanged=currentTab==="me"?S.reviewsToday!==reviews||canon(S.log)!==canon(log):currentTab==="today"&&S.reviewsToday!==reviews;
+    if(activityChanged||pronunciationSig(S)!==pronunciation) RENDER[currentTab]();
+  }
 }
 function pushRemote(opts){
   clearTimeout(saveTimer); if(!synced||!DB) return Promise.resolve();
@@ -2727,9 +2770,15 @@ function nextUnit(){
   if(stage===6) return {kind:"generate",stage:6,topic:null};
   return {kind:"consolidate",stage};
 }
-function touchDay(){ const o=nextStreak(S,today()); if(!o.newDay) return; S.streak=o.streak; S.freezes=o.freezes; S.freezeUsed=o.freezeUsed; S.lastDay=o.lastDay; S.reviewsToday=0; S.newToday=0; save(); }
-function logActivity(n){ const t=today(); S.log[t]=(S.log[t]||0)+(n||1);
-  const keys=Object.keys(S.log); if(keys.length>400) keys.sort().slice(0,keys.length-400).forEach(k=>delete S.log[k]); }
+function touchDay(){ const o=nextStreak(S,today()); if(!o.newDay) return; S.streak=o.streak; S.freezes=o.freezes; S.freezeUsed=o.freezeUsed; S.lastDay=o.lastDay; S.reviewsToday=0; S.newToday=0;
+  if(S.activity) setActivity(S,{},S.activity.log); save(); }
+function logActivity(n,review){
+  const t=today(), a=S.activity, log={...a?.log}; n=n||1;
+  const bump=(m,n)=>({...m,[activityWriter]:Math.min(Number.MAX_SAFE_INTEGER,(m?.[activityWriter]||0)+n)});
+  log[t]=bump(log[t],n); S.log[t]=(S.log[t]||0)+n;
+  if(review) S.reviewsToday++;
+  trimLog(S.log,log,S.lastDay); setActivity(S,review?bump(a?.reviews,1):a?.reviews||{},log);
+}
 const shownStreak=()=>visibleStreak(S,today());
 const harOn=()=>showHarakat(S.settings.harakat,currentStage());
 function showTr(){ const m=S.settings.translit; if(m!=="auto") return m; const st=currentStage(); return st<=1?"always":st===2?"tap":"never"; }
@@ -2739,7 +2788,7 @@ const synth=("speechSynthesis" in window)?window.speechSynthesis:null;
 let arVoices=[], arVoice=null, enVoice=null, TTS=null, audioGen=0, curUtt=null, voiceOff=false, curNote=null, stallGen=-1, shownNote=null, ttsHooked=null, ttsPart=null, curRec=null;
 try{ voiceOff=localStorage.getItem(KEY+"-voice")==="hidden"; }catch(e){}
 const VOICE_NONE="This device has no speech voice, so Harf can't play audio here. The pronunciation lines show how each phrase sounds.";
-const VOICE_NOAR="No Arabic voice on this device, so audio may be silent. Android: Settings, Google Speech Services, install Arabic. iPhone: Settings, Accessibility, Spoken Content, Voices, Arabic. Windows: Settings, Time & language, Speech, add Arabic.";
+const VOICE_NOAR="No Arabic voice on this device, so audio may be silent. Android: Settings, Accessibility, Text-to-speech output, Install voice data, Arabic. iPhone: Settings, Accessibility, Read & Speak, Voices, Arabic. Windows: Settings, Time & language, Speech, add Arabic.";
 const VOICE_STALL="Audio didn't play on this device, so Harf carried on without it. Check the volume, or add an Arabic voice in the device's speech settings.";
 // one dismissible line about audio; Hide is remembered on this device only
 function voiceNote(text){ const note=$("#voice-note"); curNote=text||null; if(!note) return;
@@ -3205,10 +3254,12 @@ function startReview(onDone){
   // cards over today's cap wait for the next session; the top-up only brings in cards that come due while this one runs
   const held=new Set(planDay(liveCards(),S.suspended,Date.now(),{maxReviews:1e9}).reviews.filter(id=>!first.reviews.includes(id)));
   const topUp=()=>{ const due=planDay(liveCards(),S.suspended,Date.now(),{maxReviews:500,exclude:held}).reviews.filter(id=>!queue.includes(id)&&id!==cur); if(due.length){ total+=due.length; for(const id of due){ if(back.has(id)){ queue.splice(Math.min(queue.length,Math.max(0,3-(n-back.get(id)))),0,id); back.delete(id); } else queue.push(id); } } }; // a forgotten card returns once due, after three other cards at least
-  const finish=()=>{ clearTimeout(waitTimer); waitTimer=0; keyHandler=null; undo=null; cur=null; flush(); f.progress(total,total); f.body.textContent="";
+  const hadFocus=()=>{ const active=document.activeElement; return !active||active===document.body||f.body.contains(active); };
+  const finish=(moveFocus=hadFocus())=>{ clearTimeout(waitTimer); waitTimer=0; keyHandler=null; undo=null; cur=null; flush(); f.progress(total,total); f.body.textContent="";
     if(onDone&&n) S.session.done.review=1;
+    const go=el("button",{className:"btn primary wide",type:"button",textContent:"Continue",onclick:exit});
     f.body.append(el("div",{className:"stage"},el("p",{className:"en",textContent:n?"Review done":"Nothing due"}),el("p",{className:"tag",textContent:n?`${n} card${n>1?"s":""} reviewed. They'll come back as you start to forget them.`:"Learn a lesson and its phrases will show up here."}),
-      el("div",{className:"actions"},el("button",{className:"btn primary wide",type:"button",textContent:"Continue",onclick:exit})))); announce("Review done"); };
+      el("div",{className:"actions"},go))); if(moveFocus) go.focus({preventScroll:true}); announce("Review done"); };
   const undoBox=()=>{ if(!undo||sentFrom>=undo.stamp) return null; const box=el("div",{className:"row center"}); box.append(el("button",{className:"btn small ghost",type:"button",textContent:"Undo last grade",onclick:()=>undoLast(box)})); return box; };
   // puts the last graded card and the day's counters back exactly; refuses when a sync replaced the card since
   const undoLast=box=>{ const u=undo; if(!u) return; undo=null; const c=S.cards[u.id];
@@ -3216,6 +3267,7 @@ function startReview(onDone){
     if(sentFrom>=u.stamp) return refuse("That grade has already synced, so it can't be undone."); // an upload has started with this grade in it
     if(!c||JSON.stringify(packCard(c))!==u.after) return refuse("That card changed on another device, so it can't be undone.");
     S.cards[u.id]=u.card; Object.assign(S,u.day); if(u.logBefore) S.log=u.logBefore; else if(u.logVal===undefined) delete S.log[u.logKey]; else S.log[u.logKey]=u.logVal;
+    if(u.activity) S.activity=u.activity; else delete S.activity;
     S.session.day=u.sessionDay; if(u.review===undefined) delete S.session.done.review; else S.session.done.review=u.review; save();
     queue=queue.filter(x=>x!==u.id); back.delete(u.id); if(cur&&cur!==u.id) queue.unshift(cur); queue.unshift(u.id); n=u.n; next(); announce("Grade undone"); };
   // a second tap within 4 s deletes a word you added; the card goes from the queue, and so does an undo that would bring it back
@@ -3223,17 +3275,18 @@ function startReview(onDone){
     b.onclick=()=>{ if(!armed){ b.textContent="Tap again to delete"; announce("Tap again to delete"); armed=setTimeout(()=>{ armed=0; b.textContent="Delete this word"; },4000); return; }
         clearTimeout(armed); armed=0; deleteCustom(wid); n--; total--; queue=queue.filter(x=>x!==wid); back.delete(wid); if(undo&&undo.id===wid) undo=null; next(); }; return b; };
   const next=()=>{
-    clearTimeout(waitTimer); if(!f.alive()) return; f.body.textContent=""; keyHandler=null; topUp();
+    clearTimeout(waitTimer); if(!f.alive()) return; const moveFocus=hadFocus(); f.body.textContent=""; keyHandler=null; topUp();
     const live=id=>ITEMS[id]&&S.cards[id]; // a word deleted on another device is merged in under an open review
     queue=queue.filter(live); for(const id of [...back.keys()]) if(!live(id)) back.delete(id); if(undo&&!live(undo.id)) undo=null;
     if(!queue.length){
       const now=Date.now(); const soon=Object.entries(liveCards()).filter(([id,c])=>!isHidden(S.suspended,id)&&!held.has(id)&&dueAt(c)>now&&dueAt(c)-now<=10*60000).sort((a,b)=>dueAt(a[1])-dueAt(b[1])); // when it really comes back, and never one held for the next days
       if(soon.length&&n){ const ms=dueAt(soon[0][1])-now; if(holdLeft(Date.now())>0) persistLocal(); else flush(); cur=null; // not while the last grade can still be undone
+        const go=el("button",{className:"btn primary wide",type:"button",textContent:"Finish for now",onclick:()=>finish()});
         f.body.append(el("div",{className:"stage"},undoBox(),el("p",{className:"en",textContent:`${soon.length} card${soon.length>1?"s":""} come${soon.length>1?"":"s"} back ${whenLabel(ms)}`}),
           el("p",{className:"tag",textContent:"New and forgotten cards return after a short gap on purpose: recalling after a pause is what makes them stick. Wait here, or finish and they'll be on Today."}),
-          el("div",{className:"actions"},el("button",{className:"btn primary wide",type:"button",textContent:"Finish for now",onclick:finish}))));
+          el("div",{className:"actions"},go))); if(moveFocus) go.focus({preventScroll:true});
         waitTimer=setTimeout(()=>{ if(f.alive()) next(); },Math.min(ms+500,30000)); return; }
-      return finish();
+      return finish(moveFocus);
     }
     const id=queue.shift(); cur=id; const it=ITEMS[id]; const hv=harOn(); const nShown=n; n++; f.progress(n-1,total);
     const card=S.cards[id]; const mode=cardMode(card,it.msaTrack||it.receptive,it.sentence);
@@ -3273,16 +3326,17 @@ function startReview(onDone){
     ap(ans,shiftChip(it),el("div",{className:"row center"},mode==="produce"||mode==="build"?[playBtn(it.ar),slowBtn(it.ar)]:null,!it.sentence&&!it.msaTrack?nativeLink(it):null),
       isLeech(card)?el("p",{},el("span",{className:"chip",textContent:"Tricky card: get a memory aid in Progress"})):null,
       el("details",{className:"more"},el("summary",{textContent:"Problem with this card?"}),el("div",{className:"row"},el("button",{className:"btn small ghost",type:"button",textContent:"Hide it from reviews",onclick:()=>{ S.suspended[id]=Date.now(); save(); next(); }}),it.unit==="custom"?delBtn(id):null)));
-    const grade=g=>{ if(!live(id)){ n--; return next(); } const logKey=today(), logVal=S.log[logKey], logBefore=Object.keys(S.log).length>=400?Object.assign({},S.log):null; // the log drops its oldest day past 400
-      const snap={id,n:nShown,card:Object.assign({},S.cards[id]),day:{reviewsToday:S.reviewsToday,newToday:S.newToday,streak:S.streak,freezes:S.freezes,freezeUsed:S.freezeUsed,lastDay:S.lastDay},logKey,logVal,logBefore,sessionDay:S.session.day,review:S.session.done.review};
-      touchDay(); S.cards[id]=gradedCard(id,S.cards[id],g,Date.now()); S.reviewsToday++; logActivity(1);
+    const grade=g=>{ if(!live(id)){ n--; return next(); } const logKey=today(), logVal=S.log[logKey], logBefore=Object.keys(S.log).length>=LOG_DAYS?Object.assign({},S.log):null;
+      const snap={id,n:nShown,card:Object.assign({},S.cards[id]),day:{reviewsToday:S.reviewsToday,newToday:S.newToday,streak:S.streak,freezes:S.freezes,freezeUsed:S.freezeUsed,lastDay:S.lastDay},logKey,logVal,logBefore,activity:S.activity,sessionDay:S.session.day,review:S.session.done.review};
+      touchDay(); S.cards[id]=gradedCard(id,S.cards[id],g,Date.now()); logActivity(1,true);
       snap.after=JSON.stringify(packCard(S.cards[id])); undo=snap; if(g===0) back.set(id,n);
       snap.stamp=saveSeq+1; undoHold={at:Date.now(),open:()=>undo===snap&&sentFrom<snap.stamp&&f.alive()&&!!S.cards[id]&&JSON.stringify(packCard(S.cards[id]))===snap.after}; // uploads wait a few seconds so this can still be taken back
       save(); if(onDone) S.session.done.review=1; next(); };
     const gr=el("div",{className:"grades",role:"group","aria-label":"How well did you know it?"});
-    const reveal=()=>{ if(!ans.hidden) return; ans.hidden=false; acts.textContent="";
+    const reveal=()=>{ if(!ans.hidden) return;
       const opened=trTap?.firstElementChild, focused=document.activeElement;
       const restoreFocus=focused&&opened?.contains(focused);
+      const moveFocus=focused&&(focused===stage||acts.contains(focused)); ans.hidden=false; acts.textContent="";
       if(answerTr&&opened?.classList.contains("tr")) answerTr.replaceWith(opened);
       if(trTap) trTap.remove();
       const now=Date.now();
@@ -3290,6 +3344,7 @@ function startReview(onDone){
         gr.append(el("button",{className:"btn"+(g===(suggest>=0?suggest:2)?" primary":""),type:"button",onclick:()=>grade(g)},el("span",{},lab,el("kbd",{textContent:String(g+1)})),el("small",{textContent:whenLabel(nx.st<0?nx.i*DAY:nx.d-now)}))); });
       acts.append(gr); if(mode!=="listen"&&mode!=="build") auto(it.ar);
       if(restoreFocus&&focused.isConnected) focused.focus({preventScroll:true});
+      else if(moveFocus) gr.firstElementChild.focus({preventScroll:true});
       try{ ans.scrollIntoView({block:"nearest"}); }catch(e){} }; // on a short screen (phone on its side) the answer would sit under the grade buttons
     if(mode!=="build") acts.append(el("button",{className:"btn primary wide",type:"button",textContent:"Show answer",onclick:reveal}));
     stage.append(ans,acts); focusCard(stage);
@@ -3645,11 +3700,13 @@ Return ONLY JSON: {"title": English title, "lines": [{"ar","tr","en"}], "questio
       p.append(el("div",{className:"row"},el("button",{className:"btn small",type:"button",onclick:()=>sayQueue(lines.flatMap(l=>[{text:l.ar},{pause:500}]))},icon("play"),el("span",{textContent:"Play the story"}))));
       lines.forEach(l=>{ const en=el("p",{className:"en",hidden:true,textContent:displayTr(l.en)});
         p.append(el("div",{className:"line",style:"grid-template-columns:1fr"},el("div",{className:"txt"},el("button",{className:"line-play",type:"button",onclick:()=>say(l.ar)},arSpan(l.ar),icon("play")),trLine(String(l.tr||"")),en,el("div",{className:"row"},el("button",{className:"btn small ghost",type:"button",textContent:"English",onclick:()=>{ en.hidden=!en.hidden; }}))))); });
-      if(r.question&&Array.isArray(r.question.options)){ const fb=el("p",{className:"feedback",role:"status"}); const o=el("div",{className:"options"});
-        const options=[...new Set(r.question.options)], labels=options.map(op=>displayTr(op));
+      const q=r.question, nfc=s=>typeof s==="string"&&s.trim()?s.normalize("NFC"):"", answer=nfc(q?.answer);
+      const options=Array.isArray(q?.options)?[...new Set(q.options.map(nfc).filter(Boolean))]:[];
+      if(options.includes(answer)){ const fb=el("p",{className:"feedback",role:"status"}); const o=el("div",{className:"options"});
+        const labels=options.map(op=>displayTr(op));
         const label=op=>{ const shown=displayTr(op); return labels.indexOf(shown)===labels.lastIndexOf(shown)?shown:op; };
-        options.forEach(op=>o.append(el("button",{className:"btn",type:"button",textContent:label(op),onclick:e=>{ if(o.dataset.done) return; o.dataset.done="1"; const ok=op===r.question.answer; e.currentTarget.classList.add(ok?"right":"wrong"); fb.className="feedback "+(ok?"ok":"no"); fb.textContent=ok?"Right":"Answer: "+label(r.question.answer); touchDay(); logActivity(1); save(); }})));
-        box.append(el("div",{className:"stage"},el("p",{className:"en",textContent:displayTr(r.question.q)}),o,fb)); }
+        options.forEach(op=>o.append(el("button",{className:"btn",type:"button",textContent:label(op),onclick:e=>{ if(o.dataset.done) return; o.dataset.done="1"; const ok=op===answer; e.currentTarget.classList.add(ok?"right":"wrong"); fb.className="feedback "+(ok?"ok":"no"); fb.textContent=ok?"Right":"Answer: "+label(answer); touchDay(); logActivity(1); save(); }})));
+        box.append(el("div",{className:"stage"},el("p",{className:"en",textContent:displayTr(q.q)}),o,fb)); }
       const nw=el("div",{className:"row"}); (Array.isArray(r.new_words)?r.new_words:[]).slice(0,4).forEach(w=>{ if(!w||typeof w.ar!=="string"||typeof w.en!=="string") return; const b=el("button",{className:"btn small",type:"button",textContent:"+ "+w.ar+" ("+displayTr(w.en)+")",onclick:()=>{ addCustom(w); b.disabled=true; b.textContent="Added"; }}); nw.append(b); });
       if(nw.children.length) box.append(el("p",{className:"tag",textContent:"New words, tap to add to your cards:"}),nw);
     }catch(err){ box.textContent=""; box.append(el("p",{className:"feedback no",textContent:err&&err.code==="rate_limited"?"Too many requests. Try again in a minute.":"Couldn't write a story just now. Try again."})); }
@@ -3757,14 +3814,14 @@ Return ONLY JSON: {"hook": one or two sentences in English, "example_ar", "examp
   if(pwa&&!standalone()){
     if(installEvt) sec.append(el("button",{className:"btn small",type:"button",textContent:"Install Harf as an app",onclick:()=>{ const e=installEvt; installEvt=null; e.prompt(); e.userChoice.catch(()=>{}).then(()=>renderMe()); }}));
     else sec.append(el("p",{className:"tag",style:"max-width:62ch;margin-top:6px",textContent:/iPhone|iPad|iPod/.test(navigator.userAgent)
-      ?"To add it to your home screen: Share, then Add to Home Screen. The home screen app keeps its own progress, separate from Safari, so add it before you start or move your progress across with a backup."
-      :"To install it, open Chrome or Edge's menu and look for Install (on Android: Install and create shortcut). It then opens in its own window and works offline."})); }
+      ?"To add it to your home screen: tap Share (it may be under the ⋯ page menu), then Add to Home Screen, turn on Open as Web App, then Add. The home screen app keeps its own progress, separate from Safari, so add it before you start or move your progress across with a backup."
+      :"To install it, open Chrome or Edge's menu and look for Install (on Android: ⋮, then Install and create shortcut, or Install app). It then opens in its own window and works offline."})); }
   if(pwa) ghPanel(sec);
   sec.append(el("h2",{style:"margin-top:26px",textContent:"Settings"}));
   const select=(id,label,opts,val,onch)=>{ const s=el("select",{id}); opts.forEach(([v,l])=>s.append(el("option",{value:String(v),textContent:l,selected:String(val)===String(v)}))); s.onchange=()=>onch(s.value); return el("div",{className:"setting"},el("label",{htmlFor:id,textContent:label}),s); };
   const changePronunciation=(key,id)=>v=>{ S.settings[key]=v;
-    if(key==="trStyle") S.settings.trStyleAt=Math.max(Date.now(),(S.settings.trStyleAt||0)+1);
-    save(); renderMe(); $("#"+id)?.focus({preventScroll:true}); };
+    if(key==="trStyle"){ S.settings.trStyleAt=Math.min(Number.MAX_SAFE_INTEGER,Math.max(Date.now(),(S.settings.trStyleAt||0)+1)); queueSave(); }
+    else save(); renderMe(); $("#"+id)?.focus({preventScroll:true}); };
   sec.append(pronunciationKey(),select("set-tr-style","Pronunciation style",[["easy","Easy spelling"],["detailed","Detailed symbols"]],S.settings.trStyle||"easy",changePronunciation("trStyle","set-tr-style")),
     select("set-translit","Pronunciation lines",[["auto","Fade out as I level up"],["always","Always show"],["tap","Show on tap"],["never","Never show"]],S.settings.translit,changePronunciation("translit","set-translit")),
     select("set-harakat","Vowel marks",[["auto","Auto"],["always","Always"],["never","Never"]],S.settings.harakat,v=>{ S.settings.harakat=v; save(); }),

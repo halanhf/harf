@@ -4,6 +4,7 @@ const assert=require("node:assert/strict");
 const fs=require("node:fs");
 const vm=require("node:vm");
 const path=require("node:path");
+const {webcrypto}=require("node:crypto");
 const html=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");
 const block=id=>{const m=html.match(new RegExp(`<script id="${id}">([\\s\\S]*?)</script>`));assert.ok(m,`script ${id} missing`);return m[1];};
 const ctx={module:{exports:{}},TextEncoder,TextDecoder,atob,btoa};
@@ -174,7 +175,7 @@ const findId=(n,id)=>!n?null:n.id===id?n:(n.children||[]).map(c=>findId(c,id)).f
 function fakeEl(tag){ const e={tag,attrs:{},children:[],setAttribute(k,v){ e.attrs[k]=String(v); },append(...k){ e.children.push(...k); }}; Object.defineProperty(e,"textContent",{get:()=>e._t||"",set:v=>{ e._t=String(v); e.children=[]; }}); return e; }
 function loadUi(o={}){
   const store=o.store||new Map(Object.entries(o.saved||{})); const note={hidden:true,textContent:""}; const on={}, calls=[], timers=new Map(); let tid=0;
-  const env={module:{exports:{}},TextEncoder,TextDecoder,atob,btoa,AbortController,
+  const env={module:{exports:{}},TextEncoder,TextDecoder,atob,btoa,AbortController,crypto:webcrypto,
     setTimeout:(f,ms)=>{ timers.set(++tid,{f,ms}); return tid; },clearTimeout:id=>{ timers.delete(id); },
     $:s=>s==="#sync-note"?note:findId(env.rootEl,s.slice(1)),
     localStorage:{getItem:k=>store.has(k)?store.get(k):null,setItem:(k,v)=>{ store.set(k,String(v)); },removeItem:k=>{ store.delete(k); }},
@@ -1643,6 +1644,29 @@ test("AI story quiz distinguishes colliding Easy labels and grades each original
   press(byText(sec,"Another story")); await tick();
   press(byText(sec,"Sēf")); assert.match(txt(sec),/Right/); assert.ok(byText(sec,"Sēf").classList.contains("right"));
 });
+test("AI story quizzes require a valid answer and discard blank or non-string options",async()=>{
+  for(const answer of [undefined,null,""," ","Two",1]){
+    const sc=loadScreens(), sec=talkOf(sc);
+    sc.env.SAMPLE={json:async()=>({lines:[],question:{q:"Which one?",options:[null,"One",1],answer}})};
+    sc.env.renderStory(sec); press(byText(sec,"Write me a story")); await tick();
+    assert.ok(texts(sec).includes("Play the story")); assert.ok(!texts(sec).includes("Which one?"));
+    assert.ok(!walk(sec).some(n=>n.className==="options"));
+  }
+  const sc=loadScreens(), sec=talkOf(sc);
+  sc.env.SAMPLE={json:async()=>({lines:[],question:{q:"Which one?",options:[null,""," ",1,"One"],answer:"One"}})};
+  sc.env.renderStory(sec); press(byText(sec,"Write me a story")); await tick();
+  assert.deepEqual(walk(sec).find(n=>n.className==="options").children.map(txt),["One"]);
+});
+test("AI story quiz combines canonically equivalent options and accepts the normalized answer",async()=>{
+  for(const trStyle of ["easy","detailed"]){
+    const sc=loadScreens({trStyle}), sec=talkOf(sc);
+    sc.env.SAMPLE={json:async()=>({lines:[],question:{q:"Who?",options:["\u1e62ayf","S\u0323ayf","Sayf"],answer:"S\u0323ayf"}})};
+    sc.env.renderStory(sec); press(byText(sec,"Write me a story")); await tick();
+    assert.deepEqual(walk(sec).find(n=>n.className==="options").children.map(txt),["\u1e62ayf","Sayf"]);
+    const right=byText(sec,"\u1e62ayf"); press(right);
+    assert.ok(right.classList.contains("right")); assert.ok(texts(sec).includes("Right"));
+  }
+});
 test("Progress converts the memory hook and example while sending the saved transliteration to AI",async()=>{
   const sc=loadScreens({trStyle:"easy"}), me=uiEl("div"), asked=[]; me.id="me"; sc.env.rootEl=me; sc.env.DIALECT="Gulf Arabic";
   sc.env.SAMPLE={json:async q=>{ asked.push(q); return {hook:"Imagine shlōnak.",example_ar:"شلونك",example_tr:"shlōnak",example_en:"The word shlōnak."}; }};
@@ -1652,12 +1676,49 @@ test("Progress converts the memory hook and example while sending the saved tran
   assert.match(asked[0],/\(shlōnak\)/); assert.match(txt(me),/Imagine shlohnak.*The word shlohnak/s); plainScreen(me);
   assert.equal(exactControls(me).length,2);
   const style=byId(me,"set-tr-style"), before=sc.t.S().updatedAt; style.value="detailed"; style.onchange();
-  assert.equal(sc.t.serialize().settings.trStyle,"detailed"); assert.ok(sc.t.S().updatedAt>before);
-  const chosenAt=sc.t.serialize().settings.trStyleAt; assert.ok(chosenAt>0&&chosenAt<=sc.t.S().updatedAt);
+  assert.equal(sc.t.serialize().settings.trStyle,"detailed"); assert.equal(sc.t.S().updatedAt,before);
+  const chosenAt=sc.t.serialize().settings.trStyleAt; assert.ok(chosenAt>0);
   assert.ok(byId(me,"set-tr-style").focused); assert.match(txt(me),/shlōnak/);
   const visibility=byId(me,"set-translit"); visibility.value="never"; visibility.onchange();
   assert.equal(sc.t.serialize().settings.trStyleAt,chosenAt);
+  assert.ok(sc.t.S().updatedAt>before);
   assert.ok(byId(me,"set-translit").focused); assert.doesNotMatch(txt(me),/shlōnak/);
+});
+test("changing only spelling syncs through both stores without reverting a newer autoplay choice",async()=>{
+  const a={updatedAt:10,settings:{autoplay:true,trStyle:"easy",trStyleAt:10}}, b={...a,updatedAt:20,settings:{...a.settings,autoplay:false}};
+  for(const backend of ["account","github"]){
+    const db=fakeDb({[P+"progress"]:L.splitProgress(b).meta}), hub=hubWith(b);
+    const sc=loadScreens({ui:backend==="github"?{pwa:true,fetch:hub.fetch,saved:{[KEY+"-gh"]:CFG}}:{}}), {t,env}=sc;
+    if(backend==="account") t.use(db,"u1");
+    t.setS(a); const me=uiEl("div"); me.id="me"; env.rootEl=me; env.renderMe();
+    const style=byId(me,"set-tr-style"); style.value="detailed"; style.onchange();
+    assert.equal(t.S().updatedAt,10); assert.equal(JSON.parse(t.store.get(KEY)).settings.trStyle,"detailed");
+    const merged=L.mergeProgress(t.serialize(),b);
+    assert.equal(merged.settings.autoplay,false); assert.equal(merged.settings.trStyle,"detailed");
+    t.runTimers(); await tick();
+    const meta=backend==="account"?db.m.get(P+"progress"):hub.json("progress.json");
+    assert.equal(meta.updatedAt,20); assert.equal(meta.settings.autoplay,false); assert.equal(meta.settings.trStyle,"detailed");
+  }
+});
+test("a restored unsafe spelling timestamp falls back to save time and the next Detailed choice wins",async()=>{
+  const backup={updatedAt:10,cards:{},settings:{trStyle:"easy",trStyleAt:9007199254740992}};
+  const sc=loadScreens({trStyle:"easy"}), {t,env}=sc, me=uiEl("div"); me.id="me"; env.rootEl=me; env.renderMe();
+  const file=byId(me,"import-file"); file.files=[{size:100,text:async()=>JSON.stringify({app:"harf-gulf",state:backup})}];
+  file.onchange(); await tick(); press(byText(me,"Restore it"));
+  assert.equal(t.S().settings.trStyleAt,10);
+  const style=byId(me,"set-tr-style"); style.value="detailed"; style.onchange();
+  assert.ok(Number.isSafeInteger(t.S().settings.trStyleAt));
+  for(const m of [L.mergeProgress(backup,t.serialize()),L.mergeProgress(t.serialize(),backup)]) assert.equal(m.settings.trStyle,"detailed");
+});
+test("a restored far-future spelling timestamp falls back and the next Detailed choice wins",async()=>{
+  const backup={updatedAt:10,cards:{},settings:{trStyle:"easy",trStyleAt:Number.MAX_SAFE_INTEGER}};
+  const sc=loadScreens({trStyle:"easy"}), {t,env}=sc, me=uiEl("div"); me.id="me"; env.rootEl=me; env.renderMe();
+  const file=byId(me,"import-file"); file.files=[{size:100,text:async()=>JSON.stringify({app:"harf-gulf",state:backup})}];
+  file.onchange(); await tick(); press(byText(me,"Restore it"));
+  const restored=t.serialize(); assert.equal(restored.settings.trStyleAt,10);
+  const style=byId(me,"set-tr-style"); style.value="detailed"; style.onchange();
+  for(const m of [L.mergeProgress(restored,t.serialize()),L.mergeProgress(t.serialize(),restored)]) assert.equal(m.settings.trStyle,"detailed");
+  t.on.storage({key:KEY,newValue:JSON.stringify(backup)}); assert.equal(t.S().settings.trStyle,"detailed");
 });
 test("review displays a saved custom word and both Standard Arabic row variants through the pronunciation setting",()=>{
   for(const [gulf,expected] of [["G~ shlōnak","shlohnak"],["M الحين il-ḥīn","il-heen"]]){
@@ -2065,6 +2126,111 @@ function reviewSix(own,late){ // own: the first card is a word the learner added
   const full=()=>{ const p=t.serialize(); delete p.updatedAt; return JSON.stringify(p); };
   return {sc,env,t,b,shown,grade,full,at:ms=>{ env.__now+=ms; }};
 }
+const activityDate="2026-05-02", laterActivityDate="2026-05-03";
+const counted=(id,n,t=activityDate)=>({lastDay:t,reviewsToday:n,log:{[t]:n},activity:{reviews:{[id]:n},log:{[t]:{[id]:n}}}});
+const totals=p=>[p.reviewsToday,{...p.log}];
+const activityOf=p=>L.canon([p.reviewsToday,p.log,p.activity||null]);
+test("offline reviews of different cards add across devices and keep the log total in sync metadata",()=>{
+  const a=reviewSix(), b=reviewSix(undefined,true); b.env.__now=a.env.__now;
+  assert.equal(a.shown(),"x.0"); assert.equal(b.shown(),"x.1");
+  a.grade("Easy"); b.grade("Easy"); assert.equal(b.shown(),"x.2"); b.grade("Easy");
+  const m=L.mergeProgress(a.t.serialize(),b.t.serialize());
+  assert.deepEqual(totals(m),[3,{[m.lastDay]:3}]);
+  const {meta,shards}=L.splitProgress(m);
+  assert.equal(activityOf(L.joinProgress(meta,shards)),activityOf(m));
+});
+test("activity merges commute, are idempotent and associate across three devices",()=>{
+  const a=counted("000000000000000a",20), b=counted("000000000000000b",30), c=counted("000000000000000c",5);
+  const merge=L.mergeProgress, ab=merge(a,b);
+  assert.deepEqual(totals(ab),[50,{[activityDate]:50}]);
+  for(const m of [merge(ab,ab),merge(ab,a),merge(a,ab),merge(b,a)]) assert.equal(activityOf(m),activityOf(ab));
+  for(const [x,y,z] of [[a,b,c],[b,c,a],[c,a,b]]){
+    const l=merge(merge(x,y),z), r=merge(x,merge(y,z));
+    assert.deepEqual(totals(l),[55,{[activityDate]:55}]);
+    assert.equal(activityOf(l),activityOf(r));
+  }
+  const more=counted("000000000000000a",21);
+  assert.deepEqual(totals(merge(ab,more)),[51,{[activityDate]:51}]);
+});
+test("older copies supply a floor in either merge order and a field-dropping round trip adds nothing",()=>{
+  const a=counted("000000000000000a",20), b=counted("000000000000000b",30), m=L.mergeProgress(a,b);
+  const legacy={lastDay:activityDate,reviewsToday:70,log:{[activityDate]:80}};
+  for(const p of [L.mergeProgress(m,legacy),L.mergeProgress(legacy,m)]){
+    assert.deepEqual(totals(p),[70,{[activityDate]:80}]); assert.equal(L.canon(p.activity),L.canon(m.activity));
+    const {activity,...roundTrip}=p;
+    for(const closed of [L.mergeProgress(p,roundTrip),L.mergeProgress(roundTrip,p)]) assert.equal(activityOf(closed),activityOf(p));
+  }
+  const {activity,...roundTrip}=m;
+  assert.equal(activityOf(L.mergeProgress(L.mergeProgress(a,roundTrip),b)),activityOf(m));
+  assert.equal(activityOf(L.mergeProgress(L.mergeProgress(a,b),roundTrip)),activityOf(m));
+});
+test("a later day replaces today's writers and keeps both days in the log unless reset",()=>{
+  const a=counted("000000000000000a",20), b=counted("000000000000000b",3,laterActivityDate);
+  for(const m of [L.mergeProgress(a,b),L.mergeProgress(b,a)]){
+    assert.deepEqual(totals(m),[3,{[activityDate]:20,[laterActivityDate]:3}]);
+    assert.deepEqual({...m.activity.reviews},{"000000000000000b":3});
+  }
+  const reset={resetAt:Date.UTC(2026,4,2),resetDay:activityDate};
+  assert.equal(L.mergeProgress(a,reset).activity,undefined);
+  assert.deepEqual(totals(L.mergeProgress(a,reset)),[0,{}]);
+});
+test("cleanIn discards malformed activity and keeps only the latest 400 log totals",()=>{
+  const writer="000000000000000a", t=loadUi();
+  const clean=state=>{ t.env.__raw=state; return vm.runInContext("cleanIn(__raw)",t.env); };
+  const broken=clean({lastDay:activityDate,reviewsToday:2,log:{[activityDate]:3},activity:{reviews:[1],log:{
+    [activityDate]:{[writer]:{n:4},"000000000000000b":9007199254740992,"not-a-writer":1},"2026-02-30":{[writer]:10}
+  }}});
+  assert.equal(broken.activity,undefined); assert.deepEqual(totals(broken),[2,{[activityDate]:3}]);
+  const log=Object.fromEntries(Array.from({length:401},(_,i)=>[new Date(Date.UTC(2025,0,1)+i*DAY).toISOString().slice(0,10),{[writer]:1}]));
+  const c=clean({lastDay:Object.keys(log).at(-1),activity:{log}});
+  assert.equal(Object.keys(c.log).length,400); assert.equal(Object.keys(c.activity.log).length,30);
+  assert.equal(c.log["2025-01-01"],undefined); assert.equal(c.log["2025-01-02"],1);
+});
+test("activity compacts 400 days of writers without losing totals or counting old copies twice",()=>{
+  const log={}, counts={}, expected={}, writers=Array.from({length:10},(_,i)=>i.toString(16).padStart(16,"0"));
+  for(let i=0;i<400;i++){
+    const day=new Date(Date.parse(activityDate)-(399-i)*DAY).toISOString().slice(0,10);
+    counts[day]=Object.fromEntries(writers.map(k=>[k,i+1]));
+    log[day]=10*(i+1)+(i%2?1:-1); expected[day]=Math.max(log[day],10*(i+1));
+  }
+  const raw={lastDay:activityDate,log,activity:{log:counts}}, merge=L.mergeProgress;
+  const compact=L.cleanSaved(raw,Date.parse(activityDate),activityDate);
+  assert.deepEqual({...compact.log},expected);
+  assert.deepEqual(Object.keys(compact.activity.log),Object.keys(counts).slice(-30));
+  for(const m of [merge(raw,raw),merge(compact,raw),merge(raw,compact),merge(compact,compact)]) assert.equal(activityOf(m),activityOf(compact));
+  const old=Object.keys(counts).at(-31); counts[old][writers[0]]+=10;
+  expected[old]+=9;
+  for(const m of [merge(compact,raw),merge(raw,compact)]){
+    assert.deepEqual({...m.log},expected); assert.equal(m.activity.log[old],undefined);
+    assert.equal(activityOf(merge(m,raw)),activityOf(m));
+  }
+});
+test("copies of local storage keep old activity and allocate independent writers for new activity",()=>{
+  const r=reviewSix(); r.grade("Easy"); const original=r.t.serialize(), copied=new Map(r.t.store);
+  const copies=[loadUi({store:copied}),loadUi({store:new Map(copied)})];
+  for(const t of copies){ t.env.__now=r.env.__now; vm.runInContext("Date.now=()=>__now;"+cut("function touchDay","const shownStreak")+"logActivity(1,true); save();",t.env); }
+  const merged=L.mergeProgress(copies[0].serialize(),copies[1].serialize());
+  assert.deepEqual(totals(merged),[3,{[original.lastDay]:3}]);
+  assert.equal(Object.keys(merged.activity.reviews).length,3);
+});
+test("an activity-only merge updates the open Progress view",()=>{
+  const t=loadUi(), a=counted("000000000000000a",20), b=counted("000000000000000b",30);
+  t.setS(a); t.env.currentTab="me"; t.env.RENDER.me=()=>t.calls.push("progress");
+  t.on.storage({key:KEY,newValue:JSON.stringify(b)});
+  assert.deepEqual(t.calls,["progress"]); assert.deepEqual(totals(t.S()),[50,{[activityDate]:50}]);
+  t.on.storage({key:KEY,newValue:JSON.stringify(b)}); assert.deepEqual(t.calls,["progress"]);
+});
+test("undo restores the activity increments, the earlier day and an evicted log entry exactly",()=>{
+  const r=reviewSix(), t=r.t, writer="000000000000000a";
+  const days=vm.runInContext("Array.from({length:400},(_,i)=>daysAgo(400-i))",r.env);
+  const lastDay=days.at(-1), reviews={[writer]:7}, log=Object.fromEntries(days.map(k=>[k,7]));
+  Object.assign(t.S(),{lastDay,reviewsToday:7,log,activity:{reviews,log:Object.fromEntries(days.map(k=>[k,reviews]))}});
+  const before=r.full(), today=vm.runInContext("today()",r.env); r.grade("Easy");
+  assert.notEqual(today,lastDay); assert.equal(t.S().reviewsToday,1); assert.deepEqual(Object.values(t.S().activity.reviews),[1]);
+  assert.equal(t.S().log[days[0]],undefined); assert.equal(t.S().activity.log[days.at(-30)],undefined);
+  assert.equal(Object.keys(t.S().activity.log).length,30); assert.equal(t.S().log[days.at(-30)],7); assert.ok(t.S().activity.log[today]);
+  press(byText(r.b(),"Undo last grade")); assert.equal(r.full(),before);
+});
 test("review: a card you forgot comes back after three other cards when a minute has already passed",()=>{
   const r=reviewSix(), seen=[r.shown()]; r.grade("Forgot"); r.at(61000);
   for(let i=0;i<5;i++){ seen.push(r.shown()); r.grade("Got it"); } assert.deepEqual(seen,["x.0","x.1","x.2","x.3","x.0","x.4"]);
@@ -2127,6 +2293,20 @@ test("review: Finish for now ends the wait; the waiting timer does not bring the
   press(byText(b(),"Show answer")); press(walk(b()).find(n=>txt(n).startsWith("Got it")&&n.tag==="button")); assert.ok(/comes back in/.test(texts(b()).join(" ")));
   press(byText(b(),"Finish for now")); assert.ok(texts(b()).includes("Review done")); t.runTimers();
   assert.ok(texts(b()).includes("Review done"),texts(b()).join("|")); assert.equal(t.timers.size,0,"no timer left");
+});
+test("review waiting refresh and Continue only request focus from inside the review or the page body",()=>{
+  for(const where of ["inside","outside","body",null]){
+    const sc=loadScreens({harakat:"never"}), {env,t}=sc, doc=env.document;
+    t.S().cards={"u1.0":sc.card(0,0,0)}; env.sched=(c,g,n)=>L.schedule(c,g,n,0.9);
+    vm.runInContext(cut("function touchDay","const shownStreak"),env);
+    env.startReview(null); const b=sc.spy.view.body, close=uiEl("button"); doc.body=uiEl("body");
+    press(byText(b,"Show answer")); press(walk(b).find(n=>txt(n).startsWith("Got it")&&n.tag==="button"));
+    const active=go=>where==="inside"?go:where==="outside"?close:where==="body"?doc.body:null;
+    doc.activeElement=active(byText(b,"Finish for now")); t.runTimers();
+    const go=byText(b,"Finish for now"); assert.equal(!!go.focused,where!=="outside");
+    doc.activeElement=active(go); press(go);
+    assert.equal(!!byText(b,"Continue").focused,where!=="outside");
+  }
 });
 const WORD={id:"cabc1",ar:"قهوة",tr:"gahwa",en:"coffee"}, wcard=()=>[1,5,2,GT+9999,0,GT+60,-1,1];
 test("delete my own word: a second tap deletes the word and its card; the first tap wears off; course cards have no such button",()=>{

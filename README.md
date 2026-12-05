@@ -25,8 +25,8 @@ I use the claude.ai version day to day. The offline app is the backup plan.
 ### The claude.ai version on your phone and PC
 
 1. Open the Harf artifact link on both devices, signed in to the same Claude account. (The link isn't in this repo on purpose. It's in my artifacts list on claude.ai.)
-2. **iPhone:** open the link in Safari, tap Share (or the page menu, then Share), tap **Add to Home Screen**, then **Add**. If it offers **Open as Web App**, leave that on. The home screen version doesn't share Safari's sign-in, so expect to sign in to Claude once more inside it.
-3. **Android:** open the link in Chrome, tap the ⋮ menu, then **Add to home screen** (newer Chrome calls it **Install and create shortcut**).
+2. **iPhone:** open the link in Safari, tap **Share** (it may be under the **⋯** page menu), **Add to Home Screen**, turn on **Open as Web App**, then **Add**. The home screen version doesn't share Safari's sign-in, so expect to sign in to Claude once more inside it.
+3. **Android:** open the link in Chrome, **⋮**, **Install and create shortcut** (or **Install app**).
 4. **Windows:** in Chrome, ⋮ menu, **Cast, save and share**, **Install page as app…**. In Edge, **Settings and more (…)**, **More tools**, **Apps**, **Install this site as an app**. Then right-click its taskbar icon and pin it.
 
 Any web page can go on the home screen this way, so it's a shortcut to the claude.ai page rather than a real install. It needs internet, it needs you signed in, and nothing works offline. If the artifact ever gets a new link, add the icon again. I couldn't check from here whether claude.ai opens it in its own window or in the browser, so that bit is untested.
@@ -49,8 +49,8 @@ Always use exactly http://127.0.0.1:8000. The browser keeps progress per address
 
 It's live at **https://halanhf.github.io/harf/** (GitHub Pages, deployed from `docs/` on `main`; every push to `main` redeploys it).
 
-- **iPhone:** open it in Safari, Share, **Add to Home Screen**.
-- **Android:** open it in Chrome, ⋮, **Install app**.
+- **iPhone:** open it in Safari, tap **Share** (it may be under the **⋯** page menu), **Add to Home Screen**, turn on **Open as Web App**, then **Add**.
+- **Android:** open it in Chrome, **⋮**, **Install and create shortcut** (or **Install app**).
 
 Open it once online; after that it works offline. Progress stays on that device unless you set up sync (see "Sync the offline app"). The backup download still works either way, so use it now and then.
 
@@ -58,8 +58,8 @@ Anyone with the address can open the app. That's fine: it's only the app. Progre
 
 Then put it on the phone:
 
-- **iPhone:** open the address in Safari, Share, **Add to Home Screen**, **Add**. The home screen app keeps its own progress, separate from Safari, so add it before you start, or move your progress across with a backup.
-- **Android:** open it in Chrome and go to Progress, **Install Harf as an app** (or ⋮ menu, **Install and create shortcut**, then **Install**).
+- **iPhone:** open it in Safari, tap **Share** (it may be under the **⋯** page menu), **Add to Home Screen**, turn on **Open as Web App**, then **Add**. The home screen app keeps its own progress, separate from Safari, so add it before you start, or move your progress across with a backup.
+- **Android:** open it in Chrome and go to Progress, **Install Harf as an app** (or **⋮**, **Install and create shortcut**, or **Install app**).
 
 ## First run
 
@@ -69,9 +69,10 @@ Worth setting in Progress, Settings straight away:
 
 - **Talk to me as**, so lessons and the chat use -ak or -ich forms for you.
 - **Play audio automatically**, off for quiet places.
+- **Pronunciation style**: **Easy spelling** (the default) writes the pronunciation lines in plain letters: aa, ee and oo for long vowels, ay and oh, an apostrophe for the throat sounds, and plain h, s, d, t and dh for the heavier sounds. Where the easy form differs, tap the line to see the exact spelling; choose **Detailed symbols** to use the exact spelling everywhere. The **Easy spelling key** beside the setting explains the letters. Lessons and progress are the same either way.
 - **Vowel marks**: Auto shows them on the Arabic in stages 1 and 2 and drops them from stage 3; Always or Never if you prefer.
 
-If there's no sound, your device has no Arabic voice. The app tells you where to add one (Android: Google Speech Services; iPhone: Accessibility, Spoken Content, Voices; Windows: Time & language, Speech).
+If there's no sound, your device has no Arabic voice. The app tells you where to add one (Android: Settings → Accessibility → Text-to-speech output → Install voice data → Arabic; iPhone: Settings → Accessibility → Read & Speak → Voices → Arabic; Windows: Time & language, Speech).
 
 ## Everyday use
 
