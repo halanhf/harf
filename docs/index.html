@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fDBLnztpyR5NDmjSr0nNw9Wrr4mxPSs/pGQt3hRhm/Q=' 'sha256-CJdIYHg7TdI/3ieH8L1BNGEmMvWw6W25m4xxO48oRj8=' 'sha256-9nKvQN7Zf+HiHz00BT+1MPBRYri+BrVwUlyQ8QUCafs=' 'sha256-/qD5y/fAX2wQJcr7KDu9sytO9t+N6Jz3mMbQTlBv3LU=' 'sha256-+XgoAk8AU6081FeaHuZvBob5vrUBLkeo2lkksYJKAIk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fDBLnztpyR5NDmjSr0nNw9Wrr4mxPSs/pGQt3hRhm/Q=' 'sha256-CJdIYHg7TdI/3ieH8L1BNGEmMvWw6W25m4xxO48oRj8=' 'sha256-A3O5cv7sRliq5PubgE8RWfquINfc6ZBYLTf3lzuJg94=' 'sha256-GT2va7EGMllOHrj+h12XlPYy4SOG3/TgU/xrMMB3mHU=' 'sha256-+XgoAk8AU6081FeaHuZvBob5vrUBLkeo2lkksYJKAIk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Harf Gulf Arabic</title>
 <meta name="description" content="Learn to speak Gulf Arabic from zero.">
@@ -2117,6 +2117,7 @@ function unpackCard(a){
 }
 const isLeech=c=>!!c&&c.l>=4;
 // days: "YYYY-MM-DD" keys in local time; arithmetic on the calendar date so a time-zone change can't skip or repeat a day
+const dayKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const dayNum=k=>{ const p=String(k||"").split("-").map(Number); return p.length===3&&p.every(n=>n>=0)?Math.round(Date.UTC(p[0],p[1]-1,p[2])/DAY):NaN; };
 // streak after activity on day t. a missed day can be covered by a freeze (earned every 7 days, hold up to 2)
 function nextStreak(st,t){
@@ -2159,15 +2160,15 @@ function mergeCounts(a,b){
   return out;
 }
 const countTotal=m=>Object.values(m).reduce((sum,n)=>Math.min(Number.MAX_SAFE_INTEGER,sum+n),0);
-function trimLog(log,counts,lastDay){
+function trimLog(log,counts,lastDay,todayKey){
   const keys=Object.keys(log); if(keys.length>LOG_DAYS) keys.sort().slice(0,keys.length-LOG_DAYS).forEach(k=>{ delete log[k]; delete counts[k]; });
-  const last=activityDay(lastDay)?dayNum(lastDay):NaN;
-  for(const k of Object.keys(counts)){ const age=last-dayNum(k); if(!(age>=0&&age<WRITER_DAYS)) delete counts[k]; }
+  const t=dayNum(todayKey), last=activityDay(lastDay)?dayNum(lastDay):NaN, ref=last===t+1?last:t;
+  for(const k of Object.keys(counts)){ const age=ref-dayNum(k); if(!(age>=0&&age<WRITER_DAYS)) delete counts[k]; }
 }
 function setActivity(o,reviews,log){
   if(Object.keys(reviews).length||Object.keys(log).length) o.activity={reviews,log}; else delete o.activity;
 }
-function mergeActivity(out,a,b={}){
+function mergeActivity(out,a,b={},todayKey){
   const day=out.lastDay||"", same=o=>(o.lastDay||"")===day;
   const ax=a.activity, bx=b.activity, al=a.log||{}, bl=b.log||{}, ac=ax?.log||{}, bc=bx?.log||{};
   const reviews=activityDay(day)?mergeCounts(same(a)?ax?.reviews:null,same(b)?bx?.reviews:null):{};
@@ -2180,7 +2181,8 @@ function mergeActivity(out,a,b={}){
     if(total) counts[k]=writers;
     if(total||own(al,k)||own(bl,k)) log[k]=Math.max(total,countValue(al[k]),countValue(bl[k]));
   }
-  trimLog(log,counts,day); out.log=log; setActivity(out,reviews,counts);
+  if(todayKey) trimLog(log,counts,day,todayKey);
+  out.log=log; setActivity(out,reviews,counts);
 }
 function cleanSaved(raw,now,todayKey){
   const o=raw&&typeof raw==="object"&&!Array.isArray(raw)?Object.assign({},raw):{};
@@ -2221,17 +2223,17 @@ function afterReset(o,R,RD,behind){
   if(behind){ o.seen={}; o.talks=0; }
   return o;
 }
-function spellingChoice(o,max=Infinity){
-  const {trStyle,trStyleAt}=o.settings||{};
+const validStyleAt=(n,max)=>Number.isSafeInteger(n)&&n>=0&&n<=max;
+function spellingChoice(o,max){
+  const settings=o.settings||{}, {trStyle,trStyleAt}=settings;
   if(trStyle!=="easy"&&trStyle!=="detailed") return null;
-  // a legacy explicit choice gets its save time once
-  const valid=n=>Number.isSafeInteger(n)&&n>=0&&n<=max;
-  const at=valid(trStyleAt)?trStyleAt:valid(o.updatedAt)?o.updatedAt:0;
-  return {trStyle,trStyleAt:at};
+  // a legacy choice gets its save time once. null keeps an invalid time unranked
+  const at=own(settings,"trStyleAt")?trStyleAt:o.updatedAt;
+  return {trStyle,trStyleAt:validStyleAt(at,max)?at:null};
 }
 // combine two saved copies of progress (packed form) so no device's work is lost: each card keeps its most recent
 // review, finished lessons and added words are unioned, and day counters come from whichever copy saw the later day
-function mergeProgress(a,b){
+function mergeProgress(a,b,now=Date.now(),todayKey=dayKey(new Date(now))){
   a=a||{}; b=b||{};
   // "start over" leaves a dated marker; each copy first loses what the later marker removes, then the two are combined
   const reset=(a.resetAt||0)>=(b.resetAt||0)?a:b, R=reset.resetAt||0;
@@ -2243,8 +2245,8 @@ function mergeProgress(a,b){
   const aNew=(a.updatedAt||0)>=(b.updatedAt||0), newer=aNew?a:b, older=aNew?b:a;
   const out=Object.assign({},older,newer);
   // only explicit choices from this reset count; simultaneous choices agree on easy
-  const [choice]=[a,b].filter(o=>(o.resetAt||0)===R).map(o=>spellingChoice(o)).filter(Boolean)
-    .sort((x,y)=>y.trStyleAt-x.trStyleAt||Number(y.trStyle==="easy")-Number(x.trStyle==="easy"));
+  const [choice]=[a,b].filter(o=>(o.resetAt||0)===R).map(o=>spellingChoice(o,now+DAY)).filter(Boolean)
+    .sort((x,y)=>(y.trStyleAt??-1)-(x.trStyleAt??-1)||Number(y.trStyle==="easy")-Number(x.trStyle==="easy"));
   if(choice||out.settings?.trStyle!==undefined||out.settings?.trStyleAt!==undefined){
     const {trStyle,trStyleAt,...settings}=out.settings||{};
     out.settings={...settings,...choice};
@@ -2272,7 +2274,7 @@ function mergeProgress(a,b){
   const day=la===lb?newer:la>lb?a:b;
   for(const f of ["streak","freezes","freezeUsed","lastDay","newToday"]) out[f]=day[f];
   if(la===lb){ out.streak=Math.max(a.streak||0,b.streak||0); out.newToday=Math.max(a.newToday||0,b.newToday||0); out.freezes=Math.min(a.freezes||0,b.freezes||0); }
-  mergeActivity(out,a,b);
+  mergeActivity(out,a,b,todayKey);
   const sa=Object.assign({day:"",done:{}},a.session), sb=Object.assign({day:"",done:{}},b.session);
   out.session=sa.day===sb.day?{day:sa.day,done:Object.assign({},sa.done,sb.done)}:((sa.day||"")>(sb.day||"")?sa:sb);
   out.msaDay=(a.msaDay||"")>(b.msaDay||"")?a.msaDay:(b.msaDay||"");
@@ -2402,7 +2404,7 @@ async function ghCycle(api,local,mem,opts){
       // every answer is in: only now merge and note what was read
       const got=Object.keys(files);
       if(meta||got.length){ const rest=Object.assign({},meta||{}); delete rest.shards; const cards={}; for(const n of got) cards[n]=isObj(files[n].cards)?files[n].cards:{};
-        cur=mergeProgress(cur,cleanSaved(joinProgress(rest,cards),opts.now,opts.today)); }
+        cur=mergeProgress(cur,cleanSaved(joinProgress(rest,cards),opts.now,opts.today),opts.now,opts.today); }
       if(meta){ w.sha[GH_META]=m.sha; w.body[GH_META]=canon(meta); } else { delete w.sha[GH_META]; delete w.body[GH_META]; }
       for(const n of got){ const p=ghFile(n); w.sha[p]=rs[need.indexOf(n)].sha; w.body[p]=canon(files[n]); }
       for(const n of gone){ delete w.sha[ghFile(n)]; delete w.body[ghFile(n)]; }
@@ -2471,7 +2473,6 @@ const stamp=(key,previous=0)=>{ if(key==="updatedAt") return seenUpdatedAt=Math.
   const t=Math.max(Math.round(Date.now()/60000),Math.round((seenCards[key]||0)/60000)+1,Math.round(previous/60000)+1)*60000;
   seenCards[key]=t; return t; };
 const gradedCard=(id,c,g,now)=>{ const next=sched(c,g,now); next.t=stamp(id,c&&c.t||0); return next; };
-const dayKey=d=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 const today=()=>dayKey(new Date(Date.now()));
 const daysAgo=n=>{ const d=new Date(Date.now()); d.setDate(d.getDate()-n); return dayKey(d); };
 function serialize(){ const o=Object.assign({},S,{cards:{}}); delete o.gen; for(const [k,c] of Object.entries(S.cards)) o.cards[k]=packCard(c); return clone(o); }
@@ -2482,7 +2483,7 @@ function hydrate(raw){ const o=clone(raw); const b=blank(); const s=Object.assig
   const st=s.settings, r=+st.retention; st.retention=r>=0.7&&r<=0.99?r:0.9; st.newPerDay=+st.newPerDay===2?2:1; st.autoplay=st.autoplay!==false;
   if(!["auto","always","tap","never"].includes(st.translit)) st.translit="auto"; if(!["auto","always","never"].includes(st.harakat)) st.harakat="auto"; if(!["","m","f"].includes(st.gender)) st.gender=""; if(!["auto","device","claude"].includes(st.voice)) st.voice="auto";
   for(const f of ["streak","freezes","reviewsToday","newToday","talks","resetAt","updatedAt"]) s[f]=isFinite(+s[f])?+s[f]:0;
-  const choice=spellingChoice(s);
+  const choice=spellingChoice(s,Date.now()+DAY);
   if(choice) st.trStyleAt=choice.trStyleAt; else{ delete st.trStyle; delete st.trStyleAt; }
   for(const f of ["lastDay","freezeUsed","msaDay","resetDay"]) if(typeof s[f]!=="string") s[f]="";
   s.custom=Array.isArray(s.custom)?s.custom.filter(c=>c&&typeof c.id==="string"&&/^c[0-9a-z]+$/.test(c.id)&&typeof c.ar==="string"&&c.ar).map(c=>({id:c.id,ar:c.ar.slice(0,80),tr:String(c.tr||"").slice(0,80),en:String(c.en||"").slice(0,80)})):[];
@@ -2777,7 +2778,7 @@ function logActivity(n,review){
   const bump=(m,n)=>({...m,[activityWriter]:Math.min(Number.MAX_SAFE_INTEGER,(m?.[activityWriter]||0)+n)});
   log[t]=bump(log[t],n); S.log[t]=(S.log[t]||0)+n;
   if(review) S.reviewsToday++;
-  trimLog(S.log,log,S.lastDay); setActivity(S,review?bump(a?.reviews,1):a?.reviews||{},log);
+  trimLog(S.log,log,S.lastDay,t); setActivity(S,review?bump(a?.reviews,1):a?.reviews||{},log);
 }
 const shownStreak=()=>visibleStreak(S,today());
 const harOn=()=>showHarakat(S.settings.harakat,currentStage());
@@ -3820,7 +3821,7 @@ Return ONLY JSON: {"hook": one or two sentences in English, "example_ar", "examp
   sec.append(el("h2",{style:"margin-top:26px",textContent:"Settings"}));
   const select=(id,label,opts,val,onch)=>{ const s=el("select",{id}); opts.forEach(([v,l])=>s.append(el("option",{value:String(v),textContent:l,selected:String(val)===String(v)}))); s.onchange=()=>onch(s.value); return el("div",{className:"setting"},el("label",{htmlFor:id,textContent:label}),s); };
   const changePronunciation=(key,id)=>v=>{ S.settings[key]=v;
-    if(key==="trStyle"){ S.settings.trStyleAt=Math.min(Number.MAX_SAFE_INTEGER,Math.max(Date.now(),(S.settings.trStyleAt||0)+1)); queueSave(); }
+    if(key==="trStyle"){ const now=Date.now(), prev=S.settings.trStyleAt; S.settings.trStyleAt=validStyleAt(prev,now+DAY)?Math.max(now,prev+1):now; queueSave(); }
     else save(); renderMe(); $("#"+id)?.focus({preventScroll:true}); };
   sec.append(pronunciationKey(),select("set-tr-style","Pronunciation style",[["easy","Easy spelling"],["detailed","Detailed symbols"]],S.settings.trStyle||"easy",changePronunciation("trStyle","set-tr-style")),
     select("set-translit","Pronunciation lines",[["auto","Fade out as I level up"],["always","Always show"],["tap","Show on tap"],["never","Never show"]],S.settings.translit,changePronunciation("translit","set-translit")),

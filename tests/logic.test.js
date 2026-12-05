@@ -142,6 +142,20 @@ test("the latest explicit spelling choice wins across merge orders and later sav
   assert.ok(t.S().updatedAt>easy.updatedAt); assert.equal(t.serialize().settings.trStyleAt,10);
   assert.equal(L.mergeProgress(t.serialize(),easy).settings.trStyle,"easy");
 });
+test("an invalid spelling timestamp loses to a valid choice despite a later save",()=>{
+  const at=Date.UTC(2026,4,2,12,5), saved=at+5*60000;
+  for(const trStyleAt of [saved+DAY+1,-1,Number.MAX_SAFE_INTEGER+1,null,undefined]){
+    const easy={updatedAt:saved,settings:{trStyle:"easy",trStyleAt}};
+    const cleaned=L.cleanSaved(easy,saved);
+    for(const time of [at,0]){
+      const detailed={updatedAt:at,settings:{trStyle:"detailed",trStyleAt:time}};
+      for(const other of [easy,cleaned]) for(const [a,b] of [[detailed,other],[other,detailed]]){
+        const m=L.mergeProgress(a,b,saved);
+        assert.equal(m.settings.trStyle,"detailed"); assert.equal(m.settings.trStyleAt,time);
+      }
+    }
+  }
+});
 test("a style-only sync redraws without feeding waiting sentence cards or restamping progress",async()=>{
   const unitsDone=Object.fromEntries(D.COURSE.slice(0,5).map(u=>[u.id,"2026-11-25"]));
   const old={updatedAt:10,unitsDone,settings:{trStyle:"easy",trStyleAt:10}};
@@ -1700,25 +1714,46 @@ test("changing only spelling syncs through both stores without reverting a newer
     assert.equal(meta.updatedAt,20); assert.equal(meta.settings.autoplay,false); assert.equal(meta.settings.trStyle,"detailed");
   }
 });
-test("a restored unsafe spelling timestamp falls back to save time and the next Detailed choice wins",async()=>{
+test("a restored unsafe spelling timestamp is unranked and the next Detailed choice wins",async()=>{
   const backup={updatedAt:10,cards:{},settings:{trStyle:"easy",trStyleAt:9007199254740992}};
   const sc=loadScreens({trStyle:"easy"}), {t,env}=sc, me=uiEl("div"); me.id="me"; env.rootEl=me; env.renderMe();
   const file=byId(me,"import-file"); file.files=[{size:100,text:async()=>JSON.stringify({app:"harf-gulf",state:backup})}];
+  const before=L.mergeProgress(t.serialize(),t.serialize()).settings.trStyleAt;
   file.onchange(); await tick(); press(byText(me,"Restore it"));
-  assert.equal(t.S().settings.trStyleAt,10);
+  assert.equal(t.S().settings.trStyleAt,before); // the device's own valid choice keeps its exact stamp
   const style=byId(me,"set-tr-style"); style.value="detailed"; style.onchange();
   assert.ok(Number.isSafeInteger(t.S().settings.trStyleAt));
   for(const m of [L.mergeProgress(backup,t.serialize()),L.mergeProgress(t.serialize(),backup)]) assert.equal(m.settings.trStyle,"detailed");
 });
-test("a restored far-future spelling timestamp falls back and the next Detailed choice wins",async()=>{
+test("a restored far-future spelling timestamp is unranked and the next Detailed choice wins",async()=>{
   const backup={updatedAt:10,cards:{},settings:{trStyle:"easy",trStyleAt:Number.MAX_SAFE_INTEGER}};
   const sc=loadScreens({trStyle:"easy"}), {t,env}=sc, me=uiEl("div"); me.id="me"; env.rootEl=me; env.renderMe();
   const file=byId(me,"import-file"); file.files=[{size:100,text:async()=>JSON.stringify({app:"harf-gulf",state:backup})}];
+  const before=L.mergeProgress(t.serialize(),t.serialize()).settings.trStyleAt;
   file.onchange(); await tick(); press(byText(me,"Restore it"));
-  const restored=t.serialize(); assert.equal(restored.settings.trStyleAt,10);
+  const restored=t.serialize(); assert.equal(restored.settings.trStyleAt,before);
   const style=byId(me,"set-tr-style"); style.value="detailed"; style.onchange();
   for(const m of [L.mergeProgress(restored,t.serialize()),L.mergeProgress(t.serialize(),restored)]) assert.equal(m.settings.trStyle,"detailed");
   t.on.storage({key:KEY,newValue:JSON.stringify(backup)}); assert.equal(t.S().settings.trStyle,"detailed");
+});
+test("a restored bad spelling stamp stays unranked on a device with no choice of its own",async()=>{
+  for(const at of [9007199254740992,Number.MAX_SAFE_INTEGER]){
+    const backup={updatedAt:10,cards:{},settings:{trStyle:"easy",trStyleAt:at}};
+    const sc=loadScreens(), {t,env}=sc, me=uiEl("div"); t.setS({settings:{harakat:"auto",autoplay:true,translit:"always"}}); assert.equal(t.serialize().settings.trStyle,undefined); me.id="me"; env.rootEl=me; env.renderMe();
+    const file=byId(me,"import-file"); file.files=[{size:100,text:async()=>JSON.stringify({app:"harf-gulf",state:backup})}];
+    file.onchange(); await tick(); press(byText(me,"Restore it"));
+    assert.equal(t.serialize().settings.trStyleAt,null); assert.equal(L.cleanSaved(t.serialize(),Date.now()).settings.trStyleAt,null);
+  }
+});
+test("the next spelling choice uses the corrected clock in an open tab",()=>{
+  const {t,env}=loadScreens(), me=uiEl("div"), at=Date.UTC(2026,4,2,12);
+  me.id="me"; env.rootEl=me; env.__now=at+60*DAY; vm.runInContext("Date.now=()=>__now",env); env.renderMe();
+  const choose=v=>{ const style=byId(me,"set-tr-style"); style.value=v; style.onchange(); };
+  choose("easy"); assert.equal(t.S().settings.trStyleAt,env.__now);
+  env.__now=at;
+  choose("detailed"); assert.equal(t.serialize().settings.trStyleAt,at);
+  assert.equal(L.cleanSaved(t.serialize(),at).settings.trStyleAt,at);
+  choose("easy"); assert.equal(t.serialize().settings.trStyleAt,at+1);
 });
 test("review displays a saved custom word and both Standard Arabic row variants through the pronunciation setting",()=>{
   for(const [gulf,expected] of [["G~ shlōnak","shlohnak"],["M الحين il-ḥīn","il-heen"]]){
@@ -2128,6 +2163,7 @@ function reviewSix(own,late){ // own: the first card is a word the learner added
 }
 const activityDate="2026-05-02", laterActivityDate="2026-05-03";
 const counted=(id,n,t=activityDate)=>({lastDay:t,reviewsToday:n,log:{[t]:n},activity:{reviews:{[id]:n},log:{[t]:{[id]:n}}}});
+const activityAt=Date.parse(activityDate), mergeActivityAt=(a,b)=>L.mergeProgress(a,b,activityAt,activityDate);
 const totals=p=>[p.reviewsToday,{...p.log}];
 const activityOf=p=>L.canon([p.reviewsToday,p.log,p.activity||null]);
 test("offline reviews of different cards add across devices and keep the log total in sync metadata",()=>{
@@ -2141,7 +2177,7 @@ test("offline reviews of different cards add across devices and keep the log tot
 });
 test("activity merges commute, are idempotent and associate across three devices",()=>{
   const a=counted("000000000000000a",20), b=counted("000000000000000b",30), c=counted("000000000000000c",5);
-  const merge=L.mergeProgress, ab=merge(a,b);
+  const merge=mergeActivityAt, ab=merge(a,b);
   assert.deepEqual(totals(ab),[50,{[activityDate]:50}]);
   for(const m of [merge(ab,ab),merge(ab,a),merge(a,ab),merge(b,a)]) assert.equal(activityOf(m),activityOf(ab));
   for(const [x,y,z] of [[a,b,c],[b,c,a],[c,a,b]]){
@@ -2153,20 +2189,20 @@ test("activity merges commute, are idempotent and associate across three devices
   assert.deepEqual(totals(merge(ab,more)),[51,{[activityDate]:51}]);
 });
 test("older copies supply a floor in either merge order and a field-dropping round trip adds nothing",()=>{
-  const a=counted("000000000000000a",20), b=counted("000000000000000b",30), m=L.mergeProgress(a,b);
+  const a=counted("000000000000000a",20), b=counted("000000000000000b",30), m=mergeActivityAt(a,b);
   const legacy={lastDay:activityDate,reviewsToday:70,log:{[activityDate]:80}};
-  for(const p of [L.mergeProgress(m,legacy),L.mergeProgress(legacy,m)]){
+  for(const p of [mergeActivityAt(m,legacy),mergeActivityAt(legacy,m)]){
     assert.deepEqual(totals(p),[70,{[activityDate]:80}]); assert.equal(L.canon(p.activity),L.canon(m.activity));
     const {activity,...roundTrip}=p;
-    for(const closed of [L.mergeProgress(p,roundTrip),L.mergeProgress(roundTrip,p)]) assert.equal(activityOf(closed),activityOf(p));
+    for(const closed of [mergeActivityAt(p,roundTrip),mergeActivityAt(roundTrip,p)]) assert.equal(activityOf(closed),activityOf(p));
   }
   const {activity,...roundTrip}=m;
-  assert.equal(activityOf(L.mergeProgress(L.mergeProgress(a,roundTrip),b)),activityOf(m));
-  assert.equal(activityOf(L.mergeProgress(L.mergeProgress(a,b),roundTrip)),activityOf(m));
+  assert.equal(activityOf(mergeActivityAt(mergeActivityAt(a,roundTrip),b)),activityOf(m));
+  assert.equal(activityOf(mergeActivityAt(mergeActivityAt(a,b),roundTrip)),activityOf(m));
 });
 test("a later day replaces today's writers and keeps both days in the log unless reset",()=>{
   const a=counted("000000000000000a",20), b=counted("000000000000000b",3,laterActivityDate);
-  for(const m of [L.mergeProgress(a,b),L.mergeProgress(b,a)]){
+  for(const m of [mergeActivityAt(a,b),mergeActivityAt(b,a)]){
     assert.deepEqual(totals(m),[3,{[activityDate]:20,[laterActivityDate]:3}]);
     assert.deepEqual({...m.activity.reviews},{"000000000000000b":3});
   }
@@ -2174,17 +2210,45 @@ test("a later day replaces today's writers and keeps both days in the log unless
   assert.equal(L.mergeProgress(a,reset).activity,undefined);
   assert.deepEqual(totals(L.mergeProgress(a,reset)),[0,{}]);
 });
-test("cleanIn discards malformed activity and keeps only the latest 400 log totals",()=>{
+test("cleanIn discards malformed activity and merging keeps only the latest 400 log totals",()=>{
   const writer="000000000000000a", t=loadUi();
   const clean=state=>{ t.env.__raw=state; return vm.runInContext("cleanIn(__raw)",t.env); };
   const broken=clean({lastDay:activityDate,reviewsToday:2,log:{[activityDate]:3},activity:{reviews:[1],log:{
     [activityDate]:{[writer]:{n:4},"000000000000000b":9007199254740992,"not-a-writer":1},"2026-02-30":{[writer]:10}
   }}});
   assert.equal(broken.activity,undefined); assert.deepEqual(totals(broken),[2,{[activityDate]:3}]);
-  const log=Object.fromEntries(Array.from({length:401},(_,i)=>[new Date(Date.UTC(2025,0,1)+i*DAY).toISOString().slice(0,10),{[writer]:1}]));
-  const c=clean({lastDay:Object.keys(log).at(-1),activity:{log}});
+  const log=Object.fromEntries(Array.from({length:401},(_,i)=>[new Date(activityAt-(400-i)*DAY).toISOString().slice(0,10),{[writer]:1}]));
+  const raw=clean({lastDay:activityDate,activity:{log}}), [first,second]=Object.keys(log);
+  assert.equal(Object.keys(raw.activity.log).length,401);
+  const c=mergeActivityAt(raw,{});
   assert.equal(Object.keys(c.log).length,400); assert.equal(Object.keys(c.activity.log).length,30);
-  assert.equal(c.log["2025-01-01"],undefined); assert.equal(c.log["2025-01-02"],1);
+  assert.equal(c.log[first],undefined); assert.equal(c.log[second],1);
+});
+test("cleaned copies with a missing or stale last day still merge recent writers",()=>{
+  const day=new Date(activityAt-29*DAY).toISOString().slice(0,10), stale=new Date(activityAt-60*DAY).toISOString().slice(0,10);
+  const clean=o=>L.cleanSaved(o,activityAt,activityDate);
+  const a=clean({...counted("000000000000000a",20,day),lastDay:activityDate});
+  for(const lastDay of ["",stale]){
+    const b=clean({...counted("000000000000000b",30,day),lastDay});
+    for(const m of [mergeActivityAt(a,b),mergeActivityAt(b,a)]){
+      assert.equal(m.log[day],50); assert.equal(Object.keys(m.activity.log[day]).length,2);
+      assert.equal(activityOf(mergeActivityAt(m,b)),activityOf(m));
+    }
+  }
+});
+test("a far-future last day leaves today's and recent writers in the merge window",()=>{
+  const day=new Date(activityAt-29*DAY).toISOString().slice(0,10), future=new Date(activityAt+60*DAY).toISOString().slice(0,10);
+  const a=L.cleanSaved(counted("000000000000000a",20),activityAt,activityDate);
+  const b=L.cleanSaved({...counted("000000000000000b",30),lastDay:future,
+    activity:{log:{[activityDate]:{"000000000000000b":30},[day]:{"000000000000000b":1}}}},activityAt,activityDate);
+  for(const m of [mergeActivityAt(a,b),mergeActivityAt(b,a)]){
+    assert.deepEqual({...m.log},{[activityDate]:50,[day]:1});
+    assert.equal(Object.keys(m.activity.log[activityDate]).length,2); assert.ok(m.activity.log[day]);
+    assert.equal(activityOf(mergeActivityAt(m,m)),activityOf(m));
+  }
+  const tomorrow=mergeActivityAt(b,{...a,lastDay:laterActivityDate});
+  assert.ok(tomorrow.activity.log[activityDate]);
+  assert.equal(mergeActivityAt(a,{...b,lastDay:laterActivityDate}).activity.log[day],undefined);
 });
 test("activity compacts 400 days of writers without losing totals or counting old copies twice",()=>{
   const log={}, counts={}, expected={}, writers=Array.from({length:10},(_,i)=>i.toString(16).padStart(16,"0"));
@@ -2193,8 +2257,8 @@ test("activity compacts 400 days of writers without losing totals or counting ol
     counts[day]=Object.fromEntries(writers.map(k=>[k,i+1]));
     log[day]=10*(i+1)+(i%2?1:-1); expected[day]=Math.max(log[day],10*(i+1));
   }
-  const raw={lastDay:activityDate,log,activity:{log:counts}}, merge=L.mergeProgress;
-  const compact=L.cleanSaved(raw,Date.parse(activityDate),activityDate);
+  const raw={lastDay:activityDate,log,activity:{log:counts}}, merge=mergeActivityAt;
+  const compact=merge(L.cleanSaved(raw,activityAt,activityDate),{});
   assert.deepEqual({...compact.log},expected);
   assert.deepEqual(Object.keys(compact.activity.log),Object.keys(counts).slice(-30));
   for(const m of [merge(raw,raw),merge(compact,raw),merge(raw,compact),merge(compact,compact)]) assert.equal(activityOf(m),activityOf(compact));
