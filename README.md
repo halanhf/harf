@@ -25,7 +25,7 @@ I use the claude.ai version day to day. The offline app is the backup plan.
 ### The claude.ai version on your phone and PC
 
 1. Open the Harf artifact link on both devices, signed in to the same Claude account. (The link isn't in this repo on purpose. It's in my artifacts list on claude.ai.)
-2. **iPhone:** open the link in Safari, tap **Share** (it may be under the **⋯** page menu), **Add to Home Screen**, turn on **Open as Web App**, then **Add**. The home screen version doesn't share Safari's sign-in, so expect to sign in to Claude once more inside it.
+2. **iPhone:** open the link in Safari, tap **Share** (it may be under the **⋯** page menu), **Add to Home Screen**, turn on **Open as Web App** if it's there (older iPhones don't show it), then **Add**. The home screen version may not carry over Safari's sign-in, so sign in to Claude again if it asks.
 3. **Android:** open the link in Chrome, **⋮**, **Install and create shortcut** (or **Install app**).
 4. **Windows:** in Chrome, ⋮ menu, **Cast, save and share**, **Install page as app…**. In Edge, **Settings and more (…)**, **More tools**, **Apps**, **Install this site as an app**. Then right-click its taskbar icon and pin it.
 
@@ -49,7 +49,7 @@ Always use exactly http://127.0.0.1:8000. The browser keeps progress per address
 
 It's live at **https://halanhf.github.io/harf/** (GitHub Pages, deployed from `docs/` on `main`; every push to `main` redeploys it).
 
-- **iPhone:** open it in Safari, tap **Share** (it may be under the **⋯** page menu), **Add to Home Screen**, turn on **Open as Web App**, then **Add**.
+- **iPhone:** open it in Safari, tap **Share** (it may be under the **⋯** page menu), **Add to Home Screen**, turn on **Open as Web App** if it's there (older iPhones don't show it), then **Add**.
 - **Android:** open it in Chrome, **⋮**, **Install and create shortcut** (or **Install app**).
 
 Open it once online; after that it works offline. Progress stays on that device unless you set up sync (see "Sync the offline app"). The backup download still works either way, so use it now and then.
@@ -58,7 +58,7 @@ Anyone with the address can open the app. That's fine: it's only the app. Progre
 
 Then put it on the phone:
 
-- **iPhone:** open it in Safari, tap **Share** (it may be under the **⋯** page menu), **Add to Home Screen**, turn on **Open as Web App**, then **Add**. The home screen app keeps its own progress, separate from Safari, so add it before you start, or move your progress across with a backup.
+- **iPhone:** open it in Safari, tap **Share** (it may be under the **⋯** page menu), **Add to Home Screen**, turn on **Open as Web App** if it's there (older iPhones don't show it), then **Add**. The home screen app keeps its own progress, separate from Safari, so add it before you start, or move your progress across with a backup.
 - **Android:** open it in Chrome and go to Progress, **Install Harf as an app** (or **⋮**, **Install and create shortcut**, or **Install app**).
 
 ## First run
@@ -72,7 +72,7 @@ Worth setting in Progress, Settings straight away:
 - **Pronunciation style**: **Easy spelling** (the default) writes the pronunciation lines in plain letters: aa, ee and oo for long vowels, ay and oh, an apostrophe for the throat sounds, and plain h, s, d, t and dh for the heavier sounds. Where the easy form differs, tap the line to see the exact spelling; choose **Detailed symbols** to use the exact spelling everywhere. The **Easy spelling key** beside the setting explains the letters. Lessons and progress are the same either way.
 - **Vowel marks**: Auto shows them on the Arabic in stages 1 and 2 and drops them from stage 3; Always or Never if you prefer.
 
-If there's no sound, your device has no Arabic voice. The app tells you where to add one (Android: Settings → Accessibility → Text-to-speech output → Install voice data → Arabic; iPhone: Settings → Accessibility → Read & Speak → Voices → Arabic; Windows: Time & language, Speech).
+If Harf says there's no Arabic voice, add one (Android: Settings → Accessibility → Text-to-speech output → Install voice data → Arabic; on some phones Install voice data is behind the ⚙ next to the speech engine. iPhone: Settings → Accessibility → Read & Speak → Voices → Arabic; older iPhones say Spoken Content instead of Read & Speak. Windows: Time & language, Speech).
 
 ## Everyday use
 
