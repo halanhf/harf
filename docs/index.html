@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fDBLnztpyR5NDmjSr0nNw9Wrr4mxPSs/pGQt3hRhm/Q=' 'sha256-CJdIYHg7TdI/3ieH8L1BNGEmMvWw6W25m4xxO48oRj8=' 'sha256-A3O5cv7sRliq5PubgE8RWfquINfc6ZBYLTf3lzuJg94=' 'sha256-GT2va7EGMllOHrj+h12XlPYy4SOG3/TgU/xrMMB3mHU=' 'sha256-+XgoAk8AU6081FeaHuZvBob5vrUBLkeo2lkksYJKAIk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-fDBLnztpyR5NDmjSr0nNw9Wrr4mxPSs/pGQt3hRhm/Q=' 'sha256-CJdIYHg7TdI/3ieH8L1BNGEmMvWw6W25m4xxO48oRj8=' 'sha256-QKp/MImPiQV1Y023r+Zgd/pTmKZGnq1krUzvqB/Y1r8=' 'sha256-2XvJxg8vK1JJy0Ci0qhTOiXLUPlSFjprOMyTW38esA0=' 'sha256-+XgoAk8AU6081FeaHuZvBob5vrUBLkeo2lkksYJKAIk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self'; connect-src 'self' https://api.github.com; object-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Harf Gulf Arabic</title>
 <meta name="description" content="Learn to speak Gulf Arabic from zero.">
@@ -2151,38 +2151,91 @@ const tombs=x=>{ const r={}; if(x&&typeof x==="object"&&!Array.isArray(x)) for(c
 // a stage time from a clock set far ahead would outlast a reset, so cleaning drops times over a day ahead
 const pick1=(m,max)=>Object.fromEntries(Object.entries(m).filter(([k,v])=>v<=max));
 const opens=x=>{ const r={}; if(x&&typeof x==="object"&&!Array.isArray(x)) for(const [k,v] of Object.entries(x)) if(/^[2-6]$/.test(k)&&typeof v==="number"&&isFinite(v)&&v>0) r[k]=v; return r; };
-const LOG_DAYS=400, WRITER_DAYS=30;
-const activityDay=k=>/^\d{4}-\d\d-\d\d$/.test(k)&&new Date(dayNum(k)*DAY).toISOString().slice(0,10)===k;
-const countValue=n=>Number.isFinite(n)&&n>0?n:0;
-function mergeCounts(a,b){
+const LOG_DAYS=400, REVIEW_DAYS=7, ACTIVITY_LIMIT=16000;
+const activityDay=k=>typeof k==="string"&&/^\d{4}-\d\d-\d\d$/.test(k)&&new Date(dayNum(k)*DAY).toISOString().slice(0,10)===k;
+const countValue=n=>Number.isSafeInteger(n)&&n>0?n:0;
+const writerId=k=>/^(?:[0-9a-f]{8}){1,2}$/.test(k);
+function mergeCounts(a,b,legacy=false){
   const out={}; for(const m of [a,b]) if(m&&typeof m==="object"&&!Array.isArray(m))
-    for(const [k,n] of Object.entries(m)) if(/^[0-9a-f]{16}$/.test(k)&&Number.isSafeInteger(n)&&n>0) out[k]=Math.max(out[k]||0,n);
+    for(const [k,n] of Object.entries(m)) if(writerId(k)&&(!legacy||k.length===16)&&countValue(n)) out[k]=Math.max(out[k]||0,n);
   return out;
 }
-const countTotal=m=>Object.values(m).reduce((sum,n)=>Math.min(Number.MAX_SAFE_INTEGER,sum+n),0);
-function trimLog(log,counts,lastDay,todayKey){
-  const keys=Object.keys(log); if(keys.length>LOG_DAYS) keys.sort().slice(0,keys.length-LOG_DAYS).forEach(k=>{ delete log[k]; delete counts[k]; });
-  const t=dayNum(todayKey), last=activityDay(lastDay)?dayNum(lastDay):NaN, ref=last===t+1?last:t;
-  for(const k of Object.keys(counts)){ const age=ref-dayNum(k); if(!(age>=0&&age<WRITER_DAYS)) delete counts[k]; }
+const countSum=m=>Object.values(m||{}).reduce((sum,n)=>sum+BigInt(n),0n);
+const countTotal=({base=0,floor=0,done,undone}={})=>Math.max(floor,Math.min(Number.MAX_SAFE_INTEGER,Number(BigInt(base)+countSum(done)-countSum(undone))));
+function mergeBucket(a={},b={}){
+  const folded=a.folded===true||b.folded===true;
+  // a folded day can only compare totals with copies that still have its old writers
+  const keep=x=>!folded||x.folded===true, maps=x=>keep(x)?x:{};
+  const baseline=x=>keep(x)?countValue(x.base):countTotal({base:countValue(x.base),floor:countValue(x.floor),done:mergeCounts(x.done),undone:mergeCounts(x.undone)});
+  const base=Math.max(baseline(a),baseline(b)), floor=Math.max(countValue(maps(a).floor),countValue(maps(b).floor));
+  const done=mergeCounts(maps(a).done,maps(b).done), undone=mergeCounts(maps(a).undone,maps(b).undone);
+  return {...(base?{base}:{}),...(floor?{floor}:{}),...(folded?{folded}:{}),...(Object.keys(done).length?{done}:{}),...(Object.keys(undone).length?{undone}:{})};
 }
-function setActivity(o,reviews,log){
-  if(Object.keys(reviews).length||Object.keys(log).length) o.activity={reviews,log}; else delete o.activity;
-}
-function mergeActivity(out,a,b={},todayKey){
-  const day=out.lastDay||"", same=o=>(o.lastDay||"")===day;
-  const ax=a.activity, bx=b.activity, al=a.log||{}, bl=b.log||{}, ac=ax?.log||{}, bc=bx?.log||{};
-  const reviews=activityDay(day)?mergeCounts(same(a)?ax?.reviews:null,same(b)?bx?.reviews:null):{};
-  // Older copies carry only totals, which are a floor for the counts we can attribute.
-  out.reviewsToday=Math.max(countTotal(reviews),same(a)?countValue(a.reviewsToday):0,same(b)?countValue(b.reviewsToday):0);
-  const log={}, counts={};
-  for(const k of new Set([...Object.keys(al),...Object.keys(bl),...Object.keys(ac),...Object.keys(bc)])){
-    if(!activityDay(k)) continue;
-    const writers=mergeCounts(ac[k],bc[k]), total=countTotal(writers);
-    if(total) counts[k]=writers;
-    if(total||own(al,k)||own(bl,k)) log[k]=Math.max(total,countValue(al[k]),countValue(bl[k]));
+// a day is a baseline, a folded [total], or a map of writers with optional b/f/c metadata
+function packBucket({base,floor,folded,done,undone}){
+  if(!floor&&!done&&!undone) return folded?[base||0]:base||0;
+  const out={...(base?{b:base}:{}),...(floor?{f:floor}:{}),...(folded?{c:1}:{})};
+  for(const k of new Set([...Object.keys(done||{}),...Object.keys(undone||{})])){
+    const d=done?.[k]||0, u=undone?.[k]||0; out[k]=u?[d,u]:d;
   }
-  if(todayKey) trimLog(log,counts,day,todayKey);
-  out.log=log; setActivity(out,reviews,counts);
+  return out;
+}
+function unpackBucket(b){
+  if(Array.isArray(b)) return {base:countValue(b[0]),folded:true};
+  if(!b||typeof b!=="object") return {base:countValue(b)};
+  const done={}, undone={};
+  for(const [k,n] of Object.entries(b)) if(writerId(k)){
+    const d=countValue(Array.isArray(n)?n[0]:n), u=countValue(Array.isArray(n)?n[1]:0);
+    if(d) done[k]=d; if(u) undone[k]=u;
+  }
+  return {base:countValue(b.b),floor:countValue(b.f),folded:b.c===1,...(Object.keys(done).length?{done}:{}),...(Object.keys(undone).length?{undone}:{})};
+}
+function activityBuckets(o,f){
+  const a=o.activity;
+  if(a?.v===3) return Object.fromEntries(Object.entries(a[f]||{}).map(([k,b])=>[k,unpackBucket(b)]));
+  if(a?.v===2) return a[f]||{};
+  const previous=a&&typeof a==="object"&&!Array.isArray(a)&&a.v===undefined, rewritten=o.activityV===3;
+  const bucket=(total,writers,k)=>{
+    const done=previous?mergeCounts(writers,null,rewritten):{};
+    // rewrites and compacted days can include counts from writers missing here; and new grades only land on the current day, so an earlier day's bare total is only ever a floor
+    if(rewritten||(previous&&!Object.keys(done).length)||(!previous&&k!==o.lastDay)) return {floor:countValue(total),done};
+    return {base:Math.max(0,countValue(total)-Number(countSum(done))),done};
+  };
+  if(f==="reviews") return activityDay(o.lastDay)?{[o.lastDay]:bucket(o.reviewsToday,a?.reviews,o.lastDay)}:{};
+  const log=o.log||{}, counts=a?.log||{};
+  return Object.fromEntries([...new Set([...Object.keys(log),...Object.keys(counts)])].filter(activityDay).map(k=>[k,bucket(log[k],counts[k],k)]));
+}
+const reviewsOn=(o,t)=>o.activity?.v===3?countTotal(unpackBucket(o.activity.reviews?.[t])):o.lastDay===t?countValue(o.reviewsToday):0;
+function trimDays(m,limit,keep){
+  const days=Object.keys(m).filter(k=>k!==keep); if(days.length>limit) for(const k of days.sort().slice(0,days.length-limit)) delete m[k];
+}
+function projectActivity(o,reviews,log,todayKey){
+  trimDays(reviews,REVIEW_DAYS-1,todayKey); trimDays(log,LOG_DAYS);
+  o.log={}; for(const [k,b] of Object.entries(log)){ const n=countTotal(b); if(n) o.log[k]=n; }
+  o.reviewsToday=countTotal(reviews[o.lastDay]);
+  if(!Object.keys(reviews).length&&!Object.keys(log).length){ delete o.activity; delete o.activityV; return; }
+  const pack=m=>Object.fromEntries(Object.entries(m).map(([k,b])=>[k,packBucket(b)]));
+  o.activityV=3; // the previous release carries this through its activity rewrite
+  const a=o.activity={v:3,reviews:pack(reviews),log:pack(log)};
+  let bytes=JSON.stringify(a).length;
+  // folded totals for all 407 days fit under the limit, even with 16-digit counts
+  if(bytes>=ACTIVITY_LIMIT) for(const k of [...new Set([...Object.keys(log),...Object.keys(reviews)])].sort()){
+    for(const [packed,b] of [[a.log,log[k]],[a.reviews,reviews[k]]]) if(b){
+      const folded=[countTotal(b)], saved=JSON.stringify(packed[k]).length-JSON.stringify(folded).length;
+      if(saved>0){ packed[k]=folded; bytes-=saved; }
+      if(bytes<ACTIVITY_LIMIT) return;
+    }
+  }
+}
+function mergeActivityBuckets(a,b,f){
+  const x=activityBuckets(a,f), y=activityBuckets(b,f), out={};
+  for(const k of new Set([...Object.keys(x),...Object.keys(y)])) if(activityDay(k)){
+    const m=mergeBucket(x[k]||{},y[k]||{}); if(Object.keys(m).length) out[k]=m;
+  }
+  return out;
+}
+function mergeActivity(out,a,b,todayKey){
+  projectActivity(out,mergeActivityBuckets(a,b,"reviews"),mergeActivityBuckets(a,b,"log"),todayKey);
 }
 function cleanSaved(raw,now,todayKey){
   const o=raw&&typeof raw==="object"&&!Array.isArray(raw)?Object.assign({},raw):{};
@@ -2191,7 +2244,7 @@ function cleanSaved(raw,now,todayKey){
   if(!Array.isArray(o.custom)) o.custom=[]; o.deleted=tombs(o.deleted); o.stageOpen=pick1(opens(o.stageOpen),now+DAY);
   // day fields must be real dates: a junk one sorts after every date, so it would win every merge and stop the streak counting
   for(const f of ["lastDay","freezeUsed","msaDay"]) if(!(typeof o[f]==="string"&&(o[f]===""||isFinite(dayNum(o[f]))))) o[f]="";
-  mergeActivity(o,o);
+  mergeActivity(o,o,{},todayKey||dayKey(new Date(now)));
   if(o.settings?.trStyle!==undefined||o.settings?.trStyleAt!==undefined){
     const {trStyle,trStyleAt,...settings}=o.settings; o.settings={...settings,...spellingChoice(o,now+DAY)};
   }
@@ -2215,9 +2268,13 @@ function afterReset(o,R,RD,behind){
   o.deleted=pick(tombs(o.deleted),(k,v)=>v>=R); o.stageOpen=behind?{}:pick(opens(o.stageOpen),(k,v)=>v>=R); // a copy that never heard of the reset can only have derived its stage from progress the reset removes
   for(const f of ["unitsDone","rp","read"]) o[f]=pick(o[f],(k,v)=>!old(v));
   o.log=pick(o.log,k=>!old(k));
-  if(o.activity) setActivity(o,old(o.lastDay)?{}:o.activity.reviews||{},pick(o.activity.log,k=>!old(k)));
+  if(o.activity){
+    const a=o.activity, reviews=a.v===2||a.v===3?pick(a.reviews,k=>!old(k)):old(o.lastDay)?{}:a.reviews;
+    o.activity={...a,reviews,log:pick(a.log,k=>!old(k))};
+  }
   if(old(o.lastDay)){ o.streak=0; o.freezes=0; o.reviewsToday=0; o.newToday=0; o.lastDay=""; o.freezeUsed=""; }
   else if(behind) o.streak=Math.min(o.streak||0,dayNum(o.lastDay)-dayNum(RD));
+  if(!o.reviewsToday&&!Object.keys(o.log).length&&!Object.keys(o.activity?.reviews||{}).length&&!Object.keys(o.activity?.log||{}).length){ delete o.activity; delete o.activityV; }
   if(o.session&&old(o.session.day)) o.session={day:"",done:{}};
   if(old(o.msaDay)) o.msaDay="";
   if(behind){ o.seen={}; o.talks=0; }
@@ -2459,8 +2516,12 @@ document.documentElement.lang=document.documentElement.lang||"en";
 
 // ===== state =====
 const KEY="harf-gulf-v1";
-// Each page gets a new writer so tabs, restored backups and copied storage never reuse a live counter.
-const activityWriter=Array.from(crypto.getRandomValues(new Uint8Array(8)),n=>n.toString(16).padStart(2,"0")).join("");
+// keep the writer outside progress so backups never replace the browser's identity
+const activityWriter=(()=>{ const key=KEY+"-writer";
+  try{ const id=localStorage.getItem(key); if(writerId(id)) return id; }catch(e){}
+  const id=Array.from(crypto.getRandomValues(new Uint8Array(4)),n=>n.toString(16).padStart(2,"0")).join("");
+  try{ localStorage.setItem(key,id); }catch(e){} return id;
+})();
 const blank=()=>({cards:{},unitsDone:{},suspended:{},custom:[],deleted:{},stageOpen:{},gen:[],streak:0,lastDay:"",reviewsToday:0,newToday:0,
   session:{day:"",done:{}},settings:{translit:"auto",harakat:"auto",newPerDay:1,retention:0.9,gender:"",autoplay:true,voice:"auto"},
   talks:0,freezes:0,freezeUsed:"",log:{},rp:{},seen:{},read:{},msaDay:"",resetAt:0,resetDay:"",updatedAt:0});
@@ -2490,14 +2551,20 @@ function hydrate(raw){ const o=clone(raw); const b=blank(); const s=Object.assig
   const cards={}; for(const [k,a] of Object.entries(o.cards&&typeof o.cards==="object"?o.cards:{})) if(validCard(a)) cards[k]=unpackCard(a);
   s.cards=cards; seenUpdatedAt=Math.max(seenUpdatedAt,s.updatedAt); for(const [k,c] of Object.entries(cards)) seenCards[k]=Math.max(seenCards[k]||0,c.t); s.gen=S.gen||[]; return s; }
 // this browser's copy. a failed write (storage full, private window, blocked) is shown, never swallowed: in the installed app it's the only copy
-let localFail=false;
+let localFail=false, lastLocal;
+function readLocalActivity(force){
+  try{ const raw=localStorage.getItem(KEY); if(!raw||(!force&&raw===lastLocal)) return; lastLocal=raw;
+    const p=JSON.parse(raw); if((p.resetAt||0)===(S.resetAt||0)&&(p.resetDay||"")===(S.resetDay||"")) return p;
+  }catch(e){}
+}
 function persistLocal(){
-  try{ localStorage.setItem(KEY,JSON.stringify(serialize())); if(localFail){ localFail=false; if(sync.state!=="error") $("#sync-note").hidden=true; } }
+  const p=readLocalActivity(); if(p) mergeActivity(S,S,p,today());
+  try{ const raw=JSON.stringify(serialize()); localStorage.setItem(KEY,raw); lastLocal=raw; if(localFail){ localFail=false; if(sync.state!=="error") $("#sync-note").hidden=true; } }
   catch(e){ if(!localFail){ localFail=true; const n=$("#sync-note"); n.hidden=false; n.textContent="This browser isn't letting Harf save (storage is full or blocked, as in a private window). Export a backup from Progress now so today's work isn't lost."; } }
 }
 const cleanIn=raw=>cleanSaved(raw,Date.now(),today());
 let unreadable=false;
-try{ const raw=localStorage.getItem(KEY);
+try{ const raw=lastLocal=localStorage.getItem(KEY);
   // saved progress that can't be read is kept aside under another name, not overwritten by the next save
   if(raw){ try{ S=hydrate(cleanIn(JSON.parse(raw))); }catch(e){ unreadable=true; try{ localStorage.setItem(KEY+"-unreadable-"+Date.now(),raw); }catch(e2){} } }
   const g=localStorage.getItem(KEY+"-gen"); if(g){ const a=JSON.parse(g); S.gen=Array.isArray(a)?a.filter(validGen):[]; } }catch(e){}
@@ -2550,11 +2617,12 @@ const sig=s=>{ let t=0; for(const c of Object.values(s.cards)) t+=c.t; return [O
 const pronunciationSig=s=>[s.settings.trStyle||"easy",s.settings.translit].join("|");
 function applyMerged(merged,persist=true){ S=hydrate(merged); if(persist) persistLocal(); }
 function receiveMerged(merged,persist){
-  const before=sig(S), pronunciation=pronunciationSig(S), reviews=S.reviewsToday, log=S.log;
+  const t=today(), before=sig(S), pronunciation=pronunciationSig(S), reviews=reviewsOn(S,t), log=S.log;
   applyMerged(merged,persist);
   if(sig(S)!==before) afterRemoteChange();
   else if(!busy){
-    const activityChanged=currentTab==="me"?S.reviewsToday!==reviews||canon(S.log)!==canon(log):currentTab==="today"&&S.reviewsToday!==reviews;
+    const changed=reviewsOn(S,t)!==reviews;
+    const activityChanged=currentTab==="me"?changed||canon(S.log)!==canon(log):currentTab==="today"&&changed;
     if(activityChanged||pronunciationSig(S)!==pronunciation) RENDER[currentTab]();
   }
 }
@@ -2771,14 +2839,19 @@ function nextUnit(){
   if(stage===6) return {kind:"generate",stage:6,topic:null};
   return {kind:"consolidate",stage};
 }
-function touchDay(){ const o=nextStreak(S,today()); if(!o.newDay) return; S.streak=o.streak; S.freezes=o.freezes; S.freezeUsed=o.freezeUsed; S.lastDay=o.lastDay; S.reviewsToday=0; S.newToday=0;
-  if(S.activity) setActivity(S,{},S.activity.log); save(); }
-function logActivity(n,review){
-  const t=today(), a=S.activity, log={...a?.log}; n=n||1;
-  const bump=(m,n)=>({...m,[activityWriter]:Math.min(Number.MAX_SAFE_INTEGER,(m?.[activityWriter]||0)+n)});
-  log[t]=bump(log[t],n); S.log[t]=(S.log[t]||0)+n;
-  if(review) S.reviewsToday++;
-  trimLog(S.log,log,S.lastDay,t); setActivity(S,review?bump(a?.reviews,1):a?.reviews||{},log);
+function touchDay(t=today(),persist=true){ const o=nextStreak(S,t); if(!o.newDay) return;
+  if(S.activity?.v!==3) mergeActivity(S,S,{},t);
+  S.streak=o.streak; S.freezes=o.freezes; S.freezeUsed=o.freezeUsed; S.lastDay=o.lastDay; S.reviewsToday=reviewsOn(S,t); S.newToday=0; if(persist) save(); }
+function logActivity(n,review,t=today(),undo=false){
+  // take the max before bumping either counter; storage can be ahead of this tab's events
+  const p=readLocalActivity(true)||{}, field=undo?"undone":"done";
+  const reviews=mergeActivityBuckets(S,p,"reviews"), log=mergeActivityBuckets(S,p,"log");
+  // a floor stays a floor: it may already include another device's counts, so turning it into a baseline could count them twice
+  const bump=(b={},n)=>{
+    return {...b,[field]:{...b[field],[activityWriter]:Math.min(Number.MAX_SAFE_INTEGER,(b[field]?.[activityWriter]||0)+n)}};
+  };
+  log[t]=bump(log[t],n||1); if(review) reviews[t]=bump(reviews[t],1);
+  projectActivity(S,reviews,log,t);
 }
 const shownStreak=()=>visibleStreak(S,today());
 const harOn=()=>showHarakat(S.settings.harakat,currentStage());
@@ -2789,7 +2862,7 @@ const synth=("speechSynthesis" in window)?window.speechSynthesis:null;
 let arVoices=[], arVoice=null, enVoice=null, TTS=null, audioGen=0, curUtt=null, voiceOff=false, curNote=null, stallGen=-1, shownNote=null, ttsHooked=null, ttsPart=null, curRec=null;
 try{ voiceOff=localStorage.getItem(KEY+"-voice")==="hidden"; }catch(e){}
 const VOICE_NONE="This device has no speech voice, so Harf can't play audio here. The pronunciation lines show how each phrase sounds.";
-const VOICE_NOAR="No Arabic voice on this device, so audio may be silent. Android: Settings, Accessibility, Text-to-speech output, Install voice data, Arabic. iPhone: Settings, Accessibility, Read & Speak, Voices, Arabic. Windows: Settings, Time & language, Speech, add Arabic.";
+const VOICE_NOAR="No Arabic voice on this device, so audio may be silent. Android: Settings, Accessibility, Text-to-speech output, Install voice data, Arabic (on some phones, Install voice data is behind the ⚙ next to the speech engine). iPhone: Settings, Accessibility, Read & Speak, Voices, Arabic (older iPhones say Spoken Content instead of Read & Speak). Windows: Settings, Time & language, Speech, add Arabic.";
 const VOICE_STALL="Audio didn't play on this device, so Harf carried on without it. Check the volume, or add an Arabic voice in the device's speech settings.";
 // one dismissible line about audio; Hide is remembered on this device only
 function voiceNote(text){ const note=$("#voice-note"); curNote=text||null; if(!note) return;
@@ -3063,7 +3136,7 @@ function todaySteps(){
   const p=plan(), nu=nextUnit(), done=S.session.done, dueN=p.reviews.length;
   const steps=[];
   // after a long break the backlog is worked off one capped session a day, so one session still finishes the day
-  const capDone=!!done.review&&dueN>0&&S.lastDay===today()&&S.reviewsToday>=60;
+  const capDone=!!done.review&&dueN>0&&reviewsOn(S,today())>=60;
   steps.push({key:"review",title:"Review",desc:capDone?`Today's reviews are done. ${p.backlog} more wait for the next days (extra sessions from Review are fine)`:dueN?`${dueN} card${dueN>1?"s":""} due, mixed together (about ${Math.max(1,Math.round(dueN*0.35))} min)`:done.review?"All caught up":"Nothing due right now",
     avail:dueN>0&&!capDone,done:(!dueN||capDone)&&!!done.review,run:()=>startReview(()=>{ markDone("review"); show("today"); })});
   const L={key:"learn",title:"New lesson",avail:false,done:false};
@@ -3092,7 +3165,7 @@ function renderToday(){
     el("p",{textContent:next.desc}),el("button",{className:"btn primary wide",type:"button",textContent:"Continue",onclick:next.run}));
   else{ const k=shownStreak();
     ap(hero,el("p",{className:"kicker",textContent:"Session complete"}),el("h2",{className:"big-title",style:"text-transform:none;letter-spacing:0;color:var(--ink)",textContent:"Done for today"}),
-      el("div",{className:"stats"},el("div",{className:"stat"},el("b",{textContent:String(S.lastDay===today()?S.reviewsToday:0)}),el("span",{textContent:"cards reviewed"})),
+      el("div",{className:"stats"},el("div",{className:"stat"},el("b",{textContent:String(reviewsOn(S,today()))}),el("span",{textContent:"cards reviewed"})),
         el("div",{className:"stat"},el("b",{textContent:String(S.lastDay===today()?S.newToday:0)}),el("span",{textContent:"new lessons"})),
         el("div",{className:"stat"},el("b",{className:"flame",style:"justify-content:center"},icon("flame"),String(k)),el("span",{textContent:"day streak"}))),
       el("p",{className:"tag",textContent:"Extra practice is fine, but tomorrow's session does more for you than another hour today."})); }
@@ -3262,13 +3335,12 @@ function startReview(onDone){
     f.body.append(el("div",{className:"stage"},el("p",{className:"en",textContent:n?"Review done":"Nothing due"}),el("p",{className:"tag",textContent:n?`${n} card${n>1?"s":""} reviewed. They'll come back as you start to forget them.`:"Learn a lesson and its phrases will show up here."}),
       el("div",{className:"actions"},go))); if(moveFocus) go.focus({preventScroll:true}); announce("Review done"); };
   const undoBox=()=>{ if(!undo||sentFrom>=undo.stamp) return null; const box=el("div",{className:"row center"}); box.append(el("button",{className:"btn small ghost",type:"button",textContent:"Undo last grade",onclick:()=>undoLast(box)})); return box; };
-  // puts the last graded card and the day's counters back exactly; refuses when a sync replaced the card since
+  // keep the undo in the counters so a tab that saw the grade can't bring it back
   const undoLast=box=>{ const u=undo; if(!u) return; undo=null; const c=S.cards[u.id];
     const refuse=t=>{ const p=el("p",{className:"feedback no",role:"status",textContent:t}); box.textContent=""; box.append(p); p.setAttribute("tabindex","-1"); try{ p.focus(); }catch(e){} };
     if(sentFrom>=u.stamp) return refuse("That grade has already synced, so it can't be undone."); // an upload has started with this grade in it
     if(!c||JSON.stringify(packCard(c))!==u.after) return refuse("That card changed on another device, so it can't be undone.");
-    S.cards[u.id]=u.card; Object.assign(S,u.day); if(u.logBefore) S.log=u.logBefore; else if(u.logVal===undefined) delete S.log[u.logKey]; else S.log[u.logKey]=u.logVal;
-    if(u.activity) S.activity=u.activity; else delete S.activity;
+    S.cards[u.id]=u.card; Object.assign(S,u.day); logActivity(1,true,u.gradeDay,true);
     S.session.day=u.sessionDay; if(u.review===undefined) delete S.session.done.review; else S.session.done.review=u.review; save();
     queue=queue.filter(x=>x!==u.id); back.delete(u.id); if(cur&&cur!==u.id) queue.unshift(cur); queue.unshift(u.id); n=u.n; next(); announce("Grade undone"); };
   // a second tap within 4 s deletes a word you added; the card goes from the queue, and so does an undo that would bring it back
@@ -3327,9 +3399,9 @@ function startReview(onDone){
     ap(ans,shiftChip(it),el("div",{className:"row center"},mode==="produce"||mode==="build"?[playBtn(it.ar),slowBtn(it.ar)]:null,!it.sentence&&!it.msaTrack?nativeLink(it):null),
       isLeech(card)?el("p",{},el("span",{className:"chip",textContent:"Tricky card: get a memory aid in Progress"})):null,
       el("details",{className:"more"},el("summary",{textContent:"Problem with this card?"}),el("div",{className:"row"},el("button",{className:"btn small ghost",type:"button",textContent:"Hide it from reviews",onclick:()=>{ S.suspended[id]=Date.now(); save(); next(); }}),it.unit==="custom"?delBtn(id):null)));
-    const grade=g=>{ if(!live(id)){ n--; return next(); } const logKey=today(), logVal=S.log[logKey], logBefore=Object.keys(S.log).length>=LOG_DAYS?Object.assign({},S.log):null;
-      const snap={id,n:nShown,card:Object.assign({},S.cards[id]),day:{reviewsToday:S.reviewsToday,newToday:S.newToday,streak:S.streak,freezes:S.freezes,freezeUsed:S.freezeUsed,lastDay:S.lastDay},logKey,logVal,logBefore,activity:S.activity,sessionDay:S.session.day,review:S.session.done.review};
-      touchDay(); S.cards[id]=gradedCard(id,S.cards[id],g,Date.now()); logActivity(1,true);
+    const grade=g=>{ if(!live(id)){ n--; return next(); } const now=Date.now(), gradeDay=dayKey(new Date(now));
+      const snap={id,n:nShown,card:Object.assign({},S.cards[id]),day:{newToday:S.newToday,streak:S.streak,freezes:S.freezes,freezeUsed:S.freezeUsed,lastDay:S.lastDay},gradeDay,sessionDay:S.session.day,review:S.session.done.review};
+      touchDay(gradeDay,false); S.cards[id]=gradedCard(id,S.cards[id],g,now); logActivity(1,true,gradeDay);
       snap.after=JSON.stringify(packCard(S.cards[id])); undo=snap; if(g===0) back.set(id,n);
       snap.stamp=saveSeq+1; undoHold={at:Date.now(),open:()=>undo===snap&&sentFrom<snap.stamp&&f.alive()&&!!S.cards[id]&&JSON.stringify(packCard(S.cards[id]))===snap.after}; // uploads wait a few seconds so this can still be taken back
       save(); if(onDone) S.session.done.review=1; next(); };
@@ -3784,7 +3856,7 @@ function renderMe(){
     el("h3",{style:"margin:22px 0 8px",textContent:"Last 12 weeks"}),heatmap(),
     el("h3",{style:"margin:22px 0 8px",textContent:"Reviews coming up"}),forecastBars());
   const kv=el("div",{className:"kv",style:"margin-top:18px"});
-  [["Stage",`${st} · ${STAGE_NAMES[st]}`],["Gulf phrases in rotation",gulf],["Standard Arabic words in rotation",cards.length-gulf],["Lessons done",lessonsDone()],["Reviews today",S.lastDay===today()?S.reviewsToday:0],["Conversations",S.talks||0],["Streak freezes (one per 7 days, hold 2)",S.freezes||0],["Progress saved",savedMsg()]]
+  [["Stage",`${st} · ${STAGE_NAMES[st]}`],["Gulf phrases in rotation",gulf],["Standard Arabic words in rotation",cards.length-gulf],["Lessons done",lessonsDone()],["Reviews today",reviewsOn(S,today())],["Conversations",S.talks||0],["Streak freezes (one per 7 days, hold 2)",S.freezes||0],["Progress saved",savedMsg()]]
     .forEach(([a,b])=>kv.append(el("div",{},el("span",{textContent:a}),el("b",{textContent:String(b)}))));
   sec.append(kv);
   if(DB) sec.append(el("div",{className:"row",style:"margin-top:8px"},el("button",{className:"btn small",type:"button",textContent:"Sync now",onclick:async e=>{ const b=e.currentTarget; b.disabled=true; await pushRemote(); renderMe(); }})));
@@ -3815,7 +3887,7 @@ Return ONLY JSON: {"hook": one or two sentences in English, "example_ar", "examp
   if(pwa&&!standalone()){
     if(installEvt) sec.append(el("button",{className:"btn small",type:"button",textContent:"Install Harf as an app",onclick:()=>{ const e=installEvt; installEvt=null; e.prompt(); e.userChoice.catch(()=>{}).then(()=>renderMe()); }}));
     else sec.append(el("p",{className:"tag",style:"max-width:62ch;margin-top:6px",textContent:/iPhone|iPad|iPod/.test(navigator.userAgent)
-      ?"To add it to your home screen: tap Share (it may be under the ⋯ page menu), then Add to Home Screen, turn on Open as Web App, then Add. The home screen app keeps its own progress, separate from Safari, so add it before you start or move your progress across with a backup."
+      ?"To add it to your home screen: tap Share (it may be under the ⋯ page menu), then Add to Home Screen, turn on Open as Web App if it's there, then Add. The home screen app keeps its own progress, separate from Safari, so add it before you start or move your progress across with a backup."
       :"To install it, open Chrome or Edge's menu and look for Install (on Android: ⋮, then Install and create shortcut, or Install app). It then opens in its own window and works offline."})); }
   if(pwa) ghPanel(sec);
   sec.append(el("h2",{style:"margin-top:26px",textContent:"Settings"}));

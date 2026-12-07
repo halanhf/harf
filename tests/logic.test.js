@@ -2148,8 +2148,8 @@ test("speech check: a screen reader is told which words were caught",()=>{
   }
 });
 // six recognise cards due in a fixed order, the real scheduler and day counters, and a clock the test moves
-function reviewSix(own,late){ // own: the first card is a word the learner added (this id)
-  const sc=loadScreens({harakat:"never"}), {env,t}=sc, ids=[own||"x.0","x.1","x.2","x.3","x.4","x.5"], ar=["هلا","زين","شاي","قهوة","ماي","خبز"];
+function reviewSix(own,late,ui){ // own: the first card is a word the learner added (this id)
+  const sc=loadScreens({harakat:"never",ui}), {env,t}=sc, ids=[own||"x.0","x.1","x.2","x.3","x.4","x.5"], ar=["هلا","زين","شاي","قهوة","ماي","خبز"];
   ids.forEach((id,i)=>{ sc.items[id]={id,unit:"x"+i,stage:1,ar:ar[i],tr:"t",en:"e"+i}; t.S().cards[id]=Object.assign(sc.card(0,0,0),{d:late&&i===0?50:i+1}); });
   if(own){ sc.items[own]={id:own,unit:"custom",stage:"custom",ar:ar[0],tr:"t",en:"e0"}; t.S().custom=[{id:own,ar:ar[0],tr:"t",en:"e0"}]; }
   // minute-aligned, so a card that is saved and read back (minutes in storage) keeps the same due time
@@ -2166,6 +2166,7 @@ const counted=(id,n,t=activityDate)=>({lastDay:t,reviewsToday:n,log:{[t]:n},acti
 const activityAt=Date.parse(activityDate), mergeActivityAt=(a,b)=>L.mergeProgress(a,b,activityAt,activityDate);
 const totals=p=>[p.reviewsToday,{...p.log}];
 const activityOf=p=>L.canon([p.reviewsToday,p.log,p.activity||null]);
+const withoutActivity=s=>JSON.stringify(JSON.parse(s),(k,v)=>k==="activity"||k==="activityV"?undefined:v);
 test("offline reviews of different cards add across devices and keep the log total in sync metadata",()=>{
   const a=reviewSix(), b=reviewSix(undefined,true); b.env.__now=a.env.__now;
   assert.equal(a.shown(),"x.0"); assert.equal(b.shown(),"x.1");
@@ -2174,6 +2175,209 @@ test("offline reviews of different cards add across devices and keep the log tot
   assert.deepEqual(totals(m),[3,{[m.lastDay]:3}]);
   const {meta,shards}=L.splitProgress(m);
   assert.equal(activityOf(L.joinProgress(meta,shards)),activityOf(m));
+});
+test("two devices upgrading the same plain total add both grades and replaying that copy adds nothing",()=>{
+  const a=reviewSix(), b=reviewSix(undefined,true), day=vm.runInContext("today()",a.env);
+  b.env.__now=a.env.__now;
+  const old={lastDay:day,reviewsToday:10,log:{[day]:10}};
+  for(const r of [a,b]){
+    r.t.on.storage({key:KEY,newValue:JSON.stringify(old)}); r.grade("Easy");
+    assert.deepEqual(totals(r.t.S()),[11,{[day]:11}]);
+    assert.equal(r.t.S().activity.reviews[day].b,10); assert.equal(r.t.S().activity.log[day].b,10);
+  }
+  const m=L.mergeProgress(a.t.serialize(),b.t.serialize(),a.env.__now,day);
+  assert.deepEqual(totals(m),[12,{[day]:12}]);
+  for(const p of [L.mergeProgress(m,old,a.env.__now,day),L.mergeProgress(old,m,a.env.__now,day)]) assert.equal(activityOf(p),activityOf(m));
+});
+test("restoring a backup without activity adds its baseline to grades from both browsers",async()=>{
+  const a=reviewSix(), b=reviewSix(undefined,true), day=vm.runInContext("today()",a.env);
+  b.env.__now=a.env.__now; a.grade("Easy"); b.grade("Easy");
+  a.t.on.storage({key:KEY,newValue:JSON.stringify(b.t.serialize())});
+  assert.deepEqual(totals(a.t.S()),[2,{[day]:2}]);
+  const me=uiEl("section"); me.id="me"; a.env.rootEl=me; a.env.renderMe();
+  const state={cards:{},lastDay:day,reviewsToday:10,log:{[day]:10}};
+  const file=byId(me,"import-file"); file.files=[{size:100,text:async()=>JSON.stringify({app:"harf-gulf",state})}];
+  file.onchange(); await tick(); press(byText(me,"Restore it"));
+  assert.deepEqual(totals(JSON.parse(a.t.store.get(KEY))),[12,{[day]:12}]);
+});
+test("a direct merge adds a copy without activity as a baseline in both orders",()=>{
+  const v3=mergeActivityAt(counted("000000000000000a",1),counted("000000000000000b",1));
+  const old={lastDay:activityDate,reviewsToday:10,log:{[activityDate]:10}};
+  for(const m of [mergeActivityAt(v3,old),mergeActivityAt(old,v3)]){
+    assert.deepEqual(totals(m),[12,{[activityDate]:12}]);
+    for(const f of ["reviews","log"]) assert.equal(m.activity[f][activityDate].b,10);
+  }
+});
+test("start over clears the activity marker and a grade adds to a later plain total",()=>{
+  const r=reviewSix(), {t,env}=r; env.__now=new Date(2026,4,2,12).getTime();
+  r.grade("Easy"); const graded=t.serialize();
+  assert.equal(graded.activityV,3);
+  r.at(60000); env.renderMe=()=>{}; t.startOver();
+  const reset=t.serialize(), {resetAt,resetDay}=reset;
+  const merged=L.mergeProgress(graded,reset,env.__now,resetDay);
+  for(const p of [reset,L.afterReset(graded,resetAt,resetDay,true),merged,L.cleanSaved({...reset,activityV:3},env.__now,resetDay)]){
+    assert.equal(p.activity,undefined); assert.equal(p.activityV,undefined);
+  }
+  t.setS(merged);
+  const old={...reset,lastDay:resetDay,reviewsToday:10,log:{[resetDay]:10}};
+  t.on.storage({key:KEY,newValue:JSON.stringify(old)});
+  t.S().cards["x.0"]=r.sc.card(0,0,0); env.startReview(null); r.grade("Easy");
+  assert.deepEqual(totals(t.S()),[11,{[resetDay]:11}]);
+});
+test("a phone that ran the previous release once and then grades does not count the laptop's reviews twice",()=>{
+  const r=reviewSix(), day=vm.runInContext("today()",r.env), X="0000000a";
+  // the laptop's v3 copy: 10 reviews by its own writer
+  const laptop={lastDay:day,reviewsToday:10,log:{[day]:10},activityV:3,activity:{v:3,reviews:{[day]:{[X]:10}},log:{[day]:{[X]:10}}}};
+  // what the previous release saves after merging it: totals kept, the 8-character writer dropped, the marker carried through
+  const rewritten={lastDay:day,reviewsToday:10,log:{[day]:10},activityV:3,activity:{reviews:{},log:{}}};
+  r.t.on.storage({key:KEY,newValue:JSON.stringify(rewritten)}); r.grade("Easy");
+  for(const m of [L.mergeProgress(r.t.serialize(),laptop,r.env.__now,day),L.mergeProgress(laptop,r.t.serialize(),r.env.__now,day)])
+    assert.deepEqual(totals(m),[11,{[day]:11}]);
+});
+test("an earlier day's bare total from a copy without activity is a floor, so a writer's count for that day is not added twice",()=>{
+  const r=reviewSix(), day=vm.runInContext("today()",r.env), older=vm.runInContext("daysAgo(40)",r.env), X="0000000a";
+  const laptop={lastDay:day,reviewsToday:0,log:{[older]:10},activityV:3,activity:{v:3,reviews:{},log:{[older]:{[X]:10}}}};
+  const bare={lastDay:day,reviewsToday:0,log:{[older]:10}}; // what the previous release keeps once it has compacted that day and dropped activity
+  for(const m of [L.mergeProgress(laptop,bare,r.env.__now,day),L.mergeProgress(bare,laptop,r.env.__now,day)]) assert.equal(m.log[older],10);
+});
+test("previous-release totals migrate once and new grades add to their baseline",()=>{
+  const r=reviewSix(), day=vm.runInContext("today()",r.env), older=vm.runInContext("daysAgo(40)",r.env);
+  const w="000000000000000a", x="000000000000000b", copy=id=>({lastDay:day,reviewsToday:11,log:{[day]:11,[older]:8},
+    activity:{reviews:{[id]:1},log:{[day]:{[id]:1}}}});
+  const raw=copy(w), merge=(a,b)=>L.mergeProgress(a,b,r.env.__now,day), migrated=L.cleanSaved(raw,r.env.__now,day);
+  assert.equal(migrated.activity.v,3);
+  for(const f of ["reviews","log"]) assert.deepEqual({...migrated.activity[f][day]},{b:10,[w]:1});
+  assert.deepEqual({...migrated.activity.log[older]},{f:8});
+  const compacted=L.cleanSaved({...raw,activity:{log:raw.activity.log}},r.env.__now,day);
+  assert.deepEqual({...compacted.activity.reviews[day]},{f:11});
+  for(const p of [merge(migrated,migrated),merge(migrated,raw),merge(raw,migrated)]) assert.equal(activityOf(p),activityOf(migrated));
+  for(const p of [merge(raw,copy(x)),merge(copy(x),raw)]) assert.deepEqual(totals(p),[12,{[older]:8,[day]:12}]);
+  r.t.on.storage({key:KEY,newValue:JSON.stringify(raw)}); r.grade("Easy");
+  assert.deepEqual(totals(r.t.S()),[12,{[older]:8,[day]:12}]);
+});
+test("a previous-release rewrite of v3 activity keeps its total as a floor",()=>{
+  const r=reviewSix(), day=vm.runInContext("today()",r.env), merge=(a,b)=>L.mergeProgress(a,b,r.env.__now,day);
+  const w="000000000000000a", old=counted(w,10,day);
+  r.t.on.storage({key:KEY,newValue:JSON.stringify(old)}); r.grade("Easy");
+  const saved=r.t.serialize(), rewritten={...saved,activity:old.activity};
+  assert.deepEqual(totals(saved),[11,{[day]:11}]);
+  for(const copy of [rewritten,L.cleanSaved(rewritten,r.env.__now,day)]){
+    for(const m of [merge(saved,copy),merge(copy,saved)]){
+      assert.deepEqual(totals(m),[11,{[day]:11}]);
+      for(const f of ["reviews","log"]){
+        assert.equal(m.activity[f][day][w],10); assert.equal(m.activity[f][day].f,11);
+      }
+      for(const p of [merge(m,rewritten),merge(rewritten,m)]) assert.equal(activityOf(p),activityOf(m));
+    }
+  }
+  assert.equal(rewritten.activityV,3);
+});
+test("a day compacted by the previous release keeps its total as a floor",()=>{
+  const day=new Date(activityAt-40*DAY).toISOString().slice(0,10), w="000000000000000a";
+  const laptop={...counted(w,1),log:{[activityDate]:1,[day]:10}}, phone=counted(w,10,day);
+  for(const m of [mergeActivityAt(laptop,phone),mergeActivityAt(phone,laptop)]){
+    assert.equal(m.log[day],10);
+    assert.deepEqual({...m.activity.log[day]},{f:10,[w]:10});
+  }
+});
+test("baselines, undo and legacy floors merge in all orders and groupings even on older log days",()=>{
+  const older=new Date(activityAt-60*DAY).toISOString().slice(0,10);
+  const state=(base,id,n,u)=>{ const bucket={base,done:{[id]:n},undone:{[id]:u}};
+    return {lastDay:activityDate,reviewsToday:base+n-u,log:{[activityDate]:base+n-u,[older]:base+n-u},activity:{v:2,reviews:{[activityDate]:bucket},log:{[activityDate]:bucket,[older]:bucket}}}; };
+  const a=state(10,"000000000000000a",2,1), b=state(12,"000000000000000b",4,2);
+  const c={lastDay:activityDate,reviewsToday:14,log:{[activityDate]:17,[older]:16},activity:{}};
+  const merge=mergeActivityAt, expected=merge(merge(a,b),c);
+  for(const [x,y,z] of [[a,b,c],[a,c,b],[b,a,c],[b,c,a],[c,a,b],[c,b,a]]){
+    for(const m of [merge(merge(x,y),z),merge(x,merge(y,z))]){
+      assert.deepEqual(totals(m),[15,{[activityDate]:17,[older]:16}]);
+      assert.equal(activityOf(m),activityOf(expected));
+      assert.equal(activityOf(merge(m,m)),activityOf(m));
+    }
+  }
+});
+test("a device offline for 60 days can contribute to a day already synced by another device",()=>{
+  const a=reviewSix(), b=reviewSix(undefined,true), day=vm.runInContext("today()",a.env);
+  b.env.__now=a.env.__now; a.grade("Easy"); b.grade("Easy");
+  a.at(60*DAY); a.grade("Easy"); const today=vm.runInContext("today()",a.env);
+  const merge=(x,y)=>L.mergeProgress(x,y,a.env.__now,today), local=a.t.serialize(), offline=b.t.serialize();
+  for(const m of [merge(local,offline),merge(offline,local)]){
+    assert.deepEqual(totals(m),[1,{[day]:2,[today]:1}]);
+    assert.equal(activityOf(merge(m,offline)),activityOf(m));
+  }
+});
+const saveEvent=(from,to)=>to.t.on.storage({key:KEY,newValue:from.t.store.get(KEY)});
+test("tabs sharing a browser continue the same writer across interleaved storage events",()=>{
+  const store=new Map(), a=reviewSix(undefined,false,{store}), b=reviewSix(undefined,true,{store});
+  b.env.__now=a.env.__now;
+  const day=vm.runInContext("today()",a.env), writer=store.get(KEY+"-writer");
+  a.grade("Easy"); saveEvent(a,b); b.grade("Easy"); saveEvent(b,a); a.grade("Easy"); saveEvent(a,b);
+  for(const r of [a,b]){
+    assert.deepEqual(totals(r.t.S()),[3,{[day]:3}]);
+    for(const f of ["reviews","log"]) assert.deepEqual({...r.t.S().activity[f][day]},{[writer]:3});
+  }
+});
+test("tabs sharing a browser read the latest grade and undo counters before storage events",()=>{
+  const store=new Map(), a=reviewSix(undefined,false,{store}), b=reviewSix(undefined,true,{store});
+  b.env.__now=a.env.__now;
+  const day=vm.runInContext("today()",a.env), writer=store.get(KEY+"-writer");
+  store.set(KEY,JSON.stringify(counted(writer,5,day))); saveEvent(a,a); saveEvent(a,b);
+  a.grade("Easy"); b.grade("Easy");
+  saveEvent(b,a); saveEvent(b,b);
+  for(const r of [a,b]){
+    assert.deepEqual(totals(r.t.S()),[7,{[day]:7}]);
+    for(const f of ["reviews","log"]) assert.equal(r.t.S().activity[f][day][writer],7);
+  }
+  press(byText(a.b(),"Undo last grade")); press(byText(b.b(),"Undo last grade"));
+  saveEvent(b,a); saveEvent(b,b);
+  for(const p of [a.t.serialize(),b.t.serialize(),JSON.parse(store.get(KEY))]){
+    assert.deepEqual(totals(p),[5,{[day]:5}]);
+    for(const f of ["reviews","log"]) assert.deepEqual([...p.activity[f][day][writer]],[7,2]);
+  }
+});
+test("grade and undo still count when local storage reads are blocked",()=>{
+  const r=reviewSix(), day=vm.runInContext("today()",r.env);
+  r.env.localStorage.getItem=()=>{ throw new Error("blocked"); };
+  r.grade("Easy"); assert.deepEqual(totals(r.t.S()),[1,{[day]:1}]);
+  press(byText(r.b(),"Undo last grade")); assert.deepEqual(totals(r.t.S()),[0,{}]);
+});
+test("a grade uses the local day even when lastDay is tomorrow, and Progress shows the local reviews",()=>{
+  const r=reviewSix(); r.env.__now=new Date(2026,4,2,12).getTime();
+  r.t.on.storage({key:KEY,newValue:JSON.stringify(counted("000000000000000a",3,laterActivityDate))});
+  r.grade("Easy"); const p=r.t.S();
+  assert.equal(p.lastDay,laterActivityDate); assert.deepEqual(totals(p),[3,{[activityDate]:1,[laterActivityDate]:3}]);
+  assert.deepEqual(Object.values(p.activity.reviews[activityDate]),[1]);
+  const page=uiEl("section"); page.id="me"; r.env.rootEl=page; r.env.renderMe();
+  assert.equal(txt(walk(page).find(n=>n.children[0]&&txt(n.children[0])==="Reviews today").children[1]),"1");
+});
+test("a grade that crosses midnight and its undo both use the day the grade started",()=>{
+  const r=reviewSix(); r.env.__now=new Date(2026,4,2,23,59,59,999).getTime();
+  press(byText(r.b(),"Show answer"));
+  vm.runInContext("Date.now=()=>__now++",r.env);
+  press(walk(r.b()).find(n=>n.tag==="button"&&n.parent&&/grades/.test(n.parent.className)&&txt(n).startsWith("Easy")));
+  assert.equal(vm.runInContext("today()",r.env),laterActivityDate);
+  assert.equal(r.t.S().lastDay,activityDate); assert.deepEqual(totals(r.t.S()),[1,{[activityDate]:1}]);
+  assert.deepEqual(Object.keys(r.t.S().activity.reviews),[activityDate]);
+  press(byText(r.b(),"Undo last grade")); assert.deepEqual(totals(r.t.S()),[0,{}]);
+  for(const f of ["reviews","log"]){ const days=r.t.serialize().activity[f];
+    assert.deepEqual(Object.keys(days),[activityDate]); assert.deepEqual([...Object.values(days[activityDate])[0]],[1,1]);
+  }
+});
+test("undo preserves another tab's work and a later stale tab save does not revive the grade",()=>{
+  const store=new Map(), a=reviewSix(undefined,false,{store}), b=reviewSix(undefined,true,{store});
+  b.env.__now=a.env.__now; const day=vm.runInContext("today()",a.env);
+  a.t.S().lastDay=day; b.t.S().lastDay=day;
+  a.grade("Easy"); saveEvent(a,b); b.grade("Easy"); saveEvent(b,a);
+  const stale=store.get(KEY), otherCard=[...b.t.serialize().cards["x.1"]];
+  press(byText(a.b(),"Undo last grade")); assert.deepEqual(totals(a.t.S()),[1,{[day]:1}]);
+  assert.deepEqual([...a.t.serialize().cards["x.1"]],otherCard);
+  const undone=store.get(KEY); a.t.on.storage({key:KEY,newValue:stale});
+  assert.deepEqual(totals(a.t.S()),[1,{[day]:1}]);
+  b.t.save(); saveEvent(b,a);
+  assert.deepEqual(totals(a.t.S()),[1,{[day]:1}]);
+  assert.deepEqual(totals(JSON.parse(store.get(KEY))),[1,{[day]:1}]);
+  b.t.on.storage({key:KEY,newValue:undone}); b.grade("Easy"); saveEvent(b,a);
+  assert.deepEqual(totals(a.t.S()),[2,{[day]:2}]);
+  for(const f of ["reviews","log"]) assert.deepEqual([...Object.values(a.t.serialize().activity[f][day])[0]],[3,1]);
 });
 test("activity merges commute, are idempotent and associate across three devices",()=>{
   const a=counted("000000000000000a",20), b=counted("000000000000000b",30), c=counted("000000000000000c",5);
@@ -2188,27 +2392,34 @@ test("activity merges commute, are idempotent and associate across three devices
   const more=counted("000000000000000a",21);
   assert.deepEqual(totals(merge(ab,more)),[51,{[activityDate]:51}]);
 });
-test("older copies supply a floor in either merge order and a field-dropping round trip adds nothing",()=>{
+test("rewritten copies supply a floor in either merge order and a field-dropping round trip adds nothing",()=>{
   const a=counted("000000000000000a",20), b=counted("000000000000000b",30), m=mergeActivityAt(a,b);
-  const legacy={lastDay:activityDate,reviewsToday:70,log:{[activityDate]:80}};
+  const legacy={lastDay:activityDate,reviewsToday:70,log:{[activityDate]:80},activityV:3};
   for(const p of [mergeActivityAt(m,legacy),mergeActivityAt(legacy,m)]){
-    assert.deepEqual(totals(p),[70,{[activityDate]:80}]); assert.equal(L.canon(p.activity),L.canon(m.activity));
+    assert.deepEqual(totals(p),[70,{[activityDate]:80}]); assert.equal(p.activity.reviews[activityDate].f,70);
+    const {f,...writers}=p.activity.log[activityDate];
+    assert.equal(f,80); assert.equal(L.canon(writers),L.canon(m.activity.log[activityDate]));
     const {activity,...roundTrip}=p;
     for(const closed of [mergeActivityAt(p,roundTrip),mergeActivityAt(roundTrip,p)]) assert.equal(activityOf(closed),activityOf(p));
   }
   const {activity,...roundTrip}=m;
-  assert.equal(activityOf(mergeActivityAt(mergeActivityAt(a,roundTrip),b)),activityOf(m));
-  assert.equal(activityOf(mergeActivityAt(mergeActivityAt(a,b),roundTrip)),activityOf(m));
+  assert.deepEqual(totals(mergeActivityAt(mergeActivityAt(a,roundTrip),b)),totals(m));
+  assert.deepEqual(totals(mergeActivityAt(mergeActivityAt(a,b),roundTrip)),totals(m));
 });
-test("a later day replaces today's writers and keeps both days in the log unless reset",()=>{
+test("a later day takes the plain reviews total and keeps both day buckets unless reset",()=>{
   const a=counted("000000000000000a",20), b=counted("000000000000000b",3,laterActivityDate);
   for(const m of [mergeActivityAt(a,b),mergeActivityAt(b,a)]){
     assert.deepEqual(totals(m),[3,{[activityDate]:20,[laterActivityDate]:3}]);
-    assert.deepEqual({...m.activity.reviews},{"000000000000000b":3});
+    assert.deepEqual({...m.activity.reviews[activityDate]},{"000000000000000a":20});
+    assert.deepEqual({...m.activity.reviews[laterActivityDate]},{"000000000000000b":3});
   }
   const reset={resetAt:Date.UTC(2026,4,2),resetDay:activityDate};
   assert.equal(L.mergeProgress(a,reset).activity,undefined);
   assert.deepEqual(totals(L.mergeProgress(a,reset)),[0,{}]);
+  const m=mergeActivityAt(mergeActivityAt(a,b),reset);
+  assert.deepEqual(totals(m),[3,{[laterActivityDate]:3}]);
+  const legacy=mergeActivityAt(b,reset);
+  assert.equal(activityOf(legacy),activityOf(m));
 });
 test("cleanIn discards malformed activity and merging keeps only the latest 400 log totals",()=>{
   const writer="000000000000000a", t=loadUi();
@@ -2216,12 +2427,14 @@ test("cleanIn discards malformed activity and merging keeps only the latest 400 
   const broken=clean({lastDay:activityDate,reviewsToday:2,log:{[activityDate]:3},activity:{reviews:[1],log:{
     [activityDate]:{[writer]:{n:4},"000000000000000b":9007199254740992,"not-a-writer":1},"2026-02-30":{[writer]:10}
   }}});
-  assert.equal(broken.activity,undefined); assert.deepEqual(totals(broken),[2,{[activityDate]:3}]);
+  assert.deepEqual({...broken.activity.reviews[activityDate]},{f:2});
+  assert.deepEqual({...broken.activity.log[activityDate]},{f:3});
+  assert.deepEqual(totals(broken),[2,{[activityDate]:3}]);
   const log=Object.fromEntries(Array.from({length:401},(_,i)=>[new Date(activityAt-(400-i)*DAY).toISOString().slice(0,10),{[writer]:1}]));
   const raw=clean({lastDay:activityDate,activity:{log}}), [first,second]=Object.keys(log);
-  assert.equal(Object.keys(raw.activity.log).length,401);
+  assert.equal(Object.keys(raw.activity.log).length,400);
   const c=mergeActivityAt(raw,{});
-  assert.equal(Object.keys(c.log).length,400); assert.equal(Object.keys(c.activity.log).length,30);
+  assert.equal(Object.keys(c.log).length,400); assert.equal(Object.keys(c.activity.log).length,400);
   assert.equal(c.log[first],undefined); assert.equal(c.log[second],1);
 });
 test("cleaned copies with a missing or stale last day still merge recent writers",()=>{
@@ -2248,9 +2461,9 @@ test("a far-future last day leaves today's and recent writers in the merge windo
   }
   const tomorrow=mergeActivityAt(b,{...a,lastDay:laterActivityDate});
   assert.ok(tomorrow.activity.log[activityDate]);
-  assert.equal(mergeActivityAt(a,{...b,lastDay:laterActivityDate}).activity.log[day],undefined);
+  assert.ok(mergeActivityAt(a,{...b,lastDay:laterActivityDate}).activity.log[day]);
 });
-test("activity compacts 400 days of writers without losing totals or counting old copies twice",()=>{
+test("the activity size limit folds the oldest days without losing totals or counting a replay twice",()=>{
   const log={}, counts={}, expected={}, writers=Array.from({length:10},(_,i)=>i.toString(16).padStart(16,"0"));
   for(let i=0;i<400;i++){
     const day=new Date(Date.parse(activityDate)-(399-i)*DAY).toISOString().slice(0,10);
@@ -2260,22 +2473,45 @@ test("activity compacts 400 days of writers without losing totals or counting ol
   const raw={lastDay:activityDate,log,activity:{log:counts}}, merge=mergeActivityAt;
   const compact=merge(L.cleanSaved(raw,activityAt,activityDate),{});
   assert.deepEqual({...compact.log},expected);
-  assert.deepEqual(Object.keys(compact.activity.log),Object.keys(counts).slice(-30));
+  const retained=Object.keys(compact.activity.log).filter(k=>!Array.isArray(compact.activity.log[k]));
+  assert.ok(retained.length>0&&retained.length<400); assert.deepEqual(retained,Object.keys(counts).slice(-retained.length));
+  assert.ok(JSON.stringify(compact.activity).length<16000);
   for(const m of [merge(raw,raw),merge(compact,raw),merge(raw,compact),merge(compact,compact)]) assert.equal(activityOf(m),activityOf(compact));
-  const old=Object.keys(counts).at(-31); counts[old][writers[0]]+=10;
+  const old=Object.keys(counts).at(1); counts[old][writers[0]]+=10;
   expected[old]+=9;
   for(const m of [merge(compact,raw),merge(raw,compact)]){
-    assert.deepEqual({...m.log},expected); assert.equal(m.activity.log[old],undefined);
+    assert.deepEqual({...m.log},expected); assert.deepEqual([...m.activity.log[old]],[expected[old]]);
     assert.equal(activityOf(merge(m,raw)),activityOf(m));
   }
 });
-test("copies of local storage keep old activity and allocate independent writers for new activity",()=>{
-  const r=reviewSix(); r.grade("Easy"); const original=r.t.serialize(), copied=new Map(r.t.store);
-  const copies=[loadUi({store:copied}),loadUi({store:new Map(copied)})];
+test("400 days of three browsers and daily undos fit the activity budget with exact totals",()=>{
+  const log={}, expected={}, writers=["11111111","22222222","33333333"];
+  for(let i=0;i<400;i++){
+    const day=new Date(activityAt-(399-i)*DAY).toISOString().slice(0,10);
+    log[day]={[writers[0]]:[12,1],[writers[1]]:13,[writers[2]]:14+i%5}; expected[day]=38+i%5;
+  }
+  const raw={lastDay:activityDate,activity:{v:3,log,reviews:{[activityDate]:log[activityDate]}}};
+  const p=mergeActivityAt(raw,{});
+  assert.ok(JSON.stringify(p.activity).length<16000);
+  assert.deepEqual(totals(p),[expected[activityDate],expected]);
+  assert.equal(L.canon(p.activity.log[activityDate]),L.canon(log[activityDate]));
+  assert.equal(activityOf(mergeActivityAt(p,p)),activityOf(p));
+});
+test("the activity budget also folds oversized recent review buckets",()=>{
+  const bucket=Object.fromEntries(Array.from({length:2000},(_,i)=>[i.toString(16).padStart(8,"0"),[2,1]]));
+  const p=mergeActivityAt({lastDay:activityDate,activity:{v:3,reviews:{[activityDate]:bucket},log:{[activityDate]:bucket}}},{});
+  assert.ok(JSON.stringify(p.activity).length<16000);
+  assert.deepEqual(totals(p),[2000,{[activityDate]:2000}]);
+});
+test("a reload reuses the browser writer and a copied backup gets an independent writer",()=>{
+  const r=reviewSix(); r.grade("Easy"); const original=r.t.serialize();
+  assert.match(r.t.store.get(KEY+"-writer"),/^[0-9a-f]{8}$/);
+  assert.equal(original[KEY+"-writer"],undefined);
+  const copies=[loadUi({store:r.t.store}),loadUi({saved:{[KEY]:JSON.stringify(original)}})];
   for(const t of copies){ t.env.__now=r.env.__now; vm.runInContext("Date.now=()=>__now;"+cut("function touchDay","const shownStreak")+"logActivity(1,true); save();",t.env); }
   const merged=L.mergeProgress(copies[0].serialize(),copies[1].serialize());
   assert.deepEqual(totals(merged),[3,{[original.lastDay]:3}]);
-  assert.equal(Object.keys(merged.activity.reviews).length,3);
+  assert.equal(Object.keys(merged.activity.reviews[original.lastDay]).length,2);
 });
 test("an activity-only merge updates the open Progress view",()=>{
   const t=loadUi(), a=counted("000000000000000a",20), b=counted("000000000000000b",30);
@@ -2284,16 +2520,19 @@ test("an activity-only merge updates the open Progress view",()=>{
   assert.deepEqual(t.calls,["progress"]); assert.deepEqual(totals(t.S()),[50,{[activityDate]:50}]);
   t.on.storage({key:KEY,newValue:JSON.stringify(b)}); assert.deepEqual(t.calls,["progress"]);
 });
-test("undo restores the activity increments, the earlier day and an evicted log entry exactly",()=>{
+test("undo restores the earlier day and keeps the latest 400 activity buckets at the log limit",()=>{
   const r=reviewSix(), t=r.t, writer="000000000000000a";
   const days=vm.runInContext("Array.from({length:400},(_,i)=>daysAgo(400-i))",r.env);
   const lastDay=days.at(-1), reviews={[writer]:7}, log=Object.fromEntries(days.map(k=>[k,7]));
   Object.assign(t.S(),{lastDay,reviewsToday:7,log,activity:{reviews,log:Object.fromEntries(days.map(k=>[k,reviews]))}});
-  const before=r.full(), today=vm.runInContext("today()",r.env); r.grade("Easy");
-  assert.notEqual(today,lastDay); assert.equal(t.S().reviewsToday,1); assert.deepEqual(Object.values(t.S().activity.reviews),[1]);
-  assert.equal(t.S().log[days[0]],undefined); assert.equal(t.S().activity.log[days.at(-30)],undefined);
-  assert.equal(Object.keys(t.S().activity.log).length,30); assert.equal(t.S().log[days.at(-30)],7); assert.ok(t.S().activity.log[today]);
-  press(byText(r.b(),"Undo last grade")); assert.equal(r.full(),before);
+  const today=vm.runInContext("today()",r.env); r.grade("Easy");
+  assert.notEqual(today,lastDay); assert.equal(t.S().reviewsToday,1); assert.deepEqual(Object.values(t.S().activity.reviews[today]),[1]);
+  assert.equal(t.S().log[days[0]],undefined); assert.equal(t.S().activity.log[days.at(-30)][writer],7);
+  assert.equal(Object.keys(t.S().activity.log).length,400); assert.equal(t.S().log[days.at(-30)],7);
+  press(byText(r.b(),"Undo last grade"));
+  assert.equal(t.S().lastDay,lastDay); assert.equal(t.S().reviewsToday,7); assert.equal(t.S().log[today],undefined);
+  assert.deepEqual([...Object.values(t.serialize().activity.log[today])[0]],[1,1]);
+  assert.deepEqual({...t.S().log},Object.fromEntries(days.slice(1).map(k=>[k,7])));
 });
 test("review: a card you forgot comes back after three other cards when a minute has already passed",()=>{
   const r=reviewSix(), seen=[r.shown()]; r.grade("Forgot"); r.at(61000);
@@ -2316,18 +2555,18 @@ test("review: moving a forgotten card earlier changes the queue only, every stor
 test("undo: puts the last graded card back exactly as it was, with the day's counters, one grade deep",()=>{
   const r=reviewSix(), before=r.full(), live=JSON.stringify(r.t.S().cards["x.0"]);
   r.grade("Easy"); assert.notEqual(r.full(),before); assert.equal(r.shown(),"x.1"); press(byText(r.b(),"Undo last grade"));
-  assert.equal(r.shown(),"x.0"); assert.equal(r.full(),before); assert.equal(JSON.stringify(r.t.S().cards["x.0"]),live); assert.ok(!byText(r.b(),"Undo last grade"));
+  assert.equal(r.shown(),"x.0"); assert.equal(withoutActivity(r.full()),withoutActivity(before)); assert.equal(JSON.stringify(r.t.S().cards["x.0"]),live); assert.ok(!byText(r.b(),"Undo last grade"));
   r.grade("Got it"); r.grade("Got it"); press(byText(r.b(),"Undo last grade")); assert.equal(r.shown(),"x.1","only the latest grade"); assert.ok(!byText(r.b(),"Undo last grade"));
   assert.equal(JSON.parse(r.full()).reviewsToday,1);
 });
 test("undo: a forgotten card taken back leaves the queue as it was, and the counters, log and session as they were",()=>{
   const r=reviewSix(), S=()=>r.t.S(); r.grade("Got it"); const before=r.full(), live=JSON.stringify(S().cards["x.1"]), seen=[];
-  r.grade("Forgot"); assert.equal(r.shown(),"x.2"); press(byText(r.b(),"Undo last grade")); assert.equal(r.full(),before); assert.equal(JSON.stringify(S().cards["x.1"]),live);
+  r.grade("Forgot"); assert.equal(r.shown(),"x.2"); press(byText(r.b(),"Undo last grade")); assert.equal(withoutActivity(r.full()),withoutActivity(before)); assert.equal(JSON.stringify(S().cards["x.1"]),live);
   for(let i=0;i<5;i++){ seen.push(r.shown()); r.grade("Got it"); } assert.deepEqual(seen,["x.1","x.2","x.3","x.4","x.5"],"the undone card is back at the front, in order, and nothing was moved by the undone Forgot");
 });
 test("undo: a new day's reset by the grade is put back too (streak, freezes, day, counters, empty log)",()=>{
   const r=reviewSix(), S=()=>r.t.S(); Object.assign(S(),{streak:4,freezes:1,freezeUsed:0,lastDay:"2000-01-01",reviewsToday:7,newToday:2,log:{"2000-01-01":3}}); S().session={day:"2000-01-01",done:{lesson:1}};
-  const before=r.full(); r.grade("Got it"); assert.notEqual(r.full(),before); press(byText(r.b(),"Undo last grade")); assert.equal(r.full(),before);
+  const before=r.full(); r.grade("Got it"); assert.notEqual(r.full(),before); press(byText(r.b(),"Undo last grade")); assert.equal(withoutActivity(r.full()),withoutActivity(before));
   assert.ok(!("review" in S().session.done)&&!(vm.runInContext("today()",r.env) in S().log),"keys that did not exist are removed, not left undefined");
 });
 test("undo: gone when the session ends, and refused when a sync changed the card meanwhile",()=>{
@@ -2341,7 +2580,7 @@ test("undo: from the waiting screen the card comes back and the wait is cancelle
   vm.runInContext(cut("function touchDay","const shownStreak"),env); const full=()=>{ const p=t.serialize(); delete p.updatedAt; return JSON.stringify(p); }, before=full();
   env.startReview(null); press(byText(sc.spy.view.body,"Show answer")); press(walk(sc.spy.view.body).find(n=>txt(n).startsWith("Forgot")&&n.tag==="button"));
   assert.ok(/comes? back in/.test(texts(sc.spy.view.body).join(" "))); press(byText(sc.spy.view.body,"Undo last grade"));
-  assert.equal(full(),before); assert.ok(byText(sc.spy.view.body,"Show answer")); assert.equal(t.timers.size,0);
+  assert.equal(withoutActivity(full()),withoutActivity(before)); assert.ok(byText(sc.spy.view.body,"Show answer")); assert.equal(t.timers.size,0);
 });
 test("review: a card due in exactly 10 minutes is on the waiting screen even when the clock moved on a millisecond or more",()=>{
   for(const [st,i,lab] of [[0,0,"Got it"],[-1,8,"Forgot"]]) for(const step of [0,1,7]){
@@ -2526,10 +2765,13 @@ async function reviewSync(path,{n=6,day=null}={}){
   return {sc,env,t,b,shown,grade,full,remote,adv,focused,said,hub,db,undoBtn:()=>byText(b(),"Undo last grade"),sync:()=>path==="gh"?env.ghSync("manual"):t.pushRemote()};
 }
 const SYNCED="That grade has already synced, so it can't be undone.";
-for(const path of ["claude","gh"]) test(`undo holds the push (${path}): nothing is uploaded while an undo is open, and the remote ends as it was`,async()=>{
+for(const path of ["claude","gh"]) test(`undo holds the push (${path}): nothing is uploaded while an undo is open, and remote totals are restored`,async()=>{
   const r=await reviewSync(path), remoteBefore=r.remote(), before=r.full();
   r.grade("Easy"); await r.adv(2000); assert.equal(r.remote(),remoteBefore,"held"); assert.notEqual(r.full(),before);
-  press(r.undoBtn()); assert.equal(r.full(),before); await r.adv(10000); assert.equal(r.remote(),remoteBefore,"the remote is the pre-grade copy"); assert.equal(r.full(),before);
+  press(r.undoBtn()); assert.equal(withoutActivity(r.full()),withoutActivity(before)); await r.adv(10000);
+  assert.equal(withoutActivity(r.remote()),withoutActivity(remoteBefore)); assert.equal(withoutActivity(r.full()),withoutActivity(before));
+  const saved=JSON.parse(r.remote()).map(([,v])=>v).find(v=>v.activity);
+  assert.deepEqual(Object.values(Object.values(saved.activity.reviews)[0]),[[1,1]]);
 });
 test("undo after the grade synced is refused, drawn no more, and changes nothing",async()=>{
   const r=await reviewSync("claude"), remoteBefore=r.remote(); r.grade("Easy"); const btn=r.undoBtn(); assert.ok(btn); await r.adv(9000);
@@ -2556,12 +2798,14 @@ test("undo hold: grading every 5 s never delays a push past 30 s, and the undo o
 test("undo hold: a grade on a new day, undone within the hold, leaves the remote's day, streak, freezes and log as they were",async()=>{
   for(const path of ["claude","gh"]){ const r=await reviewSync(path,{day:{streak:4,freezes:1,freezeUsed:0,lastDay:"2000-01-01",reviewsToday:7,newToday:2,log:{"2000-01-01":3}}});
     if(path==="claude") await r.t.pushRemote(); else await r.env.ghSync("manual"); await tick(); const remoteBefore=r.remote(), before=r.full();
-    r.grade("Got it"); assert.notEqual(r.full(),before); await r.adv(2000); press(r.undoBtn()); await r.adv(10000); assert.equal(r.remote(),remoteBefore,path); assert.equal(r.full(),before); }
+    r.grade("Got it"); assert.notEqual(r.full(),before); await r.adv(2000); press(r.undoBtn()); await r.adv(10000);
+    assert.equal(withoutActivity(r.remote()),withoutActivity(remoteBefore),path); assert.equal(withoutActivity(r.full()),withoutActivity(before)); }
 });
 test("undo hold: the waiting screen does not push, and an undo from it leaves the remote as it was",async()=>{
   for(const path of ["claude","gh"]){ const r=await reviewSync(path,{n:1}), remoteBefore=r.remote(), before=r.full();
     r.grade("Forgot"); assert.ok(/comes? back in/.test(texts(r.b()).join(" "))); await r.adv(3000); assert.equal(r.remote(),remoteBefore,path+": no forced push");
-    press(r.undoBtn()); assert.equal(r.full(),before); assert.ok(byText(r.b(),"Show answer")); await r.adv(10000); assert.equal(r.remote(),remoteBefore,path); }
+    press(r.undoBtn()); assert.equal(withoutActivity(r.full()),withoutActivity(before)); assert.ok(byText(r.b(),"Show answer")); await r.adv(10000);
+    assert.equal(withoutActivity(r.remote()),withoutActivity(remoteBefore),path); }
 });
 test("undo hold: how long a timer-started push still waits",()=>{
   const g=1e6, w=L.holdWait; assert.equal(w(g+500,0,0),0,"no undo open"); assert.equal(w(g+1500,g,g),6500,"inside the 8 s"); assert.equal(w(g+7999,g,g),1);
@@ -2787,5 +3031,5 @@ test("undo hold: once the grade has gone out the hold ends, so another save is n
 });
 test("undo: a remote copy whose clock is five minutes ahead does not take the Undo button away from an unsent grade",async()=>{
   const r=await reviewSync("claude"); const k="data/users/u1/progress"; const doc=JSON.parse(JSON.stringify(r.db.m.get(k))); doc.updatedAt=r.env.__now+300000; r.db.m.set(k,doc); await r.t.pushRemote();
-  r.grade("Easy"); assert.ok(r.undoBtn(),"button drawn"); const remoteBefore=r.remote(), before=r.full(); press(r.undoBtn()); await r.adv(10000); assert.ok(!texts(r.b()).includes(SYNCED)); assert.equal(r.remote(),remoteBefore);
+  r.grade("Easy"); assert.ok(r.undoBtn(),"button drawn"); const remoteBefore=r.remote(); press(r.undoBtn()); await r.adv(10000); assert.ok(!texts(r.b()).includes(SYNCED)); assert.equal(withoutActivity(r.remote()),withoutActivity(remoteBefore));
 });
