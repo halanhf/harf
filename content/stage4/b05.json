@@ -1,0 +1,1386 @@
+[
+ {
+  "id": "s4u040",
+  "stage": 4,
+  "title": "The report? I've finished it",
+  "goal": "At the office, tell Maryam what you have and haven't done, putting the topic first: il-mudīr, ma shiftah 'the manager, I haven't seen him'",
+  "tip": "To stress what you're talking about, say it first and point back to it with an ending: il-mudīr, ma shiftah 'the manager, I haven't seen him'; it-taqrīr khallaṣtah 'the report, I've finished it'. For things in the plural the ending is -ha: il-argām gāʿid ashūfha.",
+  "grammar": "topic first, then an 'it' or 'him' that points back (il-mudīr, ma shiftah); -ha for things in the plural",
+  "dialogue": [
+   [
+    "A",
+    "صباح الخير. المدير يسأل عنك من الصبح",
+    "ṣabāḥ il-khēr. il-mudīr yisʼal ʿannak min iṣ-ṣubḥ",
+    "Good morning. The manager's been asking for you since first thing."
+   ],
+   [
+    "B",
+    "صباح النور. المدير؟ والله ما شفته اليوم",
+    "ṣabāḥ in-nūr. il-mudīr? wallāh ma shiftah il-yōm",
+    "Good morning. The manager? Honestly, I haven't seen him today."
+   ],
+   [
+    "A",
+    "يبي النسخة الأخيرة من التقرير قبل التسليم. خلصته ولّا بعد؟",
+    "yabi n-nuskha l-akhīra min it-taqrīr gabil it-taslīm. khallaṣtah walla baʿad?",
+    "He wants the final version of the report before it's due. Have you finished it, or not yet?"
+   ],
+   [
+    "B",
+    "التقرير خلصته، بس الأرقام للحين قاعد أشوفها",
+    "it-taqrīr khallaṣtah, bas il-argām lil-ḥīn gāʿid ashūfha",
+    "The report, I've finished it, but the figures, I'm still going through them."
+   ],
+   [
+    "A",
+    "حلو. والملاحظات على التعديلات، حطيتها أمس في المرفق. شفتها؟",
+    "ḥilu. w il-mulāḥaẓāt ʿala t-taʿdīlāt, ḥaṭṭēt-ha ams fi l-murfag. shift-ha?",
+    "Good. And the comments on the changes, I put them in the attachment yesterday. Have you seen them?"
+   ],
+   [
+    "B",
+    "هيه، شفتها كلها، وقاعد أخلصها أول بأول",
+    "hē, shift-ha killha, w gāʿid akhallṣha awwal b-awwal",
+    "Yes, I've seen them all, and I'm getting through them as I go."
+   ],
+   [
+    "A",
+    "زين. المدير، الأحسن تروح له انت قبل لا يتصل فيك",
+    "zēn. il-mudīr, il-aḥsan trūḥ-lah inta gabil la yittaṣil fīk",
+    "OK. The manager: you'd better go to him yourself before he rings you."
+   ],
+   [
+    "B",
+    "صح كلامج. بروح له الحين وأريح راسي",
+    "ṣaḥḥ kalāmich. barūḥ-lah il-ḥīn w arayyiḥ rāsi",
+    "You're right. I'll go to him now and get it off my mind."
+   ]
+  ],
+  "items": [
+   [
+    "ولّا بعد؟",
+    "walla baʿad?",
+    "or not yet?",
+    "أم ليس بعد؟",
+    "khallaṣtah walla baʿad? = have you finished it or not yet?"
+   ],
+   [
+    "النسخة الأخيرة",
+    "in-nuskha l-akhīra",
+    "the final version (of a document)",
+    "النسخة الأخيرة",
+    ""
+   ],
+   [
+    "أول بأول",
+    "awwal b-awwal",
+    "as I go, bit by bit as things come in",
+    "أولًا بأول",
+    ""
+   ],
+   [
+    "التسليم",
+    "it-taslīm",
+    "handing (it) in, the submission",
+    "التسليم",
+    "(recognise); gabil it-taslīm = before it's due"
+   ],
+   [
+    "الملاحظات",
+    "il-mulāḥaẓāt",
+    "the comments, the feedback (on a piece of work)",
+    "الملاحظات",
+    "(recognise)"
+   ],
+   [
+    "التعديلات",
+    "it-taʿdīlāt",
+    "the changes, the edits (to a document)",
+    "التعديلات",
+    "(recognise)"
+   ],
+   [
+    "المرفق",
+    "il-murfag",
+    "the attachment (to an email)",
+    "المرفق",
+    "(recognise)"
+   ],
+   [
+    "أريح راسي",
+    "arayyiḥ rāsi",
+    "I get it off my mind, I stop worrying about it (lit. I rest my head)",
+    "أريح بالي",
+    ""
+   ]
+  ],
+  "receptive": [
+   3,
+   4,
+   5,
+   6
+  ],
+  "task": "This week: search YouTube for «سوالف» (chats) or «بودكاست إماراتي» (Emirati podcast). Listen for 5 minutes and write down two sentences that put the topic first, like il-mudīr, ma shiftah. Within a minute you should hear شو / مب (UAE) or شنو / مو (Kuwait). If you hear سوف, ليس or هل all the time, it's fuṣḥā: pick another clip."
+ },
+ {
+  "id": "s4u041",
+  "stage": 4,
+  "title": "Dinner you pay, the coffee's on me",
+  "goal": "At a restaurant with Sēf, argue over who pays, putting the thing or the person you're stressing first",
+  "tip": "Put first what you're contrasting: il-ʿasha idfaʿah inta, bas il-gahwa ʿalay 'dinner, you pay for it, but the coffee's on me'. A pronoun before the verb stresses the person: ana badfaʿah 'I'm paying for it'; ana ma ṭalabtah 'I didn't order it'; mub ana 'not me'.",
+  "grammar": "fronting for emphasis and contrast (il-ʿasha idfaʿah inta; ana ma ṭalabtah)",
+  "dialogue": [
+   [
+    "A",
+    "يلا، اليوم على حسابي",
+    "yalla, il-yōm ʿala ḥsābi",
+    "Come on, today's on me."
+   ],
+   [
+    "B",
+    "لا والله! اليوم دوري. حساب اليوم أنا بدفعه",
+    "la wallāh! il-yōm dōri. ḥsāb il-yōm ana badfaʿah",
+    "No way! It's my turn today. Today's bill, I'm paying it."
+   ],
+   [
+    "A",
+    "لا تحلف! انت دفعت المرة اللي طافت",
+    "la tiḥlif! inta difaʿt il-marra illi ṭāfat",
+    "Don't swear on it! You paid last time."
+   ],
+   [
+    "B",
+    "لا، المرة اللي طافت فهد دفع، مب أنا",
+    "la, il-marra illi ṭāfat Fahad difaʿ, mub ana",
+    "No, last time Fahad paid, not me."
+   ],
+   [
+    "A",
+    "زين، العشا ادفعه انت، بس القهوة علي",
+    "zēn, il-ʿasha idfaʿah inta, bas il-gahwa ʿalay",
+    "Fine: dinner, you pay for it, but the coffee's on me."
+   ],
+   [
+    "B",
+    "اتفقنا. بس الكيك هذا، منو طلبه؟ أنا ما طلبته",
+    "ittafagna. bas il-kēk hādha, minu ṭalabah? ana ma ṭalabtah",
+    "Deal. But this cake, who ordered it? I didn't order it."
+   ],
+   [
+    "A",
+    "الكيك هذا ضيافة، المطعم يقدمه حق كل الزباين ببلاش",
+    "il-kēk hādha ẓiyāfa, il-maṭʿam yigaddmah ḥagg kill iz-zbāyin b-balāsh",
+    "This cake is on the house: the restaurant gives it to all its customers for free."
+   ],
+   [
+    "B",
+    "ما شاء الله! الخدمة هني زينة. هالمطعم بنرجع له أكيد",
+    "mā shāʼ allāh! il-khidma hni zēna. hal-maṭʿam binirjaʿ-lah akīd",
+    "Wow! The service here is good. This restaurant, we'll definitely come back to it."
+   ]
+  ],
+  "items": [
+   [
+    "اليوم دوري",
+    "il-yōm dōri",
+    "it's my turn today",
+    "اليوم دوري",
+    "your turn (to a man): dōrak (دورك)"
+   ],
+   [
+    "لا تحلف",
+    "la tiḥlif",
+    "don't swear (on it), don't insist (to a man)",
+    "لا تحلف",
+    "to a woman: la tiḥlfīn (لا تحلفين); said when someone swears 'la wallāh!' to pay"
+   ],
+   [
+    "الخدمة",
+    "il-khidma",
+    "the service (in a restaurant, a shop)",
+    "الخدمة",
+    ""
+   ],
+   [
+    "يقدمه",
+    "yigaddmah",
+    "(he / it) serves it, offers it",
+    "يقدمه",
+    "(recognise)"
+   ],
+   [
+    "الزباين",
+    "iz-zbāyin",
+    "the customers",
+    "الزبائن",
+    "(recognise)"
+   ],
+   [
+    "ببلاش",
+    "b-balāsh",
+    "for free",
+    "مجانًا",
+    ""
+   ],
+   [
+    "ضيافة",
+    "ẓiyāfa",
+    "on the house, complimentary (lit. hospitality)",
+    "ضيافة",
+    "(recognise)"
+   ]
+  ],
+  "receptive": [
+   3,
+   4,
+   6
+  ]
+ },
+ {
+  "id": "s4u042",
+  "stage": 4,
+  "title": "You said what?!",
+  "goal": "On the phone, react to Sēf's news with the question word at the end: gilt shu? 'you said what?'",
+  "tip": "Gulf speakers often leave the question word where the answer would go, at the end. It adds surprise or stress: gilt shu?! 'you said what?!', tgūl shu? 'you're saying what?', shift minu? 'you saw who?'. A calm question puts it first, as before: shu gilt?",
+  "grammar": "question word at the end for surprise and stress (gilt shu?, shift minu?)",
+  "dialogue": [
+   [
+    "A",
+    "ترا بعت سيارتي اليوم",
+    "tara biʿt sayyārti l-yōm",
+    "Just so you know, I sold my car today."
+   ],
+   [
+    "B",
+    "قلت شو؟! بعتها؟ ليش؟",
+    "gilt shu?! biʿtha? lēsh?",
+    "You said what?! You sold it? Why?"
+   ],
+   [
+    "A",
+    "كانت قديمة، وكل شهر تخرب. وشريت وحدة يديدة، موديل السنة!",
+    "kānat gadīma, w kill shahar tikhrab. w shirēt waḥda yidīda, mōdēl is-sana!",
+    "It was old, and every month it broke down. And I've bought a new one, this year's model!"
+   ],
+   [
+    "B",
+    "تقول شو؟ شريت سيارة يديدة؟",
+    "tgūl shu? shirēt sayyāra yidīda?",
+    "You're saying what? You've bought a new car?"
+   ],
+   [
+    "A",
+    "هيه، وفي المعرض شفت واحد تعرفه، وهو بعد شرى وحدة مثلها",
+    "hē, w fi l-maʿraẓ shift wāḥid taʿarfah, w huwa baʿad shara waḥda mithilha",
+    "Yes, and at the showroom I saw someone you know, and he bought one like it too."
+   ],
+   [
+    "B",
+    "شفت منو؟ قول!",
+    "shift minu? gūl!",
+    "You saw who? Tell me!"
+   ],
+   [
+    "A",
+    "الدكتور حقك في الجامعة! وهو بعد شاف سيارتي وعجبته",
+    "id-daktōr ḥaggak fi l-jāmʿa! w huwa baʿad shāf sayyārti w ʿajbatah",
+    "Your lecturer at the university! And he saw my car too and liked it."
+   ],
+   [
+    "B",
+    "صج؟! زين، بس سيارتك لونها شو؟",
+    "ṣij?! zēn, bas sayyārtak lōnha shu?",
+    "Really?! OK, but your car, what colour is it?"
+   ],
+   [
+    "A",
+    "هذا سر! بتشوفها باكر عند الجامعة",
+    "hādha sirr! bitshūfha bāchir ʿind il-jāmʿa",
+    "That's a secret! You'll see it tomorrow at the university."
+   ]
+  ],
+  "items": [
+   [
+    "قلت شو؟",
+    "gilt shu?",
+    "you said what?! (to a man)",
+    "ماذا قلت؟",
+    "to a woman: gilti shu? (قلتي شو؟); a calm question: shu gilt?"
+   ],
+   [
+    "تقول شو؟",
+    "tgūl shu?",
+    "you're saying what?! what are you saying?! (to a man)",
+    "ماذا تقول؟",
+    "to a woman: tgūlīn shu? (تقولين شو؟)"
+   ],
+   [
+    "شفت منو؟",
+    "shift minu?",
+    "you saw who?! (to a man)",
+    "من رأيت؟",
+    "to a woman: shifti minu? (شفتي منو؟)"
+   ],
+   [
+    "بعت سيارتي",
+    "biʿt sayyārti",
+    "I sold my car",
+    "بعت سيارتي",
+    "it (f.): biʿtha (بعتها)"
+   ],
+   [
+    "واحد تعرفه",
+    "wāḥid taʿarfah",
+    "someone you know (to a man)",
+    "شخص تعرفه",
+    "to a woman: wāḥid taʿarfīnah (واحد تعرفينه)"
+   ],
+   [
+    "تخرب",
+    "tikhrab",
+    "it (f.) breaks down",
+    "تتعطل",
+    "(recognise); he / it (m.): yikhrab (يخرب)"
+   ],
+   [
+    "في المعرض",
+    "fi l-maʿraẓ",
+    "at the showroom; at the exhibition",
+    "في المعرض",
+    "(recognise)"
+   ],
+   [
+    "هذا سر",
+    "hādha sirr",
+    "that's a secret",
+    "هذا سر",
+    ""
+   ],
+   [
+    "موديل السنة",
+    "mōdēl is-sana",
+    "this year's model (a car)",
+    "طراز هذا العام",
+    "(recognise)"
+   ]
+  ],
+  "receptive": [
+   5,
+   6,
+   8
+  ]
+ },
+ {
+  "id": "s4u043",
+  "stage": 4,
+  "title": "The flats are all new",
+  "goal": "At the office, Maryam shows you some flat ads; talk about rooms, parking and shops, with feminine singular agreement for things in the plural",
+  "tip": "Plural things usually take the feminine singular: is-sayyārāt yidīda 'the cars are new', il-maḥallāt tsakkir badri 'the shops close early', il-ghuraf ẓayyga. For people use the plural: ish-shabāb zēnīn.",
+  "grammar": "agreement with non-human plurals: feminine singular (il-maḥallāt tsakkir, il-ghuraf ẓayyga)",
+  "dialogue": [
+   [
+    "A",
+    "شوف هالشقق! كلها يديدة وقريبة من المترو",
+    "shūf hash-shigag! killha yidīda w garība min il-mitrō",
+    "Look at these flats! They're all new and close to the metro."
+   ],
+   [
+    "B",
+    "حلوة، بس الأسعار؟ أكيد غالية",
+    "ḥilwa, bas il-asʿār? akīd ghālya",
+    "Nice, but the prices? They must be expensive."
+   ],
+   [
+    "A",
+    "لا، مب وايد غالية، والإيجار يشمل المواقف. بس الغرف ضيقة شوي",
+    "la, mub wāyid ghālya, w il-ījār yishmal il-mawāgif. bas il-ghuraf ẓayyga shwayy",
+    "No, they're not that expensive, and the rent includes parking. But the rooms are a bit cramped."
+   ],
+   [
+    "B",
+    "الغرف الضيقة ما تفرق معي. المهم المواقف، وين؟",
+    "il-ghuraf iẓ-ẓayyga ma tfarrig maʿi. il-muhimm il-mawāgif, wēn?",
+    "Cramped rooms make no difference to me. What matters is the parking: where is it?"
+   ],
+   [
+    "A",
+    "المواقف قدام العمارة، وكلها مظللة. وكل شقة فيها بلكونة تطل على الحديقة",
+    "il-mawāgif jiddām il-ʿimāra, w killha mẓallala. w kill shigga fīha balkōna tiṭill ʿala l-ḥadīga",
+    "The parking's in front of the building, and it's all shaded. And every flat has a balcony looking onto the garden."
+   ],
+   [
+    "B",
+    "زين. والعقد؟ تعرفين إذا سنة؟",
+    "zēn. w il-ʿagid? taʿarfīn idha sana?",
+    "Good. And the lease? Do you know if it's for a year?"
+   ],
+   [
+    "A",
+    "هيه، سنة. والمحلات كلها تحت، بس تسكر بدري. ترا الشقق هذي بتطير!",
+    "hē, sana. w il-maḥallāt killha taḥt, bas tsakkir badri. tara sh-shigag hādhi bitṭīr!",
+    "Yes, a year. And the shops are all downstairs, but they close early. Mind you, these flats will be snapped up!"
+   ],
+   [
+    "B",
+    "يعني الشقق هذي زينة، بس مب لي. مشكورة!",
+    "yaʿni sh-shigag hādhi zēna, bas mub li. mashkūra!",
+    "So these flats are good, but they're not for me. Thanks!"
+   ],
+   [
+    "A",
+    "العفو! أدري، انت ما تبدل مردف بشي",
+    "il-ʿafu! adri, inta ma tbaddil Mirdif b-shay",
+    "You're welcome! I know, you wouldn't swap Mirdif for anything."
+   ]
+  ],
+  "items": [
+   [
+    "الشقق",
+    "ish-shigag",
+    "the flats, the apartments",
+    "الشقق",
+    "these flats: hash-shigag (هالشقق)"
+   ],
+   [
+    "بلكونة",
+    "balkōna",
+    "a balcony",
+    "شرفة",
+    ""
+   ],
+   [
+    "تطل على",
+    "tiṭill ʿala",
+    "(it, f.) looks onto, overlooks",
+    "تطل على",
+    "a masculine thing: yiṭill ʿala (يطل على)"
+   ],
+   [
+    "العقد",
+    "il-ʿagid",
+    "the contract, the lease",
+    "العقد",
+    ""
+   ],
+   [
+    "يشمل",
+    "yishmal",
+    "(it) includes",
+    "يشمل",
+    "(recognise) (formal); il-ījār yishmal il-mawāgif = the rent includes parking"
+   ],
+   [
+    "مظللة",
+    "mẓallala",
+    "shaded, covered (parking)",
+    "مظللة",
+    "(recognise)"
+   ],
+   [
+    "بتطير",
+    "bitṭīr",
+    "they'll be snapped up, they'll go fast (things; lit. they'll fly)",
+    "ستنفد بسرعة",
+    "(recognise)"
+   ],
+   [
+    "مب لي",
+    "mub li",
+    "(it's) not for me, it doesn't suit me",
+    "لا تناسبني",
+    ""
+   ]
+  ],
+  "receptive": [
+   4,
+   5,
+   6
+  ]
+ },
+ {
+  "id": "s4u044",
+  "stage": 4,
+  "title": "Checkpoint 4.3: news of the rent at the majlis",
+  "goal": "Checkpoint: in Bū Rāshid's majlis, with Sēf there, answer his questions about your flat and the landlord, respectfully",
+  "tip": "Review: topic first (ṣāḥib ish-shigga, ma shifnāh), the question word last, il-umūr hādhi yabā-lha, atwaggaʿ, shakhṣiyyan, lāzim ykūn. New: simaʿt shu?, allāh yiʿīnak (reply āmīn), ʿala hōnak, ʿala ʿēni w rāsi, and ma yṣīr illa khēr 'it'll all turn out fine'.",
+  "grammar": "review of address, guesses, topic first, fronting, question word at the end, non-human plural agreement",
+  "dialogue": [
+   [
+    "A",
+    "حياك الله يا ولدي. والشقة اللي في مردف، للحين ساكن فيها؟",
+    "ḥayyāk allāh yā wildi. w ish-shigga illi fi Mirdif, lil-ḥīn sākin fīha?",
+    "Welcome, son. And the flat in Mirdif, are you still living in it?"
+   ],
+   [
+    "B",
+    "الله يحييك يا عمي. هيه، للحين فيها",
+    "allāh yḥayyīk yā ʿammi. hē, lil-ḥīn fīha",
+    "Thank you, uncle. Yes, I'm still in it."
+   ],
+   [
+    "A",
+    "سمعت إن صاحب الشقة يبي يزيد الإيجار",
+    "simaʿt inn ṣāḥib ish-shigga yabi yzīd il-ījār",
+    "I heard the landlord wants to put the rent up."
+   ],
+   [
+    "B",
+    "سمعت شو يا عمي؟ لازم يكون غلط!",
+    "simaʿt shu yā ʿammi? lāzim ykūn ghalaṭ!",
+    "You heard what, uncle? It must be a mistake!"
+   ],
+   [
+    "A",
+    "سيف قال لي. الله يعينك! وانت شو بتسوي؟",
+    "Sēf gāl-li. allāh yiʿīnak! w inta shu bitsawwi?",
+    "Sēf told me. God help you! And what are you going to do?"
+   ],
+   [
+    "B",
+    "آمين. صاحب الشقة للحين ما شفناه، بس شخصيا أتوقع نتفاهم",
+    "āmīn. ṣāḥib ish-shigga lil-ḥīn ma shifnāh, bas shakhṣiyyan atwaggaʿ nitfāham",
+    "Amen. The landlord, we haven't seen him yet, but personally I expect we'll come to an agreement."
+   ],
+   [
+    "A",
+    "زين، بس على هونك. الأمور هذي يبالها صبر، والصبر مفتاح الفرج",
+    "zēn, bas ʿala hōnak. il-umūr hādhi yabā-lha ṣabir, w iṣ-ṣabir miftāḥ il-faraj",
+    "Good, but take it easy. Things like this need patience, and patience is the key to relief."
+   ],
+   [
+    "B",
+    "على عيني وراسي يا عمي. إن شاء الله ما يصير إلا خير",
+    "ʿala ʿēni w rāsi yā ʿammi. in shāʼ allāh ma yṣīr illa khēr",
+    "I'll do as you say, uncle. God willing, it'll all turn out fine."
+   ]
+  ],
+  "items": [
+   [
+    "الله يعينك",
+    "allāh yiʿīnak",
+    "God help you, I hope it goes well for you (to a man)",
+    "أعانك الله",
+    "to a woman: allāh yiʿīnich (الله يعينج); the reply is āmīn"
+   ],
+   [
+    "سمعت شو؟",
+    "simaʿt shu?",
+    "you heard what? (to a man)",
+    "ماذا سمعت؟",
+    "to a woman: simaʿti shu? (سمعتي شو؟); compare the calm simaʿt shu ṣār? (سمعت شو صار؟) = did you hear what happened?"
+   ],
+   [
+    "على هونك",
+    "ʿala hōnak",
+    "take it easy, take your time, slowly (to a man)",
+    "على مهلك",
+    "to a woman: ʿala hōnich (على هونج)"
+   ],
+   [
+    "على عيني وراسي",
+    "ʿala ʿēni w rāsi",
+    "gladly, I'll do as you say (lit. on my eye and my head) (respectful)",
+    "على العين والرأس",
+    ""
+   ],
+   [
+    "ما يصير إلا خير",
+    "ma yṣīr illa khēr",
+    "it'll all turn out fine, only good will come of it",
+    "لن يحدث إلا الخير",
+    ""
+   ],
+   [
+    "الصبر مفتاح الفرج",
+    "iṣ-ṣabir miftāḥ il-faraj",
+    "patience is the key to relief (a saying)",
+    "الصبر مفتاح الفرج",
+    "(recognise)"
+   ]
+  ],
+  "receptive": [
+   5
+  ]
+ },
+ {
+  "id": "s4u045",
+  "stage": 4,
+  "title": "You're right, but…",
+  "goal": "At a karak stand, agree with Sēf about rent and prices, fully and in part: maʿak ḥagg, ṣaḥḥ, bas…",
+  "tip": "Agree fully with maʿak ḥagg 'you're right' or ana wiyyāk 'I'm with you'; add miya bil-miya for 100%. Agree in part with ṣaḥḥ, bas… 'true, but…' and add your point: ṣaḥḥ, bas mub bas il-ījār 'true, but it's not just the rent'.",
+  "grammar": "review: comparatives and mub; agreeing fully and in part",
+  "dialogue": [
+   [
+    "A",
+    "الإيجار هالأيام غالي وايد، وربعي كلهم يشتكون منه",
+    "il-ījār hal-ayyām ghāli wāyid, w rabʿi killhum yishtikūn minnah",
+    "Rent's really expensive these days, and all my mates are complaining about it."
+   ],
+   [
+    "B",
+    "معك حق، غالي وايد",
+    "maʿak ḥagg, ghāli wāyid",
+    "You're right, it's really expensive."
+   ],
+   [
+    "A",
+    "هيه، والواحد شو يسوي؟ الراتب ما يزيد كل سنة",
+    "hē, w il-wāḥid shu ysawwi? ir-rātib ma yzīd kill sana",
+    "Yes, and what's a person to do? Your salary doesn't go up every year."
+   ],
+   [
+    "B",
+    "صح، بس مب بس الإيجار. الأكل بعد غالي",
+    "ṣaḥḥ, bas mub bas il-ījār. il-akil baʿad ghāli",
+    "True, but it's not just the rent. Food's expensive too."
+   ],
+   [
+    "A",
+    "بس الإيجار أهم شي، صح ولّا لا؟",
+    "bas il-ījār ahamm shay, ṣaḥḥ walla la?",
+    "But rent's the main thing, right or not?"
+   ],
+   [
+    "B",
+    "معك حق مية بالمية. عشان جي أنا ساكن ويا ربيعي",
+    "maʿak ḥagg miya bil-miya. ʿashān chī ana sākin wiyya rbīʿi",
+    "You're a hundred percent right. That's why I live with my friend."
+   ],
+   [
+    "A",
+    "هذا الغلا اللي يتكلمون عنه في الأخبار كل يوم، والكل يشتكي منه",
+    "hādha l-ghala illi yitkallamūn ʿannah fi l-akhbār kill yōm, w il-kill yishtiki minnah",
+    "That's the high cost of living they talk about on the news every day, and everyone complains about it."
+   ],
+   [
+    "B",
+    "أنا وياك. بس الحمد لله، غيرنا حالهم أصعب",
+    "ana wiyyāk. bas il-ḥamdu lillāh, ghērna ḥālhum aṣʿab",
+    "I'm with you. But thank God, others have it harder."
+   ]
+  ],
+  "items": [
+   [
+    "معك حق",
+    "maʿak ḥagg",
+    "you're right (to a man)",
+    "معك حق",
+    "to a woman: maʿich ḥagg (معج حق)"
+   ],
+   [
+    "صح، بس…",
+    "ṣaḥḥ, bas…",
+    "true, but…; right, but… (agreeing in part)",
+    "صحيح، لكن…",
+    ""
+   ],
+   [
+    "مب بس",
+    "mub bas",
+    "not just, not only",
+    "ليس فقط",
+    "Kuwait: mū bas (مو بس)"
+   ],
+   [
+    "مية بالمية",
+    "miya bil-miya",
+    "a hundred percent, totally",
+    "مئة بالمئة",
+    ""
+   ],
+   [
+    "أنا وياك",
+    "ana wiyyāk",
+    "I'm with you, I agree with you (to a man)",
+    "أنا معك",
+    "to a woman: ana wiyyāch (أنا وياج)"
+   ],
+   [
+    "يشتكون",
+    "yishtikūn",
+    "they complain",
+    "يشتكون",
+    "(recognise); he complains: yishtiki (يشتكي)"
+   ],
+   [
+    "أهم شي",
+    "ahamm shay",
+    "the main thing, the most important thing",
+    "أهم شيء",
+    ""
+   ],
+   [
+    "الغلا",
+    "il-ghala",
+    "high prices, the high cost of living",
+    "الغلاء",
+    "(recognise); in the news: ghalāʼ il-maʿīsha (غلاء المعيشة)"
+   ]
+  ],
+  "receptive": [
+   5,
+   7
+  ],
+  "task": "This week: with a tutor or exchange partner (search a tutoring site for «Emirati Arabic tutor»), ask what they think about the cost of living where they live. Agree fully with one point (maʿak ḥagg), agree in part with another (ṣaḥḥ, bas…), and give one reason of your own."
+ },
+ {
+  "id": "s4u046",
+  "stage": 4,
+  "title": "No, quite the opposite",
+  "goal": "On the phone, disagree politely with Fahad, who thinks you should live on your own: la, bil-ʿaks; mub sharṭ; ismaḥ-li, bas…",
+  "tip": "Disagree softly: la, bil-ʿaks 'no, quite the opposite'; mub lahad-daraja 'not that much'; mub sharṭ 'not necessarily'. With a friend, la tbāligh! 'don't exaggerate!'. With anyone, start with ismaḥ-li, bas… 'with respect, but…'.",
+  "grammar": "review: b-rūḥ- and comparatives; disagreeing politely",
+  "dialogue": [
+   [
+    "A",
+    "هلا والله! شلونك؟",
+    "hala wallāh! shlōnak?",
+    "Hey there! How are you?"
+   ],
+   [
+    "B",
+    "هلا فيك! زين الحمد لله",
+    "hala fīk! zēn il-ḥamdu lillāh",
+    "Hi! Fine, thank God."
+   ],
+   [
+    "A",
+    "سيف يقول إنك للحين ساكن ويا صديقك. ليش ما تسكن بروحك؟",
+    "Sēf ygūl innak lil-ḥīn sākin wiyya ṣadīgak. lēsh ma tiskin b-rūḥak?",
+    "Sēf says you're still living with your friend. Why don't you live on your own?"
+   ],
+   [
+    "B",
+    "بروحي؟ لا، بالعكس. ويا ربيعي أحسن",
+    "b-rūḥi? la, bil-ʿaks. wiyya rbīʿi aḥsan",
+    "On my own? No, quite the opposite. It's better with my friend."
+   ],
+   [
+    "A",
+    "شلون أحسن؟ ما عندك راحة أبد!",
+    "shlōn aḥsan? ma ʿindak rāḥa abad!",
+    "How is it better? You get no peace at all!"
+   ],
+   [
+    "B",
+    "لا تبالغ، مب لهالدرجة. ربيعي هادي، وأغلب الوقت في الدوام",
+    "la tbāligh, mub lahad-daraja. rbīʿi hādi, w aghlab il-wagt fi d-dawām",
+    "Don't exaggerate, it's not that bad. My friend's quiet, and he's at work most of the time."
+   ],
+   [
+    "A",
+    "إيه، بس صدقني، بروحك تاخذ راحتك وعندك خصوصية",
+    "ēh, bas ṣaddigni, b-rūḥak tākhidh rāḥtak w ʿindak khuṣūṣiyya",
+    "Yeah, but believe me, on your own you can relax, and you have privacy."
+   ],
+   [
+    "B",
+    "اسمح لي، بس مب شرط. بروحي بدفع الإيجار كله!",
+    "ismaḥ-li, bas mub sharṭ. b-rūḥi badfaʿ il-ījār killah!",
+    "With respect, not necessarily. On my own I'd pay the whole rent!"
+   ],
+   [
+    "A",
+    "زين زين، خلاص. كل واحد له رأيه، وانت أدرى بحالك",
+    "zēn zēn, khalāṣ. kill wāḥid lah raʼyah, w inta adra b-ḥālak",
+    "OK, OK, fine. Everyone's entitled to their opinion, and you know your own situation best."
+   ]
+  ],
+  "items": [
+   [
+    "لا، بالعكس",
+    "la, bil-ʿaks",
+    "no, quite the opposite; not at all",
+    "لا، بالعكس",
+    ""
+   ],
+   [
+    "مب لهالدرجة",
+    "mub lahad-daraja",
+    "not that much, it's not that bad (lit. not to that degree)",
+    "ليس إلى هذه الدرجة",
+    "Kuwait: mū lahad-daraja (مو لهالدرجة)"
+   ],
+   [
+    "لا تبالغ",
+    "la tbāligh",
+    "don't exaggerate (to a man) (friends only)",
+    "لا تبالغ",
+    "to a woman: la tbālghīn (لا تبالغين)"
+   ],
+   [
+    "اسمح لي، بس…",
+    "ismaḥ-li, bas…",
+    "with respect, but…; excuse me, but… (to a man)",
+    "اسمح لي، لكن…",
+    "to a woman: ismaḥī-li (اسمحي لي)"
+   ],
+   [
+    "مب شرط",
+    "mub sharṭ",
+    "not necessarily",
+    "ليس بالضرورة",
+    "Kuwait: mū sharṭ (مو شرط)"
+   ],
+   [
+    "أغلب الوقت",
+    "aghlab il-wagt",
+    "most of the time",
+    "أغلب الوقت / معظم الوقت",
+    ""
+   ],
+   [
+    "خصوصية",
+    "khuṣūṣiyya",
+    "privacy",
+    "خصوصية",
+    "(recognise)"
+   ],
+   [
+    "كل واحد له رأيه",
+    "kill wāḥid lah raʼyah",
+    "everyone's entitled to their opinion (lit. everyone has his opinion)",
+    "لكل واحد رأيه",
+    "(recognise)"
+   ],
+   [
+    "انت أدرى",
+    "inta adra",
+    "you know best (to a man)",
+    "أنت أدرى",
+    "to a woman: inti adra (انتي أدرى)"
+   ]
+  ],
+  "receptive": [
+   6,
+   7
+  ]
+ },
+ {
+  "id": "s4u047",
+  "stage": 4,
+  "title": "Honestly, I hadn't thought of it like that",
+  "goal": "At the office, with the team around, Maryam says living near work would save you time; concede her point but keep one of your own",
+  "tip": "Concede in two steps: first give way, wallāh ma fakkart fīha chī 'honestly, I hadn't thought of it like that', then maʿich ḥagg (to a woman). Keep your own point with bas: mub il-ḥīn, bas idha ligēt shay munāsib… 'not now, but if I find something suitable…'.",
+  "grammar": "review: lō + present, il-muhimm; conceding a point",
+  "dialogue": [
+   [
+    "A",
+    "انت كل يوم تسوق من مردف؟ ما تتعب؟",
+    "inta kill yōm tsūg min Mirdif? ma titʿab?",
+    "You drive from Mirdif every day? Don't you get tired?"
+   ],
+   [
+    "B",
+    "لا، عادي. تعودت على الطريق",
+    "la, ʿādi. tʿawwadt ʿala ṭ-ṭarīg",
+    "No, it's fine. I've got used to the drive."
+   ],
+   [
+    "A",
+    "بس لو تسكن قريب من الدوام، توفر وقت وبترول وتختصر الطريق",
+    "bas lō tiskin garīb min id-dawām, twaffir wagt w batrōl w tikhtiṣir iṭ-ṭarīg",
+    "But if you lived near work, you'd save time and petrol and shorten the route."
+   ],
+   [
+    "B",
+    "يمكن، بس الإيجار هني أغلى",
+    "yimkin, bas il-ījār hni aghla",
+    "Maybe, but the rent here is higher."
+   ],
+   [
+    "A",
+    "صح، بس فكر في الزحمة كل يوم الصبح والعصر، شي يرفع الضغط!",
+    "ṣaḥḥ, bas fakkir fi z-zaḥma kill yōm iṣ-ṣubḥ w il-ʿaṣir, shay yirfaʿ iẓ-ẓaghiṭ!",
+    "True, but think about the traffic every day, morning and afternoon: it sends your blood pressure up!"
+   ],
+   [
+    "B",
+    "والله ما فكرت فيها جي. معج حق",
+    "wallāh ma fakkart fīha chī. maʿich ḥagg",
+    "Honestly, I hadn't thought of it like that. You're right."
+   ],
+   [
+    "A",
+    "يعني بتنتقل؟ ترا الشباب في المكتب كلهم يقولون إن المسافة تفرق وايد",
+    "yaʿni bitintigil? tara sh-shabāb fi l-maktab killhum ygūlūn inn il-masāfa tfarrig wāyid",
+    "So you'll move? You know, the guys in the office all say the distance makes a big difference."
+   ],
+   [
+    "B",
+    "مب الحين، بس إذا لقيت شي مناسب، ليش لا؟",
+    "mub il-ḥīn, bas idha ligēt shay munāsib, lēsh la?",
+    "Not now, but if I find something suitable, why not?"
+   ],
+   [
+    "A",
+    "على راحتك. المهم تكون مرتاح",
+    "ʿala rāḥtak. il-muhimm tkūn mirtāḥ",
+    "Up to you. What matters is that you're comfortable."
+   ],
+   [
+    "B",
+    "صدقتي، المهم الراحة",
+    "ṣidagti, il-muhimm ir-rāḥa",
+    "You're right, comfort's what matters."
+   ]
+  ],
+  "items": [
+   [
+    "ما فكرت فيها جي",
+    "ma fakkart fīha chī",
+    "I hadn't thought of it like that",
+    "لم أفكر فيها بهذه الطريقة",
+    "compare yā rētni fakkart chī (يا ريتني فكرت جي) = I wish I'd thought of that"
+   ],
+   [
+    "مب الحين",
+    "mub il-ḥīn",
+    "not now, not for now",
+    "ليس الآن",
+    ""
+   ],
+   [
+    "توفر وقت",
+    "twaffir wagt",
+    "you save time (to a man); it (f.) saves time",
+    "توفر وقتًا",
+    "(recognise); to a woman: twaffrīn wagt (توفرين وقت)"
+   ],
+   [
+    "يرفع الضغط",
+    "yirfaʿ iẓ-ẓaghiṭ",
+    "it drives you mad, it's stressful (lit. it raises your blood pressure)",
+    "يرفع الضغط",
+    "(recognise)"
+   ],
+   [
+    "تختصر",
+    "tikhtiṣir",
+    "you shorten the route, you take a shorter way (to a man)",
+    "تختصر",
+    "(recognise); to a woman: tikhtiṣrīn (تختصرين); tikhtiṣir iṭ-ṭarīg = you take a shorter way"
+   ],
+   [
+    "المسافة",
+    "il-masāfa",
+    "the distance",
+    "المسافة",
+    "(recognise)"
+   ],
+   [
+    "شي مناسب",
+    "shay munāsib",
+    "something suitable, something that suits (me)",
+    "شيء مناسب",
+    ""
+   ],
+   [
+    "المهم تكون مرتاح",
+    "il-muhimm tkūn mirtāḥ",
+    "what matters is that you're comfortable (to a man)",
+    "المهم أن تكون مرتاحًا",
+    "to a woman: il-muhimm tkūnīn mirtāḥa (المهم تكونين مرتاحة)"
+   ]
+  ],
+  "receptive": [
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ {
+  "id": "s4u048",
+  "stage": 4,
+  "title": "The good thing about it, and the problem",
+  "goal": "Weigh up the pros and cons of a cheaper flat with Sēf: il-ḥilu fīha…, bas il-mushkila…, min ṣōb thāni…",
+  "tip": "List the good side with il-ḥilu fīha 'the good thing about it' and the bad with bas il-mushkila 'but the problem is'; add more with w fōg hādha 'on top of that'. Balance them with min ṣōb… w min ṣōb thāni 'on one hand… on the other', and hedge with ʿala ḥasab 'it depends'.",
+  "grammar": "review: comparatives (arkhaṣ, awsaʿ) and inn; weighing pros and cons",
+  "dialogue": [
+   [
+    "A",
+    "شفت الإعلان اللي طرشته؟ الشقة هذي إيجارها أرخص من شقتكم",
+    "shift il-iʿlān illi ṭarrashtah? ish-shigga hādhi ījārha arkhaṣ min shiggatkum",
+    "Did you see the ad I sent? This flat's rent is cheaper than your flat's."
+   ],
+   [
+    "B",
+    "شفته. الحلو فيها إنها أرخص وأوسع",
+    "shiftah. il-ḥilu fīha innha arkhaṣ w awsaʿ",
+    "I saw it. The good thing about it is it's cheaper and bigger."
+   ],
+   [
+    "A",
+    "وفيها مسبح بعد، تحت في العمارة",
+    "w fīha masbaḥ baʿad, taḥt fi l-ʿimāra",
+    "And it's got a pool too, downstairs in the building."
+   ],
+   [
+    "B",
+    "صح، بس المشكلة إنها بعيدة عن الجامعة",
+    "ṣaḥḥ, bas il-mushkila innha baʿīda ʿan il-jāmʿa",
+    "True, but the problem is it's far from the university."
+   ],
+   [
+    "A",
+    "يعني من صوب أرخص، ومن صوب ثاني بعيدة",
+    "yaʿni min ṣōb arkhaṣ, w min ṣōb thāni baʿīda",
+    "So on one hand it's cheaper, and on the other it's far."
+   ],
+   [
+    "B",
+    "بالضبط. وفوق هذا، ما في مواقف",
+    "biẓ-ẓabṭ. w fōg hādha, ma fī mawāgif",
+    "Exactly. And on top of that, there's no parking."
+   ],
+   [
+    "A",
+    "يعني كل شقة فيها شي حلو وفيها عيوب، ما في شي كامل",
+    "yaʿni kill shigga fīha shay ḥilu w fīha ʿuyūb, ma fī shay kāmil",
+    "So every flat has something good and some drawbacks; nothing's perfect."
+   ],
+   [
+    "B",
+    "على حسب الإيجار اللي بيطلبه صاحب شقتنا",
+    "ʿala ḥasab il-ījār illi biyiṭlubah ṣāḥib shiggatna",
+    "It depends on the rent our landlord's going to ask for."
+   ],
+   [
+    "A",
+    "صح. كلمه أول، وبعدين شوف",
+    "ṣaḥḥ. kallmah awwal, w baʿdēn shūf",
+    "Right. Talk to him first, and then see."
+   ]
+  ],
+  "items": [
+   [
+    "الحلو فيها",
+    "il-ḥilu fīha",
+    "the good thing about it (f.)",
+    "الميزة فيها",
+    "about a masculine thing: il-ḥilu fīh (الحلو فيه)"
+   ],
+   [
+    "بس المشكلة",
+    "bas il-mushkila",
+    "but the problem is",
+    "لكن المشكلة",
+    "bas il-mushkila inn… = but the problem is that…"
+   ],
+   [
+    "من صوب ثاني",
+    "min ṣōb thāni",
+    "on the other hand (lit. from another side)",
+    "من ناحية أخرى",
+    "Kuwait: min nāḥya thānya (من ناحية ثانية)"
+   ],
+   [
+    "وفوق هذا",
+    "w fōg hādha",
+    "and on top of that, and what's more",
+    "وفوق ذلك",
+    ""
+   ],
+   [
+    "على حسب",
+    "ʿala ḥasab",
+    "it depends (on), depending on",
+    "حسب",
+    ""
+   ],
+   [
+    "أوسع",
+    "awsaʿ",
+    "bigger, more spacious",
+    "أوسع",
+    ""
+   ],
+   [
+    "الإعلان",
+    "il-iʿlān",
+    "the ad, the listing",
+    "الإعلان",
+    "(recognise)"
+   ],
+   [
+    "مسبح",
+    "masbaḥ",
+    "a swimming pool",
+    "مسبح",
+    "(recognise)"
+   ],
+   [
+    "ما في شي كامل",
+    "ma fī shay kāmil",
+    "nothing's perfect",
+    "لا يوجد شيء كامل",
+    "(recognise)"
+   ]
+  ],
+  "receptive": [
+   6,
+   7,
+   8
+  ]
+ },
+ {
+  "id": "s4u049",
+  "stage": 4,
+  "title": "You're right, uncle, but the difference is big",
+  "goal": "In Bū Rāshid's majlis, with Sēf there, disagree with him respectfully about moving further out, then give way on one point",
+  "tip": "With an elder, agree first and only then say bas: ṣaḥḥ kalāmak yā ʿammi, bas il-farg kbīr 'you're right, uncle, but the difference is big'. Give way with ṣaḥḥ, mub shwayy 'true, that's not nothing' and kalāmak fi maḥallah 'what you say is spot on'.",
+  "grammar": "review: comparatives (aghla min) and cham; disagreeing with an elder, conceding",
+  "dialogue": [
+   [
+    "A",
+    "سمعت إنك تفكر تغير شقتك. صج؟",
+    "simaʿt innak tfakkir tghayyir shiggatak. ṣij?",
+    "I heard you're thinking of changing flats. Is that true?"
+   ],
+   [
+    "B",
+    "يمكن يا عمي. في شقة بعيدة شوي، بس إيجارها أرخص",
+    "yimkin yā ʿammi. fī shigga baʿīda shwayy, bas ījārha arkhaṣ",
+    "Maybe, uncle. There's a flat a bit further out, but its rent is cheaper."
+   ],
+   [
+    "A",
+    "يا ولدي، أنا دوم أقول حق عيالي: الوقت من ذهب",
+    "yā wildi, ana dōm agūl ḥagg ʿyāli: il-wagt min dhahab",
+    "Son, I always tell my children: time is gold."
+   ],
+   [
+    "B",
+    "صح كلامك يا عمي، بس الفرق كبير",
+    "ṣaḥḥ kalāmak yā ʿammi, bas il-farg kbīr",
+    "You're right, uncle, but the difference is big."
+   ],
+   [
+    "A",
+    "زين، وكم ساعة بتضيع كل يوم في الطريق؟",
+    "zēn, w cham sāʿa bitẓīʿ kill yōm fi ṭ-ṭarīg?",
+    "All right, and how many hours will you lose every day on the road?"
+   ],
+   [
+    "B",
+    "ساعة تقريبا… صح، مب شوي",
+    "sāʿa tagrīban… ṣaḥḥ, mub shwayy",
+    "About an hour… True, that's not nothing."
+   ],
+   [
+    "A",
+    "احسبها زين: يستاهل ولّا ما يستاهل؟",
+    "iḥsibha zēn: yistāhil walla ma yistāhil?",
+    "Work it out properly: is it worth it or not?"
+   ],
+   [
+    "B",
+    "كلامك في محله يا عمي، يمكن ما يستاهل. بفكر فيها زين",
+    "kalāmak fi maḥallah yā ʿammi, yimkin ma yistāhil. bafakkir fīha zēn",
+    "What you say is spot on, uncle; maybe it isn't worth it. I'll think it over properly."
+   ],
+   [
+    "A",
+    "الله يوفقك يا ولدي",
+    "allāh ywaffgak yā wildi",
+    "God help you get it right, son."
+   ],
+   [
+    "B",
+    "آمين يا عمي",
+    "āmīn yā ʿammi",
+    "Amen, uncle."
+   ]
+  ],
+  "items": [
+   [
+    "الفرق كبير",
+    "il-farg kbīr",
+    "the difference is big, it's a big difference",
+    "الفرق كبير",
+    ""
+   ],
+   [
+    "الوقت من ذهب",
+    "il-wagt min dhahab",
+    "time is gold, time is precious (a saying)",
+    "الوقت من ذهب",
+    "(recognise)"
+   ],
+   [
+    "بتضيع",
+    "bitẓīʿ",
+    "(it, f.) will be lost, will go to waste",
+    "ستضيع",
+    "(recognise); he / it (m.): biyẓīʿ (بيضيع)"
+   ],
+   [
+    "مب شوي",
+    "mub shwayy",
+    "that's not nothing, that's quite a lot",
+    "ليس قليلًا",
+    ""
+   ],
+   [
+    "احسبها",
+    "iḥsibha",
+    "work it out, do the sums (to a man)",
+    "احسبها",
+    "to a woman: iḥsbīha (احسبيها)"
+   ],
+   [
+    "في محله",
+    "fi maḥallah",
+    "spot on, well said, (it's) right (lit. in its place)",
+    "في محله",
+    "kalāmak fi maḥallah = what you say is spot on (to a man)"
+   ],
+   [
+    "تفكر تغير",
+    "tfakkir tghayyir",
+    "you're thinking of changing (to a man)",
+    "تفكر أن تغير",
+    "to a woman: tfakkrīn tghayyrīn (تفكرين تغيرين)"
+   ]
+  ],
+  "receptive": [
+   1,
+   2
+  ],
+  "culture": "Friendly words don't travel upwards. Yā rayyāl is fine with Sēf but a real faux pas with an elder or in a meeting; to someone like Bū Rāshid it's yā ʿammi, and ṭawīl il-ʿumr is used respectfully to elders, sheikhs and strangers. In this scene B also agrees first, ṣaḥḥ kalāmak yā ʿammi, before his 'but'."
+ },
+ {
+  "id": "s4u050",
+  "stage": 4,
+  "title": "Bottom line: we're staying",
+  "goal": "On a group call (Sēf talks, Fahad asks one question), tell them how the talk with your landlord went and what you've decided",
+  "tip": "Sum up and decide: garār ḥilu 'a good decision', bin-nisba li 'as far as I'm concerned', and reuse ḥasabt-ha and garrarna. You'll also hear iz-zubda 'the bottom line'. Fahad reuses the question word at the end: w huwa gāl shinu?",
+  "grammar": "review: question word at the end, comparatives; summing up and deciding",
+  "dialogue": [
+   [
+    "A",
+    "ها؟ شو صار ويا صاحب شقتكم؟",
+    "hā? shu ṣār wiyya ṣāḥib shiggatkum?",
+    "So? What happened with your landlord?"
+   ],
+   [
+    "B",
+    "تدرون؟ صج يبي يزيد الإيجار",
+    "tadrūn? ṣij yabi yzīd il-ījār",
+    "You know what? He really does want to put the rent up."
+   ],
+   [
+    "A",
+    "وانت شو قلت له؟ وافقت على طول؟",
+    "w inta shu gilt-lah? wāfagt ʿala ṭūl?",
+    "And what did you tell him? Did you agree straight away?"
+   ],
+   [
+    "B",
+    "لا، قلت له الزيادة وايد علينا",
+    "la, gilt-lah iz-ziyāda wāyid ʿalēna",
+    "No, I told him the increase is too much for us."
+   ],
+   [
+    "A",
+    "وهو قال شنو؟",
+    "w huwa gāl shinu?",
+    "And he said what?"
+   ],
+   [
+    "B",
+    "بالأخير تنازل شوي، وتفاهمنا على نص اللي طلبه",
+    "bil-akhīr tnāzal shwayy, w tfāhamna ʿala nuṣṣ illi ṭalabah",
+    "In the end he backed down a bit, and we agreed on half the increase he was asking for."
+   ],
+   [
+    "A",
+    "ما شاء الله عليك! يعني بتقعدون في مردف؟",
+    "mā shāʼ allāh ʿalēk! yaʿni bitigʿdūn fi Mirdif?",
+    "Well done you! So you're staying in Mirdif?"
+   ],
+   [
+    "B",
+    "هيه. حسبتها، وبالنسبة لي الشقة البعيدة ما تستاهل",
+    "hē. ḥasabt-ha, w bin-nisba li sh-shigga l-baʿīda ma tistāhil",
+    "Yes. I worked it out, and as far as I'm concerned the far flat isn't worth it."
+   ],
+   [
+    "A",
+    "على كل حال، قرار حلو. والزبدة، انت ومردف ما تفترقون!",
+    "ʿala kill ḥāl, garār ḥilu. w iz-zubda, inta w Mirdif ma tiftargūn!",
+    "Anyway, good decision. Bottom line: you and Mirdif are inseparable!"
+   ],
+   [
+    "B",
+    "بالضبط! خلاص، قررنا: قاعدين",
+    "biẓ-ẓabṭ! khalāṣ, garrarna: gāʿdīn",
+    "Exactly! That's it, we've decided: we're staying."
+   ]
+  ],
+  "items": [
+   [
+    "تنازل",
+    "tnāzal",
+    "he backed down, he gave way (on a price or a demand)",
+    "تنازل",
+    "she backed down: tnāzlat (تنازلت)"
+   ],
+   [
+    "الزيادة",
+    "iz-ziyāda",
+    "the increase, the rise (in rent or prices)",
+    "الزيادة",
+    ""
+   ],
+   [
+    "وايد علينا",
+    "wāyid ʿalēna",
+    "too much for us",
+    "كثير علينا",
+    "too much for me: wāyid ʿalay (وايد علي)"
+   ],
+   [
+    "نص اللي طلبه",
+    "nuṣṣ illi ṭalabah",
+    "half of what he asked for",
+    "نصف ما طلبه",
+    ""
+   ],
+   [
+    "ما تفترقون",
+    "ma tiftargūn",
+    "you're inseparable, you never part (to a group)",
+    "لا تفترقون",
+    "(recognise); to one man: ma tiftarig (ما تفترق); to one woman: ma tiftargīn (ما تفترقين)"
+   ],
+   [
+    "بالنسبة لي",
+    "bin-nisba li",
+    "as far as I'm concerned, for me",
+    "بالنسبة لي",
+    "for you (to a man): bin-nisba lak (بالنسبة لك)"
+   ],
+   [
+    "قرار",
+    "garār",
+    "a decision",
+    "قرار",
+    "garār ḥilu = a good decision"
+   ],
+   [
+    "الزبدة",
+    "iz-zubda",
+    "the bottom line, the gist (lit. the butter)",
+    "الخلاصة",
+    "(recognise)"
+   ]
+  ],
+  "receptive": [
+   4,
+   7
+  ],
+  "task": "This week: with a tutor or partner, or in Talk on claude.ai, ask them to play your landlord, who wants to put the rent up. Disagree politely (ismaḥ-li, bas…; mub sharṭ), give way on one point (maʿak ḥagg, bas…) and finish with an agreement (tfāhamna ʿala…). Keep it going for 8 turns, and don't invent any official rules: just talk it through."
+ }
+]

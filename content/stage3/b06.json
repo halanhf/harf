@@ -1,0 +1,1091 @@
+[
+ {
+  "id": "s3u057",
+  "stage": 3,
+  "title": "Let him come with us",
+  "goal": "Plan a Saturday trip with Sēf and say who should come along and who drives",
+  "tip": "khalli 'let' takes the person as an ending, and the verb after it agrees: khallah yrūḥ 'let him go', khallhum yiyūn 'let them come'. To a woman add -ī-: khallīh yrūḥ. Before a name you'll hear khalli or khall: khalli Fahad ysūg 'let Fahad drive'.",
+  "grammar": "khalli + object ending + present verb: 'let him / them do'",
+  "dialogue": [
+   [
+    "A",
+    "يوم السبت بنروح رأس الخيمة. تبي تيي ويانا؟",
+    "yōm is-sabt binrūḥ Rās il-Khēma. tabi tiyi wiyyāna?",
+    "We're going to Ras Al Khaimah on Saturday. Do you want to come with us?"
+   ],
+   [
+    "B",
+    "أكيد! وفهد؟ خله يروح ويانا بعد",
+    "akīd! w Fahad? khallah yrūḥ wiyyāna baʿad",
+    "Definitely! What about Fahad? Let him come with us too."
+   ],
+   [
+    "A",
+    "زين، بس سيارتي ما فيها مكان",
+    "zēn, bas sayyārti ma fīha makān",
+    "Fine, but there's no room in my car."
+   ],
+   [
+    "B",
+    "عادي، خله يسوق سيارته. يحب السواقة وايد",
+    "ʿādi, khallah ysūg sayyārtah. yḥibb is-swāga wāyid",
+    "No problem, let him drive his car. He loves driving."
+   ],
+   [
+    "A",
+    "صح. وعيال عمي يبون ييون بعد",
+    "ṣaḥḥ. w ʿyāl ʿammi yabūn yiyūn baʿad",
+    "True. And my cousins want to come too."
+   ],
+   [
+    "B",
+    "خلهم ييون! أحسن، نروح كلنا ويا بعض",
+    "khallhum yiyūn! aḥsan, nrūḥ killna wiyya baʿaẓ",
+    "Let them come! Even better, we'll all go together."
+   ],
+   [
+    "A",
+    "زين. بس خلي فهد يعرف: لازم ما يتأخر!",
+    "zēn. bas khalli Fahad yaʿarf: lāzim ma yitʼakhkhar!",
+    "OK. But make sure Fahad knows he mustn't be late!"
+   ],
+   [
+    "B",
+    "ماشي، بقول له. يلا، نشوفك السبت",
+    "māshi, bagūl-lah. yalla, nshūfak is-sabt",
+    "OK, I'll tell him. Right, see you on Saturday."
+   ]
+  ],
+  "items": [
+   [
+    "خله يروح",
+    "khallah yrūḥ",
+    "let him go, let him come along (to a man)",
+    "دعه يذهب",
+    "to a woman: khallīh yrūḥ (خليه يروح); khallah yrūḥ wiyyāna = let him come with us"
+   ],
+   [
+    "خله يسوق",
+    "khallah ysūg",
+    "let him drive (to a man)",
+    "دعه يقود",
+    "to a woman: khallīh ysūg (خليه يسوق)"
+   ],
+   [
+    "خلهم ييون",
+    "khallhum yiyūn",
+    "let them come (to a man)",
+    "دعهم يأتون",
+    "to a woman: khallīhum yiyūn (خليهم ييون)"
+   ],
+   [
+    "خلي فهد يعرف",
+    "khalli Fahad yaʿarf",
+    "make sure Fahad knows (to a man)",
+    "تأكد أن فهد يعرف",
+    "to a woman: khallī Fahad yaʿarf; just to pass on news, say khabbir Fahad (خبر فهد); khalli + any name + verb: khalli Sēf ysūg = let Sēf drive"
+   ],
+   [
+    "يبون ييون",
+    "yabūn yiyūn",
+    "they want to come",
+    "يريدون أن يأتوا",
+    "he wants to come: yabi yiyi (يبي ييي)"
+   ],
+   [
+    "ما فيها مكان",
+    "ma fīha makān",
+    "there's no room in it (a car, a room)",
+    "ليس فيها مكان",
+    "in it (m.): ma fīh makān (ما فيه مكان)"
+   ],
+   [
+    "تبي تيي ويانا؟",
+    "tabi tiyi wiyyāna?",
+    "do you want to come with us? (to a man)",
+    "هل تريد أن تأتي معنا؟",
+    "to a woman: tabīn tiyīn wiyyāna? (تبين تيين ويانا؟)"
+   ],
+   [
+    "نروح كلنا",
+    "nrūḥ killna",
+    "we'll all go, let's all go",
+    "نذهب كلنا",
+    ""
+   ],
+   [
+    "نشوفك السبت",
+    "nshūfak is-sabt",
+    "see you on Saturday (to a man)",
+    "نراك يوم السبت",
+    "to a woman: nshūfich is-sabt (نشوفج السبت)"
+   ]
+  ]
+ },
+ {
+  "id": "s3u058",
+  "stage": 3,
+  "title": "Don't make me go on my own",
+  "goal": "Sēf wants to skip the cinema tonight; talk him round without keeping him out late",
+  "tip": "la tkhallīni + a verb with a- means 'don't make me' or 'don't let me': la tkhallīni arūḥ b-rūḥi 'don't make me go on my own'. On its own, la tkhallīni is 'don't leave me'. About someone else: ykhallīni atrayya 'he keeps me waiting'. To a woman it's the same: la tkhallīni; to a group: la tkhallūni.",
+  "grammar": "la tkhallīni + verb: 'don't make me / don't leave me'",
+  "dialogue": [
+   [
+    "A",
+    "سامحني، ما أقدر أيي السينما الليلة. المفروض أدرس",
+    "sāmiḥni, ma agdar ayi s-sīnama l-lēla. il-mafrūẓ adris",
+    "Sorry, I can't make the cinema tonight. I'm supposed to be studying."
+   ],
+   [
+    "B",
+    "لا عاد! لا تخليني أروح بروحي",
+    "la ʿād! la tkhallīni arūḥ b-rūḥi",
+    "Oh, come on! Don't make me go on my own."
+   ],
+   [
+    "A",
+    "عيل فهد؟ خله يروح وياك، هو فاضي الليلة",
+    "ʿayal Fahad? khallah yrūḥ wiyyāk, huwa fāẓi l-lēla",
+    "What about Fahad, then? Let him go with you; he's free tonight."
+   ],
+   [
+    "B",
+    "فهد؟ لا! كل مرة يتأخر ويخليني أتريا ساعة",
+    "Fahad? la! kill marra yitʼakhkhar w ykhallīni atrayya sāʿa",
+    "Fahad? No way! He's late every time and keeps me waiting an hour."
+   ],
+   [
+    "A",
+    "صح والله. زين، الفلم الساعة كم؟",
+    "ṣaḥḥ wallāh. zēn, il-film is-sāʿa cham?",
+    "That's true. OK, what time's the film?"
+   ],
+   [
+    "B",
+    "تسع. ادرس العصر، ومب لازم تيي بدري",
+    "tisiʿ. idris il-ʿaṣir, w mub lāzim tiyi badri",
+    "Nine. Study this afternoon; you don't need to come early."
+   ],
+   [
+    "A",
+    "زين، بس لا تخليني أتأخر. لازم أنام بدري",
+    "zēn, bas la tkhallīni atʼakhkhar. lāzim anām badri",
+    "OK, but don't keep me out late. I need to get to bed early."
+   ],
+   [
+    "B",
+    "لا تخاف! بعد الفلم، نرجع على طول",
+    "la tkhāf! baʿd il-film, nirjaʿ ʿala ṭūl",
+    "Don't worry! Straight after the film, we'll head back."
+   ]
+  ],
+  "items": [
+   [
+    "لا تخليني",
+    "la tkhallīni",
+    "don't make me, don't leave me (to a man)",
+    "لا تجعلني / لا تتركني",
+    "to a woman: the same, la tkhallīni (لا تخليني); to a group: la tkhallūni (لا تخلوني)"
+   ],
+   [
+    "لا تخليني أروح بروحي",
+    "la tkhallīni arūḥ b-rūḥi",
+    "don't make me go on my own (to a man)",
+    "لا تجعلني أذهب وحدي",
+    "to a woman: the same, la tkhallīni arūḥ b-rūḥi"
+   ],
+   [
+    "يخليني أتريا",
+    "ykhallīni atrayya",
+    "he keeps me waiting, he makes me wait",
+    "يجعلني أنتظر",
+    "she keeps me waiting: tkhallīni atrayya (تخليني أتريا)"
+   ],
+   [
+    "لا تخليني أتأخر",
+    "la tkhallīni atʼakhkhar",
+    "don't make me late, don't keep me out late (to a man)",
+    "لا تجعلني أتأخر",
+    "to a woman: the same, la tkhallīni atʼakhkhar"
+   ],
+   [
+    "ما أقدر أيي",
+    "ma agdar ayi",
+    "I can't come, I can't make it",
+    "لا أستطيع أن آتي",
+    "ma agdar ayi l-lēla = I can't make it tonight"
+   ],
+   [
+    "فاضي الليلة",
+    "fāẓi l-lēla",
+    "free tonight (a man)",
+    "متفرغ الليلة",
+    "a woman: fāẓya l-lēla (فاضية الليلة)"
+   ],
+   [
+    "لازم أنام بدري",
+    "lāzim anām badri",
+    "I need to get to bed early, I have to sleep early",
+    "يجب أن أنام مبكرًا",
+    ""
+   ],
+   [
+    "كل مرة يتأخر",
+    "kill marra yitʼakhkhar",
+    "he's late every time",
+    "يتأخر كل مرة",
+    "she's late every time: kill marra titʼakhkhar (كل مرة تتأخر)"
+   ],
+   [
+    "نرجع على طول",
+    "nirjaʿ ʿala ṭūl",
+    "we'll come straight back, we'll head straight home",
+    "نرجع مباشرة",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "s3u059",
+  "stage": 3,
+  "title": "Let him sleep, guys",
+  "goal": "At Sēf's place, Fahad wants to wake Sēf up so the guys can go out; tell them all to let him sleep",
+  "tip": "To a group, khalli becomes khallū-: khallūh ynām 'let him sleep', khallūha 'leave it (f.)', khallūhum 'leave them'. Before -lah 'for him' the u stays long: khallū-lah warga 'leave him a note'. Other group commands end in -u too: rūḥu intu 'you go'.",
+  "grammar": "khallū- + object + verb (to a group)",
+  "dialogue": [
+   [
+    "A",
+    "سيف نايم! شنو رأيك، نصحيه؟",
+    "Sēf nāyim! shinu raʼyak, nṣaḥḥīh?",
+    "Sēf's asleep! What do you reckon, shall we wake him up?"
+   ],
+   [
+    "B",
+    "لا يا شباب، خلوه ينام. توه خلص امتحانه",
+    "la yā shabāb, khallūh ynām. tawwah khallaṣ imtiḥānah",
+    "No, guys, let him sleep. He's only just finished his exam."
+   ],
+   [
+    "A",
+    "بس إحنا المفروض نطلع الحين، وهو قال: صحوني!",
+    "bas iḥna l-mafrūẓ niṭlaʿ il-ḥīn, w huwa gāl: ṣaḥḥūni!",
+    "But we're supposed to head out now, and he said, \"Wake me up!\""
+   ],
+   [
+    "B",
+    "خلوه على راحته. مب لازم يطلع وياكم",
+    "khallūh ʿala rāḥtah. mub lāzim yiṭlaʿ wiyyākum",
+    "Leave him be. He doesn't have to come out with you."
+   ],
+   [
+    "A",
+    "زين، وإذا صحى وما لقانا؟",
+    "zēn, w idha ṣiḥa w ma ligāna?",
+    "OK, and if he wakes up and can't find us?"
+   ],
+   [
+    "B",
+    "خلوا له ورقة على الطاولة",
+    "khallū-lah warga ʿala ṭ-ṭāwla",
+    "Leave him a note on the table."
+   ],
+   [
+    "A",
+    "فكرة حلوة. وانت؟ تبي تيي ويانا؟",
+    "fikra ḥilwa. w inta? tabi tiyi wiyyāna?",
+    "Good idea. And you? Do you want to come with us?"
+   ],
+   [
+    "B",
+    "لا، روحوا انتو. أنا بقعد وياه شوي",
+    "la, rūḥu intu. ana bagʿid wiyyāh shwayy",
+    "No, you lot go. I'll stay with him for a bit."
+   ]
+  ],
+  "items": [
+   [
+    "خلوه",
+    "khallūh",
+    "leave him, let him be (to a group)",
+    "اتركوه / دعوه",
+    "to one man: khallah (خله); to one woman: khallīh (خليه); same spelling, past: khallōh 'they left him'"
+   ],
+   [
+    "خلوه ينام",
+    "khallūh ynām",
+    "let him sleep (to a group)",
+    "دعوه ينام",
+    "to one man: khallah ynām (خله ينام); to one woman: khallīh ynām (خليه ينام)"
+   ],
+   [
+    "خلوه على راحته",
+    "khallūh ʿala rāḥtah",
+    "leave him be, let him do as he likes (to a group)",
+    "دعوه على راحته",
+    "to one man: khallah ʿala rāḥtah (خله على راحته); to one woman: khallīh ʿala rāḥtah"
+   ],
+   [
+    "خلوا له ورقة",
+    "khallū-lah warga",
+    "leave him a note (to a group)",
+    "اتركوا له ورقة",
+    "to one man or one woman: khallī-lah warga (خلي له ورقة); leave me a note: khallū-li warga (خلوا لي ورقة)"
+   ],
+   [
+    "توه خلص",
+    "tawwah khallaṣ",
+    "he's only just finished",
+    "انتهى للتو",
+    "she's only just finished: tawwha khallaṣat (توها خلصت)"
+   ],
+   [
+    "إذا صحى",
+    "idha ṣiḥa",
+    "if he wakes up, when he wakes up",
+    "إذا استيقظ",
+    "if she wakes up: idha ṣiḥat (إذا صحت)"
+   ],
+   [
+    "صحوني",
+    "ṣaḥḥūni",
+    "wake me up (to a group)",
+    "أيقظوني",
+    "to one man: ṣaḥḥni (صحني); to one woman: ṣaḥḥīni (صحيني)"
+   ],
+   [
+    "روحوا انتو",
+    "rūḥu intu",
+    "you go (on), you lot go (to a group)",
+    "اذهبوا أنتم",
+    "to one man: rūḥ inta (روح انت); to one woman: rūḥi inti (روحي انتي)"
+   ],
+   [
+    "بقعد وياه",
+    "bagʿid wiyyāh",
+    "I'll stay with him",
+    "سأبقى معه",
+    "with her: bagʿid wiyyāha (بقعد وياها)"
+   ]
+  ]
+ },
+ {
+  "id": "s3u060",
+  "stage": 3,
+  "title": "Leave it to me",
+  "goal": "As you leave the office, Maryam is still at her desk with a report; offer to help, suggest finishing it tomorrow and deal with the manager",
+  "tip": "To a woman, khalli becomes khallī-: khallīni asāʿdich 'let me help you', khallīh ʿalay 'leave it (him) to me'. khallīna + a we-verb is 'let's': khallīna nkhalliṣ. No word for 'to' comes between khalli and the verb.",
+  "grammar": "khallī- + object + verb (to a woman); khallīna 'let's' (review)",
+  "dialogue": [
+   [
+    "B",
+    "مريم، للحين هني؟ الساعة سبع!",
+    "Maryam, lil-ḥīn hni? is-sāʿa sabʿ!",
+    "Maryam, still here? It's seven o'clock!"
+   ],
+   [
+    "A",
+    "هيه، التقرير ما خلص، والمدير يبيه الصبح",
+    "hē, it-taqrīr ma khilaṣ, w il-mudīr yabīh iṣ-ṣubḥ",
+    "Yes, the report isn't finished, and the manager wants it in the morning."
+   ],
+   [
+    "B",
+    "خليني أساعدج. عطيني الأرقام",
+    "khallīni asāʿdich. ʿaṭīni l-argām",
+    "Let me help you. Give me the figures."
+   ],
+   [
+    "A",
+    "لا، مشكور. بس الأرقام يبالها وقت وايد",
+    "la, mashkūr. bas il-argām yabā-lha wagt wāyid",
+    "No, thanks. It's just that the figures will take ages."
+   ],
+   [
+    "B",
+    "عيل خلينا نخلص التقرير باكر قبل الدوام، ويا بعض",
+    "ʿayal khallīna nkhalliṣ it-taqrīr bāchir gabil id-dawām, wiyya baʿaẓ",
+    "Then let's finish the report together tomorrow, before work."
+   ],
+   [
+    "A",
+    "زين. والمدير؟ ما أبيه يزعل",
+    "zēn. w il-mudīr? ma abīh yizʿal",
+    "OK. And the manager? I don't want him to be annoyed."
+   ],
+   [
+    "B",
+    "خليه علي، أنا بكلمه. يعطيج العافية!",
+    "khallīh ʿalay, ana bakallmah. yaʿṭīch il-ʿāfya!",
+    "Leave him to me, I'll talk to him. Thanks for all your hard work!"
+   ],
+   [
+    "A",
+    "الله يعافيك. نشوفك باكر إن شاء الله",
+    "allāh yʿāfīk. nshūfak bāchir in shāʼ allāh",
+    "Thank you. See you tomorrow, God willing."
+   ]
+  ],
+  "items": [
+   [
+    "خليني أساعدج",
+    "khallīni asāʿdich",
+    "let me help you (to a woman)",
+    "دعيني أساعدك",
+    "to a man: khallni asāʿdak (خلني أساعدك)"
+   ],
+   [
+    "خليه علي",
+    "khallīh ʿalay",
+    "leave it to me, leave him to me (to a woman)",
+    "اتركيه لي",
+    "to a man: khallah ʿalay (خله علي); a feminine thing: khallīha ʿalay (خليها علي); don't confuse it with khallha ʿalay (خلها علي, to a man) 'it's on me, I'll pay'"
+   ],
+   [
+    "التقرير ما خلص",
+    "it-taqrīr ma khilaṣ",
+    "the report isn't finished, the report isn't done",
+    "لم ينته التقرير",
+    "khilaṣ = it's finished, it's over; khallaṣt = I finished (it)"
+   ],
+   [
+    "للحين هني؟",
+    "lil-ḥīn hni?",
+    "(are you) still here?",
+    "ما زلت هنا؟",
+    "also: baʿdak hni? (بعدك هني؟) to a man, baʿdich hni? (بعدج هني؟) to a woman"
+   ],
+   [
+    "قبل الدوام",
+    "gabil id-dawām",
+    "before work, before office hours",
+    "قبل الدوام",
+    "after work: baʿd id-dawām (بعد الدوام)"
+   ],
+   [
+    "ما أبيه يزعل",
+    "ma abīh yizʿal",
+    "I don't want him to get upset, I don't want him annoyed",
+    "لا أريده أن يغضب",
+    "about a woman: ma abīha tizʿal (ما أبيها تزعل)"
+   ],
+   [
+    "نخلص التقرير",
+    "nkhalliṣ it-taqrīr",
+    "we finish the report; shall we finish the report?",
+    "ننهي التقرير",
+    "I finish it: akhallṣah (أخلصه)"
+   ],
+   [
+    "الأرقام يبالها وقت",
+    "il-argām yabā-lha wagt",
+    "the figures will take time, the numbers need time",
+    "الأرقام تحتاج إلى وقت",
+    ""
+   ],
+   [
+    "عطيني الأرقام",
+    "ʿaṭīni l-argām",
+    "give me the figures (to a woman)",
+    "أعطيني الأرقام",
+    "to a man: ʿaṭni l-argām (عطني الأرقام); to a group: ʿaṭūni l-argām (عطوني الأرقام)"
+   ]
+  ]
+ },
+ {
+  "id": "s3u061",
+  "stage": 3,
+  "title": "We never see you any more!",
+  "goal": "Back from a month in Berlin, visit Bū Rāshid's majlis, apologise for staying away and catch up",
+  "tip": "ma ʿād + a present verb means 'not any more': ma ʿād amshi wāyid 'I don't walk much any more'. ʿād can also take the person: ma ʿidt atḥammal il-bard 'I can't take the cold any more', ma ʿidna nshūfak 'we never see you any more'.",
+  "grammar": "ma ʿād / ma ʿidt + verb: 'not any more'",
+  "dialogue": [
+   [
+    "A",
+    "هلا والله! وينك يا ولدي؟ ما عدنا نشوفك!",
+    "hala wallāh! wēnak yā wildi? ma ʿidna nshūfak!",
+    "Well, hello! Where've you been, son? We never see you any more!"
+   ],
+   [
+    "B",
+    "هلا بك يا عمي! سامحني، كنت في برلين شهر",
+    "hala bik yā ʿammi! sāmiḥni, kint fi Barlīn shahar",
+    "Hello, uncle! Forgive me, I was in Berlin for a month."
+   ],
+   [
+    "A",
+    "الحمد لله على السلامة. وبرلين؟ باردة؟",
+    "il-ḥamdu lillāh ʿala s-salāma. w Barlīn? bārda?",
+    "Welcome back. And Berlin? Was it cold?"
+   ],
+   [
+    "B",
+    "الله يسلمك. باردة وايد! ما عدت أتحمل البرد",
+    "allāh ysallmak. bārda wāyid! ma ʿidt atḥammal il-bard",
+    "Thank you. Very cold! I can't take the cold any more."
+   ],
+   [
+    "A",
+    "صرت مثلنا يا ولدي! وأنا ما عاد أمشي وايد، ريولي تعورني",
+    "ṣirt mithilna yā wildi! w ana ma ʿād amshi wāyid, ryūli tʿawwirni",
+    "You've become like us, son! As for me, I don't walk much any more; my legs hurt."
+   ],
+   [
+    "B",
+    "سلامات يا عمي!",
+    "salāmāt yā ʿammi!",
+    "Oh dear, get well soon, uncle!"
+   ],
+   [
+    "A",
+    "الله يسلمك. بس انت لا تغيب عنا مرة ثانية!",
+    "allāh ysallmak. bas inta la tghīb ʿanna marra thānya!",
+    "Thank you. But don't you stay away from us again!"
+   ],
+   [
+    "B",
+    "إن شاء الله يا عمي. المفروض أييكم كل أسبوع",
+    "in shāʼ allāh yā ʿammi. il-mafrūẓ ayīkum kill usbūʿ",
+    "I won't, God willing, uncle. I ought to come and see you every week."
+   ]
+  ],
+  "items": [
+   [
+    "ما عاد",
+    "ma ʿād",
+    "not any more, no longer (before a verb)",
+    "لم يعد",
+    "ma ʿād amshi wāyid = I don't walk much any more; Kuwait: the same"
+   ],
+   [
+    "ما عدنا نشوفك",
+    "ma ʿidna nshūfak",
+    "we never see you any more, you've disappeared (to a man)",
+    "لم نعد نراك",
+    "to a woman: ma ʿidna nshūfich (ما عدنا نشوفج); ʿād takes the person: ma ʿidt 'I no longer', ma ʿidna 'we no longer'"
+   ],
+   [
+    "ما عدت",
+    "ma ʿidt",
+    "I no longer, I'm not … any more; you no longer (to a man)",
+    "لم أعد / لم تعد",
+    "to a woman: ma ʿidti (ما عدتي); ma ʿād works for 'I' too: ma ʿād agdar = I can't any more"
+   ],
+   [
+    "ما عدت أتحمل البرد",
+    "ma ʿidt atḥammal il-bard",
+    "I can't take the cold any more",
+    "لم أعد أتحمل البرد",
+    "atḥammal = I bear, I put up with"
+   ],
+   [
+    "ما عاد أمشي وايد",
+    "ma ʿād amshi wāyid",
+    "I don't walk much any more",
+    "لم أعد أمشي كثيرًا",
+    ""
+   ],
+   [
+    "ريولي تعورني",
+    "ryūli tʿawwirni",
+    "my legs hurt, my feet hurt",
+    "رجلاي تؤلمانني",
+    "my head hurts: rāsi yʿawwirni (راسي يعورني)"
+   ],
+   [
+    "لا تغيب عنا",
+    "la tghīb ʿanna",
+    "don't stay away from us, don't be a stranger (to a man)",
+    "لا تغب عنا",
+    "to a woman: la tghībīn ʿanna (لا تغيبين عنا)"
+   ],
+   [
+    "أييكم",
+    "ayīkum",
+    "I come to you (all), I come and see you (all)",
+    "آتيكم",
+    "to one man: ayīk (أييك); I'll come and see you: bayīkum (بييكم)"
+   ],
+   [
+    "كنت في برلين شهر",
+    "kint fi Barlīn shahar",
+    "I was in Berlin for a month",
+    "كنت في برلين شهرًا",
+    "kint = I was, you were (to a man)"
+   ]
+  ],
+  "culture": "When an elder hasn't seen you for a while, expect a warm welcome with a friendly complaint: hala wallāh! wēnak? ma ʿidna nshūfak! Answer the welcome (hala bik), apologise for staying away (sāmiḥni) and say where you were. Someone back from a trip is welcomed with il-ḥamdu lillāh ʿala s-salāma (reply: allāh ysallmak). If he says he's unwell, answer with salāmāt."
+ },
+ {
+  "id": "s3u062",
+  "stage": 3,
+  "title": "Are you still asleep?",
+  "goal": "On a Saturday morning, ring Sēf, find out who's still away and plan lunch",
+  "tip": "baʿad + an ending means 'still': baʿadni 'I'm still', baʿdak 'you're still', baʿdah 'he's still'. Add a place, a participle or ma + past: baʿdak nāyim? 'are you still asleep?', baʿdah ma yā 'he still hasn't come'. lil-ḥīn means the same.",
+  "grammar": "baʿad + ending 'still': baʿadni, baʿdak, baʿdah",
+  "dialogue": [
+   [
+    "B",
+    "هلا سيف! بعدك نايم؟ الساعة عشر!",
+    "hala Sēf! baʿdak nāyim? is-sāʿa ʿashr!",
+    "Hi Sēf! Are you still asleep? It's ten o'clock!"
+   ],
+   [
+    "A",
+    "هلا فيك! لا، صاحي. بس بعدني على السرير",
+    "hala fīk! la, ṣāḥi. bas baʿadni ʿala s-sirīr",
+    "Hi! No, I'm awake. But I'm still in bed."
+   ],
+   [
+    "B",
+    "يلا قوم! ودي أشوفك، ما شفتك من شهر",
+    "yalla gūm! widdi ashūfak, ma shiftak min shahar",
+    "Come on, get up! I want to see you; I haven't seen you for a month."
+   ],
+   [
+    "A",
+    "صح والله! بعدك تعبان من السفر؟",
+    "ṣaḥḥ wallāh! baʿdak taʿbān min is-safar?",
+    "That's true! Are you still tired from the trip?"
+   ],
+   [
+    "B",
+    "شوي. وفهد؟ بعده في الكويت؟",
+    "shwayy. w Fahad? baʿdah fi l-Kwēt?",
+    "A bit. And Fahad? Is he still in Kuwait?"
+   ],
+   [
+    "A",
+    "هيه، بعده ما يا. ما عاد يبي يرجع!",
+    "hē, baʿdah ma yā. ma ʿād yabi yirjaʿ!",
+    "Yes, he still hasn't come back. He doesn't want to come back any more!"
+   ],
+   [
+    "B",
+    "زين. عيل نتغدى اليوم؟ لا تخليني آكل بروحي!",
+    "zēn. ʿayal nitghadda l-yōm? la tkhallīni ākil b-rūḥi!",
+    "OK. Then shall we have lunch today? Don't make me eat on my own!"
+   ],
+   [
+    "A",
+    "ماشي. بس عطني ساعة، بعدني ما تريقت!",
+    "māshi. bas ʿaṭni sāʿa, baʿadni ma trayyagt!",
+    "Sure. But give me an hour; I haven't even had breakfast yet!"
+   ]
+  ],
+  "items": [
+   [
+    "بعدك نايم؟",
+    "baʿdak nāyim?",
+    "are you still asleep? (to a man)",
+    "هل ما زلت نائمًا؟",
+    "to a woman: baʿdich nāyma? (بعدج نايمة؟)"
+   ],
+   [
+    "بعدني",
+    "baʿadni",
+    "I'm still",
+    "ما زلت",
+    "baʿadni ʿala s-sirīr = I'm still in bed; lil-ḥīn (للحين) means the same"
+   ],
+   [
+    "بعده ما يا",
+    "baʿdah ma yā",
+    "he still hasn't come, he isn't here yet",
+    "لم يأت بعد",
+    ""
+   ],
+   [
+    "بعده في الكويت",
+    "baʿdah fi l-Kwēt",
+    "he's still in Kuwait",
+    "ما زال في الكويت",
+    "baʿdah fi = he's still in (a place)"
+   ],
+   [
+    "بعدني ما تريقت",
+    "baʿadni ma trayyagt",
+    "I still haven't had breakfast",
+    "لم أفطر بعد",
+    ""
+   ],
+   [
+    "بعدك تعبان؟",
+    "baʿdak taʿbān?",
+    "are you still tired? (to a man)",
+    "هل ما زلت متعبًا؟",
+    "to a woman: baʿdich taʿbāna? (بعدج تعبانة؟)"
+   ],
+   [
+    "على السرير",
+    "ʿala s-sirīr",
+    "in bed",
+    "في السرير",
+    "UAE also: ʿala sh-shibriyya (على الشبرية)"
+   ],
+   [
+    "عطني ساعة",
+    "ʿaṭni sāʿa",
+    "give me an hour (to a man)",
+    "أعطني ساعة",
+    "to a woman: ʿaṭīni sāʿa (عطيني ساعة)"
+   ],
+   [
+    "ما عاد يبي يرجع",
+    "ma ʿād yabi yirjaʿ",
+    "he doesn't want to come back any more",
+    "لم يعد يريد أن يرجع",
+    "about a woman: ma ʿād tabi tirjaʿ (ما عاد تبي ترجع)"
+   ]
+  ],
+  "culture": "Since January 2022 the UAE's official weekend has been Saturday and Sunday, with a short working day on Friday for government staff; before that it was Friday and Saturday. So a lazy Saturday morning is normal."
+ },
+ {
+  "id": "s3u063",
+  "stage": 3,
+  "title": "How many have you got left?",
+  "goal": "Catch up with Sēf on his exams, ask what's left and plan a desert trip for when they're over",
+  "tip": "bāgi means 'left, remaining'. bāgi-li + a noun: 'I've got … left' (bāgi-li imtiḥānēn). bāgi ʿala + an event: how long until it (bāgi ʿala l-ijāza usbūʿ 'a week to go till the holidays'). ma bāgi shay 'there's nothing left'; cham bāgi? 'how long to go?'",
+  "grammar": "bāgi 'left, remaining': bāgi-li, bāgi ʿala",
+  "dialogue": [
+   [
+    "B",
+    "سيف! بعدك تدرس؟ باقي لك وايد؟",
+    "Sēf! baʿdak tidris? bāgi-lak wāyid?",
+    "Sēf! Still studying? Have you got many left?"
+   ],
+   [
+    "A",
+    "لا، باقي لي امتحانين بس، الحمد لله",
+    "la, bāgi-li imtiḥānēn bas, il-ḥamdu lillāh",
+    "No, I've only got two exams left, thank God."
+   ],
+   [
+    "B",
+    "زين! ومتى آخر امتحان؟",
+    "zēn! w mita ākhir imtiḥān?",
+    "Great! And when's the last exam?"
+   ],
+   [
+    "A",
+    "يوم الخميس، وبعدين الإجازة!",
+    "yōm il-khamīs, w baʿdēn il-ijāza!",
+    "On Thursday, and then it's the holidays!"
+   ],
+   [
+    "B",
+    "وأنا خلصت المشروع في الشغل. ما باقي شي!",
+    "w ana khallaṣt il-mashrūʿ fi sh-shughul. ma bāgi shay!",
+    "And I've finished the project at work. There's nothing left!"
+   ],
+   [
+    "A",
+    "ما شاء الله! عيل بعد الامتحانات نروح كلنا البر",
+    "mā shāʼ allāh! ʿayal baʿd il-imtiḥānāt nrūḥ killna l-barr",
+    "Great stuff! Then after the exams we'll all go to the desert."
+   ],
+   [
+    "B",
+    "أكيد! وخبر فهد. كم باقي على الإجازة؟",
+    "akīd! w khabbir Fahad. cham bāgi ʿala l-ijāza?",
+    "Definitely! And let Fahad know. How long till the holidays?"
+   ],
+   [
+    "A",
+    "ثلاث أيام بس. يلا، خلني أدرس الحين!",
+    "thalāth ayyām bas. yalla, khallni adris il-ḥīn!",
+    "Just three days. Right, let me get on with studying!"
+   ]
+  ],
+  "items": [
+   [
+    "باقي لك وايد؟",
+    "bāgi-lak wāyid?",
+    "have you got much left? have you got many left? (to a man)",
+    "هل بقي لك الكثير؟",
+    "to a woman: bāgi-lich wāyid? (باقي لج وايد؟)"
+   ],
+   [
+    "باقي لي",
+    "bāgi-li",
+    "I've got … left, I still have",
+    "بقي لي",
+    "bāgi-li imtiḥānēn = I've got two exams left"
+   ],
+   [
+    "باقي على",
+    "bāgi ʿala",
+    "(there's) … to go till",
+    "بقي على",
+    "bāgi ʿala l-ijāza usbūʿ = a week to go till the holidays"
+   ],
+   [
+    "ما باقي شي",
+    "ma bāgi shay",
+    "there's nothing left",
+    "لم يبق شيء",
+    ""
+   ],
+   [
+    "كم باقي على…؟",
+    "cham bāgi ʿala…?",
+    "how long till …? how long to go?",
+    "كم بقي على…؟",
+    "cham bāgi? = how much is left? how long to go?"
+   ],
+   [
+    "امتحانين",
+    "imtiḥānēn",
+    "two exams",
+    "امتحانان",
+    "one exam: imtiḥān (امتحان)"
+   ],
+   [
+    "آخر امتحان",
+    "ākhir imtiḥān",
+    "the last exam",
+    "آخر امتحان",
+    ""
+   ],
+   [
+    "بعد الامتحانات",
+    "baʿd il-imtiḥānāt",
+    "after the exams",
+    "بعد الامتحانات",
+    ""
+   ],
+   [
+    "خلني أدرس",
+    "khallni adris",
+    "let me study, let me get on with studying (to a man)",
+    "دعني أدرس",
+    "to a woman: khallīni adris (خليني أدرس)"
+   ]
+  ]
+ },
+ {
+  "id": "s3u064",
+  "stage": 3,
+  "title": "I kept ringing you!",
+  "goal": "Fahad is back from Kuwait; find out why he didn't answer and what he did with his family",
+  "tip": "tamm + a present verb means 'kept on doing': tammēt adigg ʿalēk 'I kept ringing you', tamm yisʼal 'he kept asking'. On its own it means 'stayed'. tammēt is 'I' or 'you (to a man)', tammēna 'we'. Fahad, a Kuwaiti, says ẓall: ẓallēt, ẓall ygūl.",
+  "grammar": "tamm + present verb: 'kept on'; tammēt 'I stayed' (also ẓall)",
+  "dialogue": [
+   [
+    "B",
+    "وينك يا فهد؟ تميت أدق عليك يومين!",
+    "wēnak yā Fahad? tammēt adigg ʿalēk yōmēn!",
+    "Where've you been, Fahad? I kept ringing you for two days!"
+   ],
+   [
+    "A",
+    "آسف، كنت في الكويت وتلفوني خرب. توني راجع!",
+    "āsif, kint fi l-Kwēt w tilifōni khirab. tawwni rājiʿ!",
+    "Sorry, I was in Kuwait and my phone broke. I've only just got back!"
+   ],
+   [
+    "B",
+    "الحمد لله على السلامة! سيف تم يسأل عنك. شو سويت هناك؟",
+    "il-ḥamdu lillāh ʿala s-salāma! Sēf tamm yisʼal ʿannak. shu sawwēt hnāk?",
+    "Welcome back! Sēf kept asking about you. What did you get up to there?"
+   ],
+   [
+    "A",
+    "الله يسلمك. ظليت ويا أهلي، وأمي ظلت تطبخ كل يوم!",
+    "allāh ysallmak. ẓallēt wiyya ahli, w ummi ẓallat tiṭbakh kill yōm!",
+    "Thanks. I stayed with my family, and my mum kept cooking every day!"
+   ],
+   [
+    "B",
+    "حلو! أكيد تميت تاكل طول اليوم",
+    "ḥilu! akīd tammēt tākil ṭūl il-yōm",
+    "Nice! I bet you kept eating all day."
+   ],
+   [
+    "A",
+    "إيه والله! وأبوي ظل يقول: كل بعد!",
+    "ēh wallāh! w ubūy ẓall ygūl: kil baʿad!",
+    "Yeah, honestly! And my dad kept saying, \"Have some more!\""
+   ],
+   [
+    "B",
+    "عيل ما عاد تبي غدا اليوم؟",
+    "ʿayal ma ʿād tabi ghada l-yōm?",
+    "So you don't want lunch any more today?"
+   ],
+   [
+    "A",
+    "لا لا، أبي! بس خلنا ناكل شي خفيف",
+    "la la, abi! bas khallna nākil shay khafīf",
+    "No, no, I do! But let's have something light."
+   ]
+  ],
+  "items": [
+   [
+    "تميت",
+    "tammēt",
+    "I kept (on), I stayed; you kept (on) (to a man)",
+    "ظللت / بقيت",
+    "to a woman: tammēti (تميتي); also: ẓallēt (ظليت), more common in Kuwait"
+   ],
+   [
+    "تميت أدق عليك",
+    "tammēt adigg ʿalēk",
+    "I kept ringing you, I kept calling you (to a man)",
+    "ظللت أتصل بك",
+    "to a woman: tammēt adigg ʿalēch (تميت أدق عليج); also: ẓallēt adigg (ظليت أدق), more common in Kuwait"
+   ],
+   [
+    "تم يسأل عنك",
+    "tamm yisʼal ʿannak",
+    "he kept asking about you (to a man)",
+    "ظل يسأل عنك",
+    "to a woman: tamm yisʼal ʿannich (تم يسأل عنج); also: ẓall (ظل), more common in Kuwait"
+   ],
+   [
+    "تميت تاكل",
+    "tammēt tākil",
+    "you kept eating (to a man)",
+    "ظللت تأكل",
+    "to a woman: tammēti tāklīn (تميتي تاكلين); I kept eating: tammēt ākil"
+   ],
+   [
+    "تطبخ كل يوم",
+    "tiṭbakh kill yōm",
+    "she cooks every day; you cook every day (to a man)",
+    "تطبخ كل يوم",
+    "to a woman: tiṭbakhīn kill yōm (تطبخين كل يوم)"
+   ],
+   [
+    "تلفوني خرب",
+    "tilifōni khirab",
+    "my phone broke, my phone's broken",
+    "تعطل هاتفي",
+    "a feminine thing: is-sayyāra khirbat = the car broke down"
+   ],
+   [
+    "شو سويت هناك؟",
+    "shu sawwēt hnāk?",
+    "what did you do there? what did you get up to? (to a man)",
+    "ماذا فعلت هناك؟",
+    "to a woman: shu sawwēti hnāk? (شو سويتي هناك؟)"
+   ],
+   [
+    "كل بعد",
+    "kil baʿad",
+    "have some more, eat some more (to a man)",
+    "كل المزيد",
+    "to a woman: kili baʿad (كلي بعد)"
+   ],
+   [
+    "شي خفيف",
+    "shay khafīf",
+    "something light (to eat)",
+    "شيء خفيف",
+    ""
+   ]
+  ],
+  "culture": "Gulf hosts, and Gulf mums, keep pressing food on you: 'kil baʿad!' again and again. It shows generosity. To stop politely, say la wallāh, shbaʿt, il-ḥamdu lillāh once or twice."
+ },
+ {
+  "id": "s3u065",
+  "stage": 3,
+  "title": "Checkpoint 3.4: working late",
+  "goal": "Checkpoint: Maryam and a colleague are still at the office; offer to help them finish the presentation",
+  "tip": "Group and 'we' forms from the last lessons: baʿadkum 'you're still (all of you)', bāgi-lna 'we've got … left', tammēna 'we kept on', la tkhallūni 'don't make me (to a group)'. ma ʿād fīni means 'I've had enough, I'm worn out'.",
+  "grammar": "review of obligation, khalli, still / no longer / left",
+  "dialogue": [
+   [
+    "B",
+    "انتو بعدكم هني؟ الساعة ثمان!",
+    "intu baʿadkum hni? is-sāʿa thamān!",
+    "Are you still here? It's eight o'clock!"
+   ],
+   [
+    "A",
+    "هيه، العرض يباله شغل، وباقي لنا ساعة بس",
+    "hē, il-ʿarẓ yabā-lah shughul, w bāgi-lna sāʿa bas",
+    "Yes, the presentation needs work, and we've only got an hour left."
+   ],
+   [
+    "B",
+    "عيل خلوني أساعدكم. شو باقي؟",
+    "ʿayal khallūni asāʿidkum. shu bāgi?",
+    "Then let me help you. What's left?"
+   ],
+   [
+    "A",
+    "الأرقام بس. تمينا نشتغل عليها طول العصر، ما عاد فيني",
+    "il-argām bas. tammēna nishtaghil ʿalēha ṭūl il-ʿaṣir, ma ʿād fīni",
+    "Just the figures. We've been at them all afternoon; I'm worn out."
+   ],
+   [
+    "B",
+    "عطوني الملف، أنا أخلصها. مب لازم تقعدون، روحوا انتو البيت",
+    "ʿaṭūni l-malaff, ana akhalliṣha. mub lāzim tigʿdūn, rūḥu intu l-bēt",
+    "Give me the file, I'll finish them. You don't need to stay; you two go home."
+   ],
+   [
+    "A",
+    "لا والله، ما نخليك بروحك! نخلصها ويا بعض",
+    "la wallāh, ma nkhallīk b-rūḥak! nkhalliṣha wiyya baʿaẓ",
+    "No way, we won't leave you on your own! We'll finish them together."
+   ],
+   [
+    "B",
+    "زين، بس لا تخلوني أكتب الإيميل حق المدير! ما عدت أقدر",
+    "zēn, bas la tkhallūni aktib il-īmēl ḥagg il-mudīr! ma ʿidt agdar",
+    "OK, but don't make me write the email to the manager! I can't do any more."
+   ],
+   [
+    "A",
+    "لا تخاف، الإيميل علي!",
+    "la tkhāf, il-īmēl ʿalay!",
+    "Don't worry, leave the email to me!"
+   ]
+  ],
+  "items": [
+   [
+    "بعدكم هني؟",
+    "baʿadkum hni?",
+    "are you still here? (to a group)",
+    "هل ما زلتم هنا؟",
+    "to one man: baʿdak hni? (بعدك هني؟); to one woman: baʿdich hni? (بعدج هني؟)"
+   ],
+   [
+    "باقي لنا",
+    "bāgi-lna",
+    "we've got … left, we still have",
+    "بقي لنا",
+    "bāgi-lna sāʿa = we've got an hour left"
+   ],
+   [
+    "تمينا",
+    "tammēna",
+    "we kept (on), we stayed",
+    "ظللنا / بقينا",
+    "also: ẓallēna (ظلينا), more common in Kuwait; tammēna nishtaghil = we kept working"
+   ],
+   [
+    "ما عاد فيني",
+    "ma ʿād fīni",
+    "I've had enough, I'm worn out, I can't go on",
+    "لم أعد أقدر",
+    ""
+   ],
+   [
+    "لا تخلوني",
+    "la tkhallūni",
+    "don't make me, don't leave me (to a group)",
+    "لا تجعلوني / لا تتركوني",
+    "to one man or one woman: la tkhallīni (لا تخليني)"
+   ],
+   [
+    "ما نخليك بروحك",
+    "ma nkhallīk b-rūḥak",
+    "we won't leave you on your own (to a man)",
+    "لن نتركك وحدك",
+    "to a woman: ma nkhallīch b-rūḥich (ما نخليج بروحج)"
+   ]
+  ]
+ }
+]

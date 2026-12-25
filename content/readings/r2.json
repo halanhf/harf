@@ -1,0 +1,1470 @@
+[
+ {
+  "id": "r2-01",
+  "level": 2,
+  "stage": 2,
+  "title": "Card renewal form",
+  "lines": [
+   [
+    "استمارة طلب تجديد البطاقة",
+    "Card renewal application form"
+   ],
+   [
+    "الاسم: …… اسم العائلة: ……",
+    "Name: …… Family name: ……"
+   ],
+   [
+    "تاريخ الميلاد: …… مكان الميلاد: ……",
+    "Date of birth: …… Place of birth: ……"
+   ],
+   [
+    "الجنسية: …… الجنس: ذَكَر / أنثى",
+    "Nationality: …… Sex: male / female"
+   ],
+   [
+    "الحالة الاجتماعية: أعزب / متزوج / مُطَلَّق",
+    "Marital status: single / married / divorced"
+   ],
+   [
+    "رقم جواز السفر: …… رقم الهوية: ……",
+    "Passport number: …… ID number: ……"
+   ],
+   [
+    "تاريخ الإصدار: …… تاريخ الانتهاء: ……",
+    "Date of issue: …… Expiry date: ……"
+   ],
+   [
+    "العنوان: …… صندوق البريد: ……",
+    "Address: …… P.O. box: ……"
+   ],
+   [
+    "رقم الهاتف: …… البريد الإلكتروني: ……",
+    "Phone number: …… Email: ……"
+   ],
+   [
+    "يرجى تَعْبِئَة الاستمارة بِخَطٍّ واضح.",
+    "Please fill in the form in clear handwriting."
+   ],
+   [
+    "لا تَتْرُكْ أي حَقْل فارغًا.",
+    "Do not leave any field empty."
+   ],
+   [
+    "المستندات المطلوبة: نسخة من جواز السفر وصورة شخصية.",
+    "Required documents: a copy of the passport and a passport photo."
+   ],
+   [
+    "الرسوم: ٣٠ درهمًا. التوقيع: …… التاريخ: ……",
+    "Fees: 30 dirhams. Signature: …… Date: ……"
+   ],
+   [
+    "يرجى الِاحْتِفَاظ بالإيصال.",
+    "Please keep the receipt."
+   ]
+  ],
+  "questions": [
+   [
+    "Which field comes straight after nationality?",
+    [
+     "Job",
+     "Sex",
+     "Age",
+     "Pay"
+    ],
+    "Sex",
+    [
+     3
+    ]
+   ],
+   [
+    "Which two dates appear together?",
+    [
+     "Expiry and signing",
+     "Issue and expiry",
+     "Birth and expiry",
+     "Issue and birth"
+    ],
+    "Issue and expiry",
+    [
+     6
+    ]
+   ],
+   [
+    "What should you keep?",
+    [
+     "The passport",
+     "The letter",
+     "The invoice",
+     "The receipt"
+    ],
+    "The receipt",
+    [
+     13
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r2-02",
+  "level": 2,
+  "stage": 2,
+  "title": "Online form: buttons and notes",
+  "lines": [
+   [
+    "الاسم الْكَامِل (مطلوب)",
+    "Full name (required)"
+   ],
+   [
+    "رقم الهاتف (مطلوب)",
+    "Phone number (required)"
+   ],
+   [
+    "البريد الإلكتروني (اختياري)",
+    "Email (optional)"
+   ],
+   [
+    "ملاحظات أو سَبَب الطلب (اختياري)",
+    "Notes or reason for the request (optional)"
+   ],
+   [
+    "أوافق على الشروط والأحكام.",
+    "I agree to the terms and conditions."
+   ],
+   [
+    "اضغط «حفظ» لحفظ الطلب، أو «إلغاء» للخروج.",
+    "Press Save to save the application, or Cancel to exit."
+   ],
+   [
+    "اضغط «التالي» ثم «تأكيد» ثم «إرسال».",
+    "Press Next, then Confirm, then Send."
+   ],
+   [
+    "سيصل رَمْز التَّحَقُّق بِرِسَالَة إلى هاتفك.",
+    "A verification code will reach your phone in a message."
+   ],
+   [
+    "رقم الهوية مطلوب للمواطنين والمقيمين.",
+    "The ID number is required for citizens and residents."
+   ],
+   [
+    "الرسوم: ٥٠ درهمًا شاملة الضريبة.",
+    "Fee: 50 dirhams including tax."
+   ],
+   [
+    "لا تُرْسِلِ الطلب قبل التأكيد.",
+    "Do not send the application before confirming."
+   ],
+   [
+    "السابق  التالي  حفظ  إلغاء  إرسال",
+    "Back  Next  Save  Cancel  Send"
+   ]
+  ],
+  "questions": [
+   [
+    "Which detail can you leave out?",
+    [
+     "Phone number",
+     "Family name",
+     "Email address",
+     "The ID number"
+    ],
+    "Email address",
+    [
+     2
+    ]
+   ],
+   [
+    "How will the code arrive?",
+    [
+     "By post",
+     "By email",
+     "By phone",
+     "By text"
+    ],
+    "By text",
+    [
+     7
+    ]
+   ],
+   [
+    "How much is the fee in dirhams?",
+    [
+     "40",
+     "50",
+     "55",
+     "45"
+    ],
+    "50",
+    [
+     9
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r2-03",
+  "level": 2,
+  "stage": 2,
+  "title": "Restaurant offer flyer",
+  "lines": [
+   [
+    "مطعم الواحة للمشويات والعصائر",
+    "Al Waha restaurant for grills and juices"
+   ],
+   [
+    "وجبة الغداء: دجاج مَشْوِيّ مع أرز وسلطة طَازَجَة وَحَسَاء",
+    "Lunch meal: grilled chicken with rice, fresh salad and soup"
+   ],
+   [
+    "وجبة الْعَشَاء: لحم مَشْوِيّ مع أرز ومقبلات",
+    "Dinner meal: grilled meat with rice and starters"
+   ],
+   [
+    "مشروبات ساخنة أو ماء مجانًا مع كل وجبة",
+    "Hot drinks or water free with every meal"
+   ],
+   [
+    "خصم ٢٠٪ للعائلات من الأحد إلى الخميس",
+    "20% discount for families from Sunday to Thursday"
+   ],
+   [
+    "السعر: ٢٥ درهمًا للوجبة",
+    "Price: 25 dirhams per meal"
+   ],
+   [
+    "الدفع نقدًا أو بالبطاقة",
+    "Payment in cash or by card"
+   ],
+   [
+    "التوصيل مجاني للطلبات فوق ٥٠ درهمًا",
+    "Delivery is free for orders over 50 dirhams"
+   ],
+   [
+    "المطعم مفتوح من ١٢ ظهرًا حتى ١١ مساءً",
+    "The restaurant is open from 12 noon until 11 p.m."
+   ],
+   [
+    "لِلْحَجْز: اتَّصِلْ بالمطعم قبل الوصول",
+    "To book: call the restaurant before arriving"
+   ]
+  ],
+  "questions": [
+   [
+    "Which two sides are listed with lunch?",
+    [
+     "Salad and soup",
+     "Soup and bread",
+     "Soup and dates",
+     "Salad and bread"
+    ],
+    "Salad and soup",
+    [
+     1
+    ]
+   ],
+   [
+    "When does the family offer start each week?",
+    [
+     "Tuesday",
+     "Friday",
+     "Monday",
+     "Sunday"
+    ],
+    "Sunday",
+    [
+     4
+    ]
+   ],
+   [
+    "What is the price per meal in dirhams?",
+    [
+     "25",
+     "30",
+     "35",
+     "20"
+    ],
+    "25",
+    [
+     5
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r2-04",
+  "level": 2,
+  "stage": 2,
+  "title": "Shop sale flyer",
+  "lines": [
+   [
+    "تخفيضات الْمَوْسِم: حتى ٥٠٪ في كل فرع",
+    "Season sale: up to 50% off in every branch"
+   ],
+   [
+    "ملابس وَأَحْذِيَة للرجال والنساء بأسعار خاصة",
+    "Clothes and shoes for men and women at special prices"
+   ],
+   [
+    "المقاسات متوفرة للرجال والنساء",
+    "Sizes are available for men and women"
+   ],
+   [
+    "عَرْض خاص: خصم إِضَافِيّ ١٠٪ عند الدفع بالبطاقة",
+    "Special offer: a further 10% off when paying by card"
+   ],
+   [
+    "الاستبدال مجانًا خلال ٧ أيام مع الفاتورة",
+    "Exchange is free within 7 days with the receipt"
+   ],
+   [
+    "لا يوجد استرجاع للمشتريات الْمُخَفَّضَة",
+    "No refunds on discounted purchases"
+   ],
+   [
+    "فرع المدينة وفرع العاصمة",
+    "The city branch and the capital branch"
+   ],
+   [
+    "الدفع بالبطاقة أو نقدًا في الفرع فقط.",
+    "Payment by card or in cash at the branch only."
+   ],
+   [
+    "خصم خاص للعائلات يوم الجمعة.",
+    "A special discount for families on Friday."
+   ],
+   [
+    "ساعات العمل: من ٩ صباحًا إلى ١٠ مساءً",
+    "Opening hours: 9 a.m. to 10 p.m."
+   ]
+  ],
+  "questions": [
+   [
+    "What earns an extra discount?",
+    [
+     "Paying by card",
+     "Paying in cash",
+     "Buying a set",
+     "Buying a pair"
+    ],
+    "Paying by card",
+    [
+     3
+    ]
+   ],
+   [
+    "How long do you have for a free exchange?",
+    [
+     "3 days",
+     "9 days",
+     "5 days",
+     "7 days"
+    ],
+    "7 days",
+    [
+     4
+    ]
+   ],
+   [
+    "Which day has a family offer?",
+    [
+     "Sunday",
+     "Monday",
+     "Friday",
+     "Tuesday"
+    ],
+    "Friday",
+    [
+     8
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r2-05",
+  "level": 2,
+  "stage": 2,
+  "title": "Clinic notice",
+  "lines": [
+   [
+    "عيادة النور الطبية",
+    "Al Noor Medical Clinic"
+   ],
+   [
+    "ساعات العمل: من الأحد إلى الخميس، من ٨ صباحًا إلى ٩ مساءً.",
+    "Opening hours: Sunday to Thursday, 8 a.m. to 9 p.m."
+   ],
+   [
+    "يرجى حَجْز موعد قبل الزيارة.",
+    "Please book an appointment before your visit."
+   ],
+   [
+    "عند الوصول يرجى إِحْضَار الهوية وبطاقة التأمين الصحي.",
+    "On arrival please bring your ID and health insurance card."
+   ],
+   [
+    "سعر الْفَحْص ١٥٠ درهمًا شامل الضريبة.",
+    "The examination costs 150 dirhams including tax."
+   ],
+   [
+    "عيادة الأطفال في الطابق الثاني.",
+    "The children's clinic is on the second floor."
+   ],
+   [
+    "إذا كان لديك ألم شديد أو حرارة، فَتَوَجَّهْ إلى الطوارئ.",
+    "If you have severe pain or a fever, go to the emergency department."
+   ],
+   [
+    "الصيدلية في الطابق الأول ومفتوحة حتى ١٠ مساءً.",
+    "The pharmacy is on the first floor and open until 10 p.m."
+   ],
+   [
+    "العيادة مغلقة يوم الجمعة.",
+    "The clinic is closed on Friday."
+   ]
+  ],
+  "questions": [
+   [
+    "How much does the check-up cost in dirhams?",
+    [
+     "120",
+     "150",
+     "180",
+     "200"
+    ],
+    "150",
+    [
+     4
+    ]
+   ],
+   [
+    "Where is the children's clinic?",
+    [
+     "On the first floor",
+     "On the ground floor",
+     "On the second floor",
+     "On the third floor"
+    ],
+    "On the second floor",
+    [
+     5
+    ]
+   ],
+   [
+    "When does the pharmacy close?",
+    [
+     "9 pm",
+     "10 pm",
+     "7 pm",
+     "8 pm"
+    ],
+    "10 pm",
+    [
+     7
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r2-06",
+  "level": 2,
+  "stage": 2,
+  "title": "Painkiller: label and pharmacy notice",
+  "lines": [
+   [
+    "اسم الدواء: مُسَكِّن للألم",
+    "Medicine name: painkiller"
+   ],
+   [
+    "حَبَّة واحدة مرتين يوميًا بعد الأكل.",
+    "One tablet twice a day after food."
+   ],
+   [
+    "لا تَسْتَخْدِمِ الحبوب قبل الأكل.",
+    "Do not take the tablets before food."
+   ],
+   [
+    "إذا اسْتَمَرَّ الألم، فَرَاجِعِ الطبيب.",
+    "If the pain continues, see the doctor."
+   ],
+   [
+    "اِحْفَظِ الدواء بعيدًا عن الحرارة.",
+    "Keep the medicine away from heat."
+   ],
+   [
+    "الصيدلية مفتوحة من ٩ صباحًا إلى ١٠ مساءً.",
+    "The pharmacy is open from 9 a.m. to 10 p.m."
+   ],
+   [
+    "السعر: ١٢ درهمًا. الدفع نقدًا أو بالبطاقة.",
+    "Price: 12 dirhams. Payment in cash or by card."
+   ],
+   [
+    "يرجى إِحْضَار الوصفة الطبية والهوية.",
+    "Please bring the prescription and your ID."
+   ],
+   [
+    "التوصيل مجاني داخل المنطقة.",
+    "Free delivery within the area."
+   ],
+   [
+    "للاستعلامات: الاستقبال في الفرع.",
+    "For enquiries: reception at the branch."
+   ],
+   [
+    "الصيدلية في الطابق الأول أمام العيادة.",
+    "The pharmacy is on the first floor in front of the clinic."
+   ],
+   [
+    "العيادة مفتوحة من الأحد إلى الخميس.",
+    "The clinic is open from Sunday to Thursday."
+   ]
+  ],
+  "questions": [
+   [
+    "When should you take the tablets?",
+    [
+     "At bedtime",
+     "During meals",
+     "After meals",
+     "Before meals"
+    ],
+    "After meals",
+    [
+     1
+    ]
+   ],
+   [
+    "How much does it cost in dirhams?",
+    [
+     "12",
+     "10",
+     "15",
+     "20"
+    ],
+    "12",
+    [
+     6
+    ]
+   ],
+   [
+    "What does the notice say about delivery?",
+    [
+     "Free in the city",
+     "Free after 6 pm",
+     "Free in the area",
+     "Free at weekends"
+    ],
+    "Free in the area",
+    [
+     8
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r2-07",
+  "level": 2,
+  "stage": 2,
+  "title": "Bank branch notice",
+  "lines": [
+   [
+    "فرع المدينة: الصراف الآلي مغلق للصيانة يوم الأحد.",
+    "City branch: the ATM is closed for maintenance on Sunday."
+   ],
+   [
+    "يمكنكم السحب والإيداع في الفرع من ٨ صباحًا إلى ٢ ظهرًا، عدا الجمعة.",
+    "You can withdraw and deposit at the branch from 8 a.m. to 2 p.m., except Friday."
+   ],
+   [
+    "التحويل بين حسابات الْعُمَلَاء مجانًا.",
+    "Transfers between customers' accounts are free."
+   ],
+   [
+    "يرجى التَّأَكُّد من الرصيد قبل السحب.",
+    "Please check your balance before withdrawing."
+   ],
+   [
+    "لا تُعْطِ الرقم السري لأي شَخْص.",
+    "Do not give your PIN to anyone."
+   ],
+   [
+    "إذا فَقَدْتَ البطاقة، فَأَبْلِغِ الفرع.",
+    "If you lose your card, tell the branch."
+   ],
+   [
+    "الاستعلامات في الطابق الأول، والاستقبال أمام المصعد.",
+    "Enquiries are on the first floor, and reception is in front of the lift."
+   ],
+   [
+    "ساعات العمل من الاثنين إلى السبت، والجمعة حتى ١٢ ظهرًا.",
+    "Opening hours are Monday to Saturday; Friday until noon."
+   ],
+   [
+    "الرقم السري مطلوب عند السحب.",
+    "The PIN is required for withdrawals."
+   ]
+  ],
+  "questions": [
+   [
+    "When is the cash machine shut for repairs?",
+    [
+     "Sunday",
+     "Tuesday",
+     "Friday",
+     "Monday"
+    ],
+    "Sunday",
+    [
+     0
+    ]
+   ],
+   [
+    "Which service does the bank list as free?",
+    [
+     "New cards from the branch",
+     "Cash withdrawals at the desk",
+     "Transfers between accounts",
+     "Cash deposits at the desk"
+    ],
+    "Transfers between accounts",
+    [
+     2
+    ]
+   ],
+   [
+    "Where is reception?",
+    [
+     "Near the cash machine",
+     "Behind the counter",
+     "In front of the lift",
+     "Next to the stairs"
+    ],
+    "In front of the lift",
+    [
+     6
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r2-08",
+  "level": 2,
+  "stage": 2,
+  "title": "Restaurant bill",
+  "lines": [
+   [
+    "فاتورة رقم ٤٥٧ — الطاولة رقم ٧",
+    "Bill no. 457 — table no. 7"
+   ],
+   [
+    "الفرع: المدينة — اليوم: الأحد",
+    "Branch: City — Day: Sunday"
+   ],
+   [
+    "الأسعار بالدرهم.",
+    "Prices are in dirhams."
+   ],
+   [
+    "الساعة ٨ مساءً",
+    "Time: 8 p.m."
+   ],
+   [
+    "وجبة دجاج: ٢٠ درهمًا",
+    "Chicken meal: 20 dirhams"
+   ],
+   [
+    "عصير بُرْتُقَال: ١٢ درهمًا",
+    "Orange juice: 12 dirhams"
+   ],
+   [
+    "حَلْوَى: ٨ دراهم",
+    "Dessert: 8 dirhams"
+   ],
+   [
+    "المبلغ قبل الضريبة: ٤٠ درهمًا",
+    "Amount before tax: 40 dirhams"
+   ],
+   [
+    "الضريبة (٥٪): درهمان",
+    "Tax (5%): 2 dirhams"
+   ],
+   [
+    "الإجمالي شامل الضريبة: ٤٢ درهمًا",
+    "Total including tax: 42 dirhams"
+   ],
+   [
+    "طريقة الدفع: نقدًا",
+    "Payment method: cash"
+   ],
+   [
+    "الْمَدْفُوع: ١٠٠ درهم",
+    "Paid: 100 dirhams"
+   ],
+   [
+    "الباقي: ٥٨ درهمًا",
+    "Change: 58 dirhams"
+   ],
+   [
+    "يرجى الِاحْتِفَاظ بالفاتورة.",
+    "Please keep the bill."
+   ],
+   [
+    "الطلب رقم ١٢ — عَدَد الضُّيُوف: ١",
+    "Order no. 12 — guests: 1"
+   ],
+   [
+    "شكرًا لزيارتكم",
+    "Thank you for your visit"
+   ]
+  ],
+  "questions": [
+   [
+    "Which table is on the bill?",
+    [
+     "7",
+     "5",
+     "8",
+     "2"
+    ],
+    "7",
+    [
+     0
+    ]
+   ],
+   [
+    "What cost 12 dirhams?",
+    [
+     "The dessert",
+     "Apple juice",
+     "Orange juice",
+     "The chicken"
+    ],
+    "Orange juice",
+    [
+     5
+    ]
+   ],
+   [
+    "How much change did the guest get in dirhams?",
+    [
+     "52",
+     "42",
+     "40",
+     "58"
+    ],
+    "58",
+    [
+     12
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r2-09",
+  "level": 2,
+  "stage": 2,
+  "title": "Rent notice",
+  "lines": [
+   [
+    "إلى السكان الْكِرَام:",
+    "To our esteemed residents:"
+   ],
+   [
+    "إيجار الشهر القادم مطلوب قبل يوم ٢٥ من هذا الشهر.",
+    "Next month's rent is due before the 25th of this month."
+   ],
+   [
+    "المبلغ: ٣٠٠٠ درهم، شامل المياه وَالْكَهْرَبَاء.",
+    "The amount: 3000 dirhams, including water and electricity."
+   ],
+   [
+    "يمكنكم الدفع نقدًا في الاستقبال أو بالتحويل إلى حساب المبنى.",
+    "You can pay in cash at reception or by transfer to the building's account."
+   ],
+   [
+    "يرجى كتابة رقم الشقة في ملاحظات التحويل.",
+    "Please write the flat number in the transfer notes."
+   ],
+   [
+    "الإيصال متوفر في الاستقبال بعد الدفع.",
+    "The receipt is available at reception after payment."
+   ],
+   [
+    "لِلْحُصُول على نسخة من عَقْد الإيجار، يرجى زيارة الاستقبال.",
+    "To get a copy of the rental contract, please visit reception."
+   ],
+   [
+    "الاستعلامات في الطابق الأول.",
+    "Enquiries are on the first floor."
+   ],
+   [
+    "الاستقبال مفتوح من ٨ صباحًا إلى ٤ مساءً.",
+    "Reception is open from 8 a.m. to 4 p.m."
+   ],
+   [
+    "الدفع قبل الموعد مطلوب من السكان.",
+    "Payment before the due date is required from residents."
+   ]
+  ],
+  "questions": [
+   [
+    "Which date is the deadline for rent this month?",
+    [
+     "The 20th",
+     "The 25th",
+     "The 28th",
+     "The 15th"
+    ],
+    "The 25th",
+    [
+     1
+    ]
+   ],
+   [
+    "Which number goes in the transfer notes?",
+    [
+     "The flat number",
+     "The receipt number",
+     "The bank number",
+     "The phone number"
+    ],
+    "The flat number",
+    [
+     4
+    ]
+   ],
+   [
+    "When does reception close?",
+    [
+     "6 pm",
+     "5 pm",
+     "3 pm",
+     "4 pm"
+    ],
+    "4 pm",
+    [
+     8
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r2-10",
+  "level": 2,
+  "stage": 2,
+  "title": "Short headlines",
+  "lines": [
+   [
+    "مؤتمر دولي في العاصمة الأسبوع الْمُقْبِل",
+    "International conference in the capital next week"
+   ],
+   [
+    "زيادة عَدَد السكان في المدينة بنسبة ٥٪",
+    "Population of the city up 5%"
+   ],
+   [
+    "مبادرة جديدة لِدَعْم المواطنين والمقيمين",
+    "New initiative to support citizens and residents"
+   ],
+   [
+    "الوزارة: خطة لمشروع في المنطقة الشَّمَالِيَّة",
+    "The ministry: a plan for a project in the northern region"
+   ],
+   [
+    "معرض محلي في المدينة مفتوح للعائلات",
+    "Local exhibition in the city open to families"
+   ],
+   [
+    "شرطة المدينة: حادث على الطريق ولا يوجد مصابون",
+    "City police: accident on the road, no injuries"
+   ],
+   [
+    "زيارة رسمية إلى الكويت وقطر",
+    "Official visit to Kuwait and Qatar"
+   ],
+   [
+    "اجتماع وُزَرَاء الخليج في العاصمة",
+    "Gulf ministers meet in the capital"
+   ],
+   [
+    "جائزة وطنية لمشروع مدينة جديدة",
+    "National prize for a new city project"
+   ],
+   [
+    "قرار الوزارة: ساعات عمل جديدة للموظفين",
+    "Ministry decision: new working hours for employees"
+   ],
+   [
+    "مهرجان وطني في المدينة والعاصمة",
+    "National festival in the city and the capital"
+   ],
+   [
+    "تقرير الشرطة: حادث في المنطقة",
+    "Police report: an accident in the area"
+   ]
+  ],
+  "questions": [
+   [
+    "What went up by 5%?",
+    [
+     "The cost of oil",
+     "The cost of rent",
+     "The population",
+     "The price of fuel"
+    ],
+    "The population",
+    [
+     1
+    ]
+   ],
+   [
+    "Where is the official visit to?",
+    [
+     "Oman and Bahrain",
+     "Kuwait and Oman",
+     "Kuwait and Qatar",
+     "Qatar and Oman"
+    ],
+    "Kuwait and Qatar",
+    [
+     6
+    ]
+   ],
+   [
+    "What is the ministry changing for staff?",
+    [
+     "Working hours",
+     "Office rules",
+     "Salary rates",
+     "Holiday dates"
+    ],
+    "Working hours",
+    [
+     9
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r2-11",
+  "level": 2,
+  "stage": 2,
+  "title": "Business headlines",
+  "lines": [
+   [
+    "شركة محلية: زيادة الأسعار ٣٪ هذا الأسبوع",
+    "Local company: prices up 3% this week"
+   ],
+   [
+    "مشروع جديد بِقِيمَة ٣ مليارات درهم في الخليج",
+    "New project worth 3 billion dirhams in the Gulf"
+   ],
+   [
+    "مليون زَائِر لمعرض المدينة الدولي",
+    "One million visitors to the city's international exhibition"
+   ],
+   [
+    "شركتان محليتان: خطة مُشْتَرَكَة للتجارة",
+    "Two local companies: a joint plan for trade"
+   ],
+   [
+    "جائزة عالمية لمبادرة وطنية للمواطنين",
+    "Global prize for a national initiative for citizens"
+   ],
+   [
+    "تقرير رسمي: زيادة التجارة في المدينة بنسبة ٤٪",
+    "Official report: trade in the city up 4%"
+   ],
+   [
+    "السِّيَاحَة في الخليج: مشروع جديد للعائلات",
+    "Tourism in the Gulf: a new project for families"
+   ],
+   [
+    "مؤتمر دولي عن الاقتصاد والنفط في العاصمة",
+    "International conference on the economy and oil in the capital"
+   ],
+   [
+    "وكالة الأنباء: قرار جديد للمقيمين",
+    "News agency: a new decision for residents"
+   ],
+   [
+    "معرض النفط الدولي في الخليج",
+    "International oil exhibition in the Gulf"
+   ],
+   [
+    "قرار رسمي للمواطنين في المدينة والعاصمة",
+    "Official decision for citizens in the city and the capital"
+   ]
+  ],
+  "questions": [
+   [
+    "What rose by 3% this week?",
+    [
+     "Sales",
+     "Wages",
+     "Trade",
+     "Prices"
+    ],
+    "Prices",
+    [
+     0
+    ]
+   ],
+   [
+    "How many visitors came to the city's exhibition?",
+    [
+     "Four million",
+     "One million",
+     "Five million",
+     "Two million"
+    ],
+    "One million",
+    [
+     2
+    ]
+   ],
+   [
+    "What is the conference about?",
+    [
+     "The economy and oil",
+     "Tourism and jobs",
+     "Oil and transport",
+     "Trade and tourism"
+    ],
+    "The economy and oil",
+    [
+     7
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r2-12",
+  "level": 2,
+  "stage": 2,
+  "title": "News brief: road accident",
+  "lines": [
+   [
+    "وَقَعَ حادث بين سيارتين على الطَّرِيق الرَّئِيسِيّ قرب مدخل المدينة صباح الأحد.",
+    "An accident happened between two cars on the main road near the city entrance on Sunday morning."
+   ],
+   [
+    "وصلت الشرطة والإسعاف إلى المكان بعد خمس دقائق.",
+    "The police and ambulance reached the scene after five minutes."
+   ],
+   [
+    "قال مسؤول في الشرطة إنه لا يوجد مصابون.",
+    "A police official said there were no injuries."
+   ],
+   [
+    "وطلبت الشرطة من السَّائِقِين الانتظار قرب مدخل المدينة.",
+    "The police asked drivers to wait near the city entrance."
+   ],
+   [
+    "وأغلقت الشرطة المنطقة مُدَّة ساعة ثم فتحتها.",
+    "The police closed the area for an hour, then reopened it."
+   ],
+   [
+    "وقال المسؤول إن السَّبَب هو السرعة.",
+    "The official said the cause was speed."
+   ],
+   [
+    "الطريق مفتوح الآن للجميع.",
+    "The road is now open to everyone."
+   ]
+  ],
+  "questions": [
+   [
+    "When did the accident happen?",
+    [
+     "Sunday evening",
+     "Friday morning",
+     "Monday evening",
+     "Sunday morning"
+    ],
+    "Sunday morning",
+    [
+     0
+    ]
+   ],
+   [
+    "How soon did help arrive?",
+    [
+     "5 minutes later",
+     "15 minutes later",
+     "10 minutes later",
+     "8 minutes later"
+    ],
+    "5 minutes later",
+    [
+     1
+    ]
+   ],
+   [
+    "Where did the police ask drivers to wait?",
+    [
+     "Near the main junction",
+     "Near the city centre",
+     "Near the police station",
+     "Near the city entrance"
+    ],
+    "Near the city entrance",
+    [
+     3
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r2-13",
+  "level": 2,
+  "stage": 2,
+  "title": "Festival flyer",
+  "lines": [
+   [
+    "مهرجان المدينة الوطني",
+    "The City National Festival"
+   ],
+   [
+    "من ١ إلى ١٥ مارس، من ٤ مساءً حتى ١٠ مساءً.",
+    "From 1 to 15 March, from 4 p.m. until 10 p.m."
+   ],
+   [
+    "فَعَّالِيَّات للأطفال والعائلات ومعرض مفتوح للمواطنين والمقيمين.",
+    "Activities for children and families, and an exhibition open to citizens and residents."
+   ],
+   [
+    "مَسْرَح كبير وجائزة لأفضل عَرْض.",
+    "A big stage and a prize for the best show."
+   ],
+   [
+    "الدخول مجانًا، والموقف أمام البوابة الرَّئِيسِيَّة.",
+    "Entry is free, and the car park is in front of the main gate."
+   ],
+   [
+    "ممنوع التدخين وممنوع التصوير داخل المعرض.",
+    "Smoking and photography are forbidden inside the exhibition."
+   ],
+   [
+    "المسرح مفتوح من ٦ مساءً حتى ١٠ مساءً.",
+    "The stage is open from 6 p.m. until 10 p.m."
+   ],
+   [
+    "مصلى الرجال ومصلى النساء عند البوابة.",
+    "The men's and women's prayer rooms are at the gate."
+   ],
+   [
+    "للاستعلامات: استقبال الضُّيُوف عند المدخل.",
+    "For enquiries: guest reception at the entrance."
+   ]
+  ],
+  "questions": [
+   [
+    "When does the festival end?",
+    [
+     "12 March",
+     "15 March",
+     "10 March",
+     "16 March"
+    ],
+    "15 March",
+    [
+     1
+    ]
+   ],
+   [
+    "What is directly in front of the main gate?",
+    [
+     "The big stage",
+     "The exhibition",
+     "The car park",
+     "The ticket desk"
+    ],
+    "The car park",
+    [
+     4
+    ]
+   ],
+   [
+    "What time does the stage open?",
+    [
+     "4 pm",
+     "8 pm",
+     "6 pm",
+     "5 pm"
+    ],
+    "6 pm",
+    [
+     6
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r2-14",
+  "level": 2,
+  "stage": 2,
+  "title": "Ministry announcement",
+  "lines": [
+   [
+    "إِعْلَان من الوزارة إلى المواطنين والمقيمين",
+    "Announcement from the ministry to citizens and residents"
+   ],
+   [
+    "قرار جديد: تجديد البطاقة عَبْر الْمَوْقِع الرسمي.",
+    "New decision: card renewal through the official website."
+   ],
+   [
+    "لا حَاجَة إلى زيارة الفرع.",
+    "There is no need to visit the branch."
+   ],
+   [
+    "الرسوم: ٣٠ درهمًا لسنتين.",
+    "Fees: 30 dirhams for two years."
+   ],
+   [
+    "الدفع بالبطاقة فقط.",
+    "Payment by card only."
+   ],
+   [
+    "المستندات المطلوبة: نسخة من جواز السفر وصورة شخصية.",
+    "Required documents: a copy of the passport and a passport photo."
+   ],
+   [
+    "للاستعلامات: الاستقبال في الفرع من الاثنين إلى الجمعة.",
+    "For enquiries: reception at the branch, Monday to Friday."
+   ],
+   [
+    "ساعات العمل من ٨ صباحًا إلى ٢ ظهرًا.",
+    "Opening hours are 8 a.m. to 2 p.m."
+   ],
+   [
+    "رقم الهوية مطلوب في الاستمارة.",
+    "The ID number is required on the form."
+   ],
+   [
+    "مُدَّة الطلب ٣ أيام، والرسوم شاملة الضريبة.",
+    "The application takes 3 days, and the fees include tax."
+   ]
+  ],
+  "questions": [
+   [
+    "How do you renew the card?",
+    [
+     "At the office",
+     "On the website",
+     "Over the phone",
+     "At the branch"
+    ],
+    "On the website",
+    [
+     1
+    ]
+   ],
+   [
+    "How long does the fee cover?",
+    [
+     "24 months",
+     "36 months",
+     "18 months",
+     "12 months"
+    ],
+    "24 months",
+    [
+     3
+    ]
+   ],
+   [
+    "How long does the application take?",
+    [
+     "7 days",
+     "3 days",
+     "5 days",
+     "2 days"
+    ],
+    "3 days",
+    [
+     9
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r2-15",
+  "level": 2,
+  "stage": 2,
+  "title": "Lost property notice",
+  "lines": [
+   [
+    "الْمَفْقُودَات",
+    "Lost property"
+   ],
+   [
+    "وَجَدَ الموظف حقيبة سَوْدَاء أمام مصلى الرجال.",
+    "The employee found a black bag in front of the men's prayer room."
+   ],
+   [
+    "فيها جواز سفر وبطاقة.",
+    "In it are a passport and a card."
+   ],
+   [
+    "هي الآن في الاستقبال.",
+    "It is now at reception."
+   ],
+   [
+    "يرجى من صَاحِب الحقيبة الْحُضُور مع الهوية.",
+    "The owner of the bag is asked to come with ID."
+   ],
+   [
+    "الموظف يسأل عن الاسم ورقم الجواز ثم يعطي الحقيبة.",
+    "The employee asks for the name and passport number, then hands over the bag."
+   ],
+   [
+    "بعد ٣٠ يومًا تُرْسَل الحقيبة إلى الشرطة.",
+    "After 30 days the bag is sent to the police."
+   ],
+   [
+    "الاسم والهوية مطلوبان.",
+    "The name and ID are required."
+   ],
+   [
+    "الاستقبال مغلق يوم الجمعة.",
+    "Reception is closed on Friday."
+   ],
+   [
+    "الاستقبال مفتوح من ٨ صباحًا إلى ٨ مساءً.",
+    "Reception is open from 8 a.m. to 8 p.m."
+   ],
+   [
+    "للاستعلامات: الاستقبال في الطابق الأول.",
+    "For enquiries: reception is on the first floor."
+   ]
+  ],
+  "questions": [
+   [
+    "Where was the bag found?",
+    [
+     "In front of the police station",
+     "In front of the reception desk",
+     "Outside the women's prayer room",
+     "Outside the men's prayer room"
+    ],
+    "Outside the men's prayer room",
+    [
+     1
+    ]
+   ],
+   [
+    "What was inside?",
+    [
+     "A card and a phone",
+     "A passport and a key",
+     "A passport and a card",
+     "A phone and a wallet"
+    ],
+    "A passport and a card",
+    [
+     2
+    ]
+   ],
+   [
+    "When does the bag go to the police?",
+    [
+     "After 15 days",
+     "After 10 days",
+     "After 20 days",
+     "After 30 days"
+    ],
+    "After 30 days",
+    [
+     6
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r2-16",
+  "level": 2,
+  "stage": 2,
+  "title": "Service centre queue sign",
+  "lines": [
+   [
+    "كيف تدفع الرسوم؟",
+    "How do you pay the fees?"
+   ],
+   [
+    "خذ رقمًا من الْجِهَاز أمام المدخل.",
+    "Take a number from the machine in front of the entrance."
+   ],
+   [
+    "ثم انْتَظِرْ هنا حتى يَظْهَر رقمك.",
+    "Then wait here until your number appears."
+   ],
+   [
+    "ممنوع الدخول قبل ذلك، لأن الموظف يَخْدِم شَخْصًا آخر.",
+    "Do not go in before then, because the employee is serving someone else."
+   ],
+   [
+    "الدفع نقدًا أو بالبطاقة عند الشُّبَّاك.",
+    "Payment in cash or by card at the counter."
+   ],
+   [
+    "لكن الدفع بالبطاقة فقط بعد الساعة ٣ مساءً.",
+    "But after 3 p.m. it is card payment only."
+   ],
+   [
+    "الاستقبال في الطابق الأول، والمصعد خلف المدخل.",
+    "Reception is on the first floor, and the lift is behind the entrance."
+   ],
+   [
+    "الاستقبال مغلق يوم الجمعة.",
+    "Reception is closed on Friday."
+   ],
+   [
+    "ساعات العمل من الأحد إلى الخميس، من ٨ صباحًا إلى ٤ مساءً.",
+    "Opening hours: Sunday to Thursday, 8 a.m. to 4 p.m."
+   ]
+  ],
+  "questions": [
+   [
+    "Where is the ticket machine?",
+    [
+     "In front of the entrance",
+     "Opposite the front desk",
+     "Behind the main entrance",
+     "Next to the main counter"
+    ],
+    "In front of the entrance",
+    [
+     1
+    ]
+   ],
+   [
+    "When does the cash option end?",
+    [
+     "4 pm",
+     "1 pm",
+     "3 pm",
+     "2 pm"
+    ],
+    "3 pm",
+    [
+     5
+    ]
+   ],
+   [
+    "Which day is reception closed?",
+    [
+     "Sunday",
+     "Friday",
+     "Tuesday",
+     "Monday"
+    ],
+    "Friday",
+    [
+     7
+    ]
+   ]
+  ]
+ }
+]

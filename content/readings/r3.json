@@ -1,0 +1,2043 @@
+[
+ {
+  "id": "r3-01",
+  "level": 3,
+  "stage": 3,
+  "title": "News: a new bus line",
+  "lines": [
+   [
+    "أعلنت وزارة المواصلات أمس أنها أطلقت خطًا جديدًا للحافلات بين المدينة والمطار.",
+    "The Ministry of Transport announced yesterday that it has launched a new bus line between the city and the airport."
+   ],
+   [
+    "وأوضحت الوزارة أن الخط سيبدأ العمل يوم الأحد القادم.",
+    "The ministry explained that the line will start operating next Sunday."
+   ],
+   [
+    "وأضافت أن الحافلات ستغادر كل نصف ساعة، من الساعة السادسة صباحًا حتى منتصف الليل.",
+    "It added that the buses will leave every half hour, from six in the morning until midnight."
+   ],
+   [
+    "وقال مدير المواصلات إن الخط الجديد سيساعد آلاف الركاب كل يوم.",
+    "The transport director said the new line will help thousands of passengers every day."
+   ],
+   [
+    "وأشار إلى أن الرحلة بين المدينة والمطار ستستغرق أربعين دقيقة تقريبًا.",
+    "He pointed out that the trip between the city and the airport will take about forty minutes."
+   ],
+   [
+    "وأضاف أن سعر التذكرة سيكون خمسة دراهم فقط.",
+    "He added that the ticket price will be only five dirhams."
+   ],
+   [
+    "وأكد أن بعض المقاعد مخصصة لكبار السن والنساء.",
+    "He stressed that some seats are reserved for the elderly and women."
+   ],
+   [
+    "وستتوقف الحافلات عند المطار والجامعة والمستشفى وعدة محطات أخرى.",
+    "The buses will stop at the airport, the university, the hospital and several other stations."
+   ],
+   [
+    "وقال إن الوزارة ستفتح خطوطًا جديدة في المناطق الأخرى خلال العام القادم.",
+    "He said the ministry will open new lines in other areas during the coming year."
+   ],
+   [
+    "ودعا المواطنين والمقيمين إلى استخدام الحافلات، لأن ذلك يقلل الازدحام في الشوارع.",
+    "He called on citizens and residents to use the buses, because that reduces congestion on the streets."
+   ]
+  ],
+  "questions": [
+   [
+    "When will the first buses run?",
+    [
+     "Next Sunday",
+     "Next Tuesday",
+     "Next Friday",
+     "Next Monday"
+    ],
+    "Next Sunday",
+    [
+     1
+    ]
+   ],
+   [
+    "How often will buses leave?",
+    [
+     "Every 40 minutes",
+     "Every 30 minutes",
+     "Every 15 minutes",
+     "Every 20 minutes"
+    ],
+    "Every 30 minutes",
+    [
+     2
+    ]
+   ],
+   [
+    "How long will the trip take?",
+    [
+     "About 20 minutes",
+     "About 40 minutes",
+     "About 50 minutes",
+     "About 30 minutes"
+    ],
+    "About 40 minutes",
+    [
+     4
+    ]
+   ],
+   [
+    "Which two stops does the notice name?",
+    [
+     "University and market",
+     "University and hospital",
+     "Market and town hall",
+     "Hospital and library"
+    ],
+    "University and hospital",
+    [
+     7
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r3-02",
+  "level": 3,
+  "stage": 3,
+  "title": "News: a ministry receives a delegation",
+  "lines": [
+   [
+    "استقبل مسؤول في الوزارة أمس وفدًا من شركة كبيرة في دبي.",
+    "An official at the ministry received a delegation from a large Dubai company yesterday."
+   ],
+   [
+    "وبحث المسؤول ورئيس الشركة فرص العمل في مشاريع جديدة في المنطقة.",
+    "The official and the company's head discussed job opportunities in new projects in the region."
+   ],
+   [
+    "وأكد المسؤول أن الحكومة تدعم الشركات المحلية.",
+    "The official stressed that the government supports local companies."
+   ],
+   [
+    "وأشار إلى أن الوزارة أطلقت مبادرة جديدة لمساعدة الشباب على فتح مشاريعهم.",
+    "He pointed out that the ministry has launched a new initiative to help young people open their own businesses."
+   ],
+   [
+    "وقال إن الاقتصاد شهد زيادة كبيرة في عدد الشركات خلال العام الماضي.",
+    "He said the economy saw a big increase in the number of companies during the past year."
+   ],
+   [
+    "وأضاف أن عدد المواطنين الذين يعملون في الشركات الخاصة ارتفع أيضًا.",
+    "He added that the number of citizens working in private companies had also risen."
+   ],
+   [
+    "وقال رئيس الشركة إنه سعيد بهذه الزيارة، وإن شركته تعمل في الإمارات منذ عشر سنوات.",
+    "The company head said he was happy with this visit, and that his company has worked in the Emirates for ten years."
+   ],
+   [
+    "وأوضح أن شركته تريد فتح فرع جديد في العاصمة وتوظيف مئة موظف.",
+    "He explained that his company wants to open a new branch in the capital and hire a hundred employees."
+   ],
+   [
+    "وفي نهاية الزيارة تم توقيع اتفاقية جديدة.",
+    "At the end of the visit a new agreement was signed."
+   ]
+  ],
+  "questions": [
+   [
+    "Which city is the company from?",
+    [
+     "Cairo",
+     "Dubai",
+     "Doha",
+     "Ajman"
+    ],
+    "Dubai",
+    [
+     0
+    ]
+   ],
+   [
+    "Who is the new scheme for?",
+    [
+     "New graduates",
+     "Office workers",
+     "Young people",
+     "Local traders"
+    ],
+    "Young people",
+    [
+     3
+    ]
+   ],
+   [
+    "How long has the company worked in the Emirates?",
+    [
+     "Nine years",
+     "Ten years",
+     "Two years",
+     "Five years"
+    ],
+    "Ten years",
+    [
+     6
+    ]
+   ],
+   [
+    "How many staff does the company want to hire?",
+    [
+     "150",
+     "120",
+     "200",
+     "100"
+    ],
+    "100",
+    [
+     7
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r3-03",
+  "level": 3,
+  "stage": 3,
+  "title": "Weather: a hot spell",
+  "lines": [
+   [
+    "توقعت الأرصاد الجوية أن يكون الطقس مشمسًا وحارًا في معظم مناطق الدولة يومي الجمعة والسبت.",
+    "The weather service forecast sunny and hot weather in most regions of the country on Friday and Saturday."
+   ],
+   [
+    "وسترتفع درجة الحرارة إلى ٤٥ درجة مئوية في المناطق الداخلية.",
+    "The temperature will rise to 45 degrees Celsius in the inland areas."
+   ],
+   [
+    "وستصل إلى ٣٨ درجة على الشواطئ، مع رطوبة عالية في الليل.",
+    "On the beaches it will reach 38 degrees, with high humidity at night."
+   ],
+   [
+    "وفي الصباح ستكون الرياح خفيفة.",
+    "In the morning the winds will be light."
+   ],
+   [
+    "وسيكون البحر هادئًا وسيكون مدى الرؤية جيدًا.",
+    "The sea will be calm and visibility good."
+   ],
+   [
+    "وقالت الأرصاد إن الغبار قد يرتفع في بعض المناطق بعد الظهر.",
+    "The weather service said dust may rise in some areas in the afternoon."
+   ],
+   [
+    "ودعت المواطنين والمقيمين إلى شرب الماء كثيرًا وتجنب الخروج وقت الظهر.",
+    "It urged citizens and residents to drink plenty of water and avoid going out at midday."
+   ],
+   [
+    "وطالبت الأسر بعدم ترك الأطفال في السيارات.",
+    "It asked families not to leave children in cars."
+   ],
+   [
+    "وأضافت أن درجة الحرارة ستنخفض قليلًا يوم الأحد، وأن الطقس سيكون حارًا في الأسبوع القادم.",
+    "It added that the temperature will drop a little on Sunday, and that the weather will be hot next week."
+   ]
+  ],
+  "questions": [
+   [
+    "How hot will it get inland?",
+    [
+     "35 degrees",
+     "38 degrees",
+     "40 degrees",
+     "45 degrees"
+    ],
+    "45 degrees",
+    [
+     1
+    ]
+   ],
+   [
+    "When does the forecast mention high humidity?",
+    [
+     "At dawn",
+     "At noon",
+     "At night",
+     "At dusk"
+    ],
+    "At night",
+    [
+     2
+    ]
+   ],
+   [
+    "When might dust rise?",
+    [
+     "Around midnight",
+     "In the morning",
+     "In the afternoon",
+     "In the evening"
+    ],
+    "In the afternoon",
+    [
+     5
+    ]
+   ],
+   [
+    "When will it get a little cooler?",
+    [
+     "Tuesday",
+     "Monday",
+     "Sunday",
+     "Friday"
+    ],
+    "Sunday",
+    [
+     8
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r3-04",
+  "level": 3,
+  "stage": 3,
+  "title": "Notice: a road closure",
+  "lines": [
+   [
+    "تعلن بلدية المدينة عن إغلاق شارع الخليج بالكامل.",
+    "The city municipality announces the full closure of Al Khaleej Street."
+   ],
+   [
+    "وذلك بسبب أعمال الصيانة من يوم الخميس حتى يوم الأحد.",
+    "This is because of maintenance work from Thursday until Sunday."
+   ],
+   [
+    "وسيستمر العمل ليلًا ونهارًا.",
+    "The work will continue day and night."
+   ],
+   [
+    "وقد خُصِّص طريق بديل من خلال الدوار الأول والجسر الجديد.",
+    "An alternative route has been set aside through the first roundabout and the new bridge."
+   ],
+   [
+    "وتم وضع إشارات التحويلة على الطرق القريبة.",
+    "Diversion signs have been placed on the nearby roads."
+   ],
+   [
+    "وتتوقع شرطة المرور ازدحامًا في الشوارع القريبة في الصباح وبعد الظهر.",
+    "The traffic police expect congestion on the nearby streets in the morning and afternoon."
+   ],
+   [
+    "ويجب على السائقين أن يقودوا ببطء وأن ينتبهوا إلى الإشارات قرب مكان العمل.",
+    "Drivers must drive slowly and pay attention to the signs near the work site."
+   ],
+   [
+    "ويمكن للجميع أن يركبوا الحافلات والمترو خلال هذه الأيام.",
+    "Everyone can take the buses and the metro during these days."
+   ],
+   [
+    "وسيتم فتح الشارع صباح يوم الاثنين إن شاء الله.",
+    "The street will be opened on Monday morning, God willing."
+   ],
+   [
+    "وتتمنى لكم البلدية رحلة آمنة.",
+    "The municipality wishes you a safe journey."
+   ]
+  ],
+  "questions": [
+   [
+    "Which street will close?",
+    [
+     "Al Khaleej Street",
+     "Al Nahda Street",
+     "Al Shams Street",
+     "Al Salam Street"
+    ],
+    "Al Khaleej Street",
+    [
+     0
+    ]
+   ],
+   [
+    "When does the work start?",
+    [
+     "On Thursday",
+     "On Saturday",
+     "On Wednesday",
+     "On Tuesday"
+    ],
+    "On Thursday",
+    [
+     1
+    ]
+   ],
+   [
+    "Which route should drivers take?",
+    [
+     "Via the bus station",
+     "Via the main square",
+     "Via the new bridge",
+     "Via the old bridge"
+    ],
+    "Via the new bridge",
+    [
+     3
+    ]
+   ],
+   [
+    "When should the street reopen?",
+    [
+     "Monday evening",
+     "Friday morning",
+     "Monday morning",
+     "Sunday morning"
+    ],
+    "Monday morning",
+    [
+     8
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r3-05",
+  "level": 3,
+  "stage": 3,
+  "title": "Weather: fog warning",
+  "lines": [
+   [
+    "حذرت الأرصاد الجوية من تشكل الضباب صباح الغد في عدة مناطق.",
+    "The weather service warned of fog forming tomorrow morning in several areas."
+   ],
+   [
+    "وقالت إن مدى الرؤية سينخفض إلى أقل من خمسمئة متر على بعض الطرق.",
+    "It said visibility will drop to less than five hundred metres on some roads."
+   ],
+   [
+    "وسيستمر الضباب حتى الساعة التاسعة صباحًا تقريبًا.",
+    "The fog will last until about nine in the morning."
+   ],
+   [
+    "ودعت شرطة المرور السائقين إلى القيادة بسرعة أقل وترك مسافة بين السيارات.",
+    "The traffic police urged drivers to drive at a lower speed and leave a gap between cars."
+   ],
+   [
+    "وأكدت أن على كل راكب أن يستخدم حزام الأمان.",
+    "They stressed that every passenger must use a seat belt."
+   ],
+   [
+    "وطالبت السائقين بعدم التوقف على الطريق أثناء الضباب.",
+    "They asked drivers not to stop on the road during the fog."
+   ],
+   [
+    "وقالت الشرطة إنها ستنشر دوريات على الطرق، وإنها ستتابع الحالة طوال الصباح.",
+    "The police said they will deploy patrols on the roads and follow the situation throughout the morning."
+   ],
+   [
+    "وستعلن عن أي إغلاق للطرق.",
+    "They will announce any road closures."
+   ],
+   [
+    "وأضافت الأرصاد أن الطقس سيكون مشمسًا بعد الظهر، وأن البحر سيكون هادئًا.",
+    "The weather service added that the weather will be sunny in the afternoon and the sea calm."
+   ]
+  ],
+  "questions": [
+   [
+    "What distance does the warning give for poor visibility?",
+    [
+     "Below 600 metres",
+     "Below 500 metres",
+     "Below 800 metres",
+     "Below 300 metres"
+    ],
+    "Below 500 metres",
+    [
+     1
+    ]
+   ],
+   [
+    "When should the fog lift?",
+    [
+     "Around 7 am",
+     "Around 8 am",
+     "Around 6 am",
+     "Around 9 am"
+    ],
+    "Around 9 am",
+    [
+     2
+    ]
+   ],
+   [
+    "How long will police watch the roads?",
+    [
+     "All evening",
+     "All afternoon",
+     "All day long",
+     "All morning"
+    ],
+    "All morning",
+    [
+     6
+    ]
+   ],
+   [
+    "What is the afternoon forecast?",
+    [
+     "Thin cloud",
+     "High winds",
+     "Sunshine",
+     "Light rain"
+    ],
+    "Sunshine",
+    [
+     8
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r3-06",
+  "level": 3,
+  "stage": 3,
+  "title": "News: a beach clean-up campaign",
+  "lines": [
+   [
+    "أطلقت بلدية المدينة مبادرة لتنظيف الشواطئ يوم الجمعة.",
+    "The city municipality launched an initiative to clean the beaches on Friday."
+   ],
+   [
+    "وشارك في المبادرة نحو ثلاثمئة طالب وموظف من المدارس والشركات.",
+    "About three hundred students and employees from schools and companies took part in the initiative."
+   ],
+   [
+    "وجمع الذين شاركوا كثيرًا من النفايات على طول الشاطئ.",
+    "Those who took part collected a lot of waste along the beach."
+   ],
+   [
+    "وقال مدير المبادرة إن التلوث يضر بالحياة البحرية.",
+    "The initiative's manager said that pollution harms marine life."
+   ],
+   [
+    "وأضاف أن المبادرة ستستمر كل يوم جمعة حتى نهاية الشهر.",
+    "He added that the initiative will continue every Friday until the end of the month."
+   ],
+   [
+    "وأشار إلى أن الشباب يشاركون بسعادة كبيرة، وأن العائلات جاءت مع أطفالها.",
+    "He pointed out that the young people are taking part with great happiness, and that families came with their children."
+   ],
+   [
+    "وأوضح أن الشاطئ سيبقى مفتوحًا لجميع الناس، لكن يجب ألا يترك أحد أي شيء على الشاطئ.",
+    "He explained that the beach will stay open to everyone, but that nobody must leave anything on the beach."
+   ],
+   [
+    "ودعا العائلات والمدارس إلى المشاركة في الأسابيع القادمة.",
+    "He invited families and schools to take part in the coming weeks."
+   ],
+   [
+    "وقال إن المبادرة ستقدم هدايا لجميع الأطفال.",
+    "He said the initiative will give gifts to all the children."
+   ]
+  ],
+  "questions": [
+   [
+    "How many students and staff joined in?",
+    [
+     "About 400",
+     "About 300",
+     "About 500",
+     "About 200"
+    ],
+    "About 300",
+    [
+     1
+    ]
+   ],
+   [
+    "How often will the clean-up take place?",
+    [
+     "Every Friday",
+     "Every Sunday",
+     "Every Tuesday",
+     "Every Monday"
+    ],
+    "Every Friday",
+    [
+     4
+    ]
+   ],
+   [
+    "When will the scheme end?",
+    [
+     "At the end of the year",
+     "At the end of the month",
+     "At the end of the week",
+     "At the end of the term"
+    ],
+    "At the end of the month",
+    [
+     4
+    ]
+   ],
+   [
+    "Who will get gifts?",
+    [
+     "The teachers",
+     "The workers",
+     "The children",
+     "The parents"
+    ],
+    "The children",
+    [
+     8
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r3-07",
+  "level": 3,
+  "stage": 3,
+  "title": "Announcement: a family festival",
+  "lines": [
+   [
+    "تنظم بلدية المدينة مهرجان العائلة يوم الجمعة القادم في الحديقة.",
+    "The city municipality is organising a family festival next Friday in the park."
+   ],
+   [
+    "يبدأ المهرجان في الساعة الرابعة مساء ويستمر حتى العاشرة.",
+    "The festival starts at four in the evening and runs until ten."
+   ],
+   [
+    "ويقدم ألعابًا للأطفال وعروضًا للشباب وفعاليات للأسرة كلها.",
+    "It offers games for children, shows for young people and activities for the whole family."
+   ],
+   [
+    "وتشارك فيه أسر من أحياء المدينة، وتقدم أطباقًا من المطبخ الإماراتي.",
+    "Families from the city's neighbourhoods take part, and serve dishes from Emirati cuisine."
+   ],
+   [
+    "وسيكون هناك طعام وعصائر وقهوة للجميع.",
+    "There will be food, juices and coffee for everyone."
+   ],
+   [
+    "الدخول مجانًا لجميع الأسر والأصدقاء.",
+    "Entry is free for all families and friends."
+   ],
+   [
+    "وستكون هناك مواقف للسيارات قرب البوابة، وحافلة تصل إلى المهرجان من المترو.",
+    "There will be parking near the gate, and a bus to the festival from the metro."
+   ],
+   [
+    "ويُرجى عدم التدخين داخل الحديقة.",
+    "Please do not smoke inside the park."
+   ],
+   [
+    "وتدعو البلدية جميع السكان إلى زيارة المهرجان مع أسرهم وأصدقائهم.",
+    "The municipality invites all residents to visit the festival with their families and friends."
+   ],
+   [
+    "ونتمنى لكم وقتًا جميلًا وسعيدًا.",
+    "We wish you a lovely and happy time."
+   ]
+  ],
+  "questions": [
+   [
+    "When is the festival?",
+    [
+     "Next Friday",
+     "Next Tuesday",
+     "Next Sunday",
+     "Next Monday"
+    ],
+    "Next Friday",
+    [
+     0
+    ]
+   ],
+   [
+    "How long will it last?",
+    [
+     "Four hours",
+     "Six hours",
+     "Nine hours",
+     "Five hours"
+    ],
+    "Six hours",
+    [
+     1
+    ]
+   ],
+   [
+    "Who will serve local dishes?",
+    [
+     "School pupils",
+     "Local traders",
+     "Park workers",
+     "Local families"
+    ],
+    "Local families",
+    [
+     3
+    ]
+   ],
+   [
+    "Where does the bus come from?",
+    [
+     "The airport",
+     "The market",
+     "The school",
+     "The metro"
+    ],
+    "The metro",
+    [
+     6
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r3-08",
+  "level": 3,
+  "stage": 3,
+  "title": "Mosque notice: Friday prayer",
+  "lines": [
+   [
+    "تعلن إدارة مسجد النهضة عن تغيير موعد صلاة الجمعة من الأسبوع القادم.",
+    "The management of Al Nahda Mosque announces a change to the Friday prayer time from next week."
+   ],
+   [
+    "سيكون الأذان الأول في الساعة الثانية عشرة ظهرًا.",
+    "The first call to prayer will be at twelve noon."
+   ],
+   [
+    "وستُقام الخطبة بعده بعشر دقائق.",
+    "The sermon will be held ten minutes after it."
+   ],
+   [
+    "وتُقام صلاة الجمعة بعدها مباشرة.",
+    "The Friday prayer is held directly after it."
+   ],
+   [
+    "ويُرجى من المصلين أن يأتوا قبل الموعد بنصف ساعة.",
+    "Worshippers are kindly asked to arrive half an hour before the time."
+   ],
+   [
+    "وسيفتح المسجد أبوابه قبل الأذان بساعة.",
+    "The mosque will open its doors an hour before the call to prayer."
+   ],
+   [
+    "ويمكن للمصلين الوضوء في الطابق الأرضي.",
+    "Worshippers can do ablution on the ground floor."
+   ],
+   [
+    "كما يوجد مصلى للنساء في الطابق الأول.",
+    "There is also a prayer room for women on the first floor."
+   ],
+   [
+    "ويوجد موقف للسيارات خلف المسجد.",
+    "There is a car park behind the mosque."
+   ],
+   [
+    "ويُمنع ترك السيارات أمام المداخل.",
+    "Leaving cars in front of the entrances is forbidden."
+   ],
+   [
+    "وستكون الخطبة بالعربية، وسيكون هناك ملخص بالإنجليزية.",
+    "The sermon will be in Arabic, and there will be a summary in English."
+   ],
+   [
+    "ونشكركم على تعاونكم.",
+    "We thank you for your cooperation."
+   ]
+  ],
+  "questions": [
+   [
+    "When is the first call to prayer?",
+    [
+     "At 2 pm",
+     "Midday",
+     "At 1 pm",
+     "At dawn"
+    ],
+    "Midday",
+    [
+     1
+    ]
+   ],
+   [
+    "How long after the call is the sermon?",
+    [
+     "10 minutes",
+     "30 minutes",
+     "20 minutes",
+     "15 minutes"
+    ],
+    "10 minutes",
+    [
+     2
+    ]
+   ],
+   [
+    "Where can people wash before prayer?",
+    [
+     "On the second floor",
+     "On the ground floor",
+     "On the third floor",
+     "On the first floor"
+    ],
+    "On the ground floor",
+    [
+     6
+    ]
+   ],
+   [
+    "Where is the car park?",
+    [
+     "Across the road",
+     "Behind the mosque",
+     "Beside the mosque",
+     "Near the main gate"
+    ],
+    "Behind the mosque",
+    [
+     8
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r3-09",
+  "level": 3,
+  "stage": 3,
+  "title": "Mosque notice: Ramadan prayers",
+  "lines": [
+   [
+    "تعلن إدارة المسجد عن مواعيد الصلاة خلال شهر رمضان المبارك.",
+    "The mosque management announces the prayer times during the blessed month of Ramadan."
+   ],
+   [
+    "تُقام صلاة التراويح بعد صلاة العشاء مباشرة.",
+    "Tarawih prayer is held directly after the isha prayer."
+   ],
+   [
+    "وسيؤم المصلين إمام المسجد في ثماني ركعات.",
+    "The mosque's imam will lead the worshippers in eight rakʿas."
+   ],
+   [
+    "ويفتح المسجد أبوابه لوجبات الإفطار للصائمين قبل أذان المغرب.",
+    "The mosque opens its doors for iftar meals for those fasting before the maghrib call to prayer."
+   ],
+   [
+    "وسيكون الإمساك قبل أذان الفجر بعشر دقائق.",
+    "Imsak will be ten minutes before the dawn call to prayer."
+   ],
+   [
+    "وستكون أبواب المسجد مفتوحة قبل الفجر لمن يريد الصلاة.",
+    "The mosque doors will be open before dawn for those who want to pray."
+   ],
+   [
+    "ويمكن دفع زكاة الفطر عبر الجهات المعتمدة قبل صلاة العيد.",
+    "Zakat al-Fitr can be paid through authorised bodies before the Eid prayer."
+   ],
+   [
+    "ويُرجى من الجميع عدم التدخين داخل المسجد.",
+    "Everyone is kindly asked not to smoke inside the mosque."
+   ],
+   [
+    "وسيكون المسجد مفتوحًا للنساء والرجال والأطفال طوال الشهر.",
+    "The mosque will be open to women, men and children throughout the month."
+   ],
+   [
+    "ونرجو أن يكون هذا الشهر شهر خير لكم ولأسركم.",
+    "We hope this month will be a month of goodness for you and your families."
+   ],
+   [
+    "رمضان كريم وكل عام وأنتم بخير.",
+    "Ramadan Kareem, and may you be well every year."
+   ]
+  ],
+  "questions": [
+   [
+    "When can people come in to pray early in the day?",
+    [
+     "Before dawn",
+     "After dawn",
+     "Before noon",
+     "After noon"
+    ],
+    "Before dawn",
+    [
+     5
+    ]
+   ],
+   [
+    "How many rak'as will the imam lead?",
+    [
+     "7",
+     "9",
+     "6",
+     "8"
+    ],
+    "8",
+    [
+     2
+    ]
+   ],
+   [
+    "When do the doors open for iftar?",
+    [
+     "Before the isha call",
+     "After the isha call",
+     "Before the maghrib call",
+     "After the maghrib call"
+    ],
+    "Before the maghrib call",
+    [
+     3
+    ]
+   ],
+   [
+    "How long before the dawn call is imsak?",
+    [
+     "30 minutes",
+     "15 minutes",
+     "20 minutes",
+     "10 minutes"
+    ],
+    "10 minutes",
+    [
+     4
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r3-10",
+  "level": 3,
+  "stage": 3,
+  "title": "News: Eid holiday announced",
+  "lines": [
+   [
+    "أعلنت وزارة العمل أن عطلة عيد الفطر ستبدأ يوم الأحد القادم.",
+    "The Ministry of Labour announced that the Eid al-Fitr holiday will begin next Sunday."
+   ],
+   [
+    "وتشمل العطلة القطاعين العام والخاص.",
+    "The holiday covers both the public and private sectors."
+   ],
+   [
+    "وتستمر العطلة أربعة أيام، ويعود الموظفون إلى العمل يوم الخميس.",
+    "The holiday lasts four days, and employees return to work on Thursday."
+   ],
+   [
+    "وقالت إن المدارس والجامعات ستكون مغلقة خلال هذه الأيام.",
+    "It said schools and universities will be closed during these days."
+   ],
+   [
+    "وأشارت الوزارة إلى أن المستشفيات والصيدليات ستبقى مفتوحة خلال العطلة.",
+    "The ministry pointed out that hospitals and pharmacies will stay open during the holiday."
+   ],
+   [
+    "وستُقام صلاة العيد في المساجد بعد الشروق بنحو عشرين دقيقة.",
+    "The Eid prayer will be held in the mosques about twenty minutes after sunrise."
+   ],
+   [
+    "ودعت الوزارة المواطنين والمقيمين إلى زيارة أسرهم وأصدقائهم.",
+    "The ministry invited citizens and residents to visit their families and friends."
+   ],
+   [
+    "وقالت إن الأسواق والمتاجر ستعمل في ساعات خاصة خلال أيام العيد.",
+    "It said the markets and shops will work special hours during the days of Eid."
+   ],
+   [
+    "ودعت الشركات إلى إعطاء الموظفين رواتبهم قبل العيد.",
+    "It called on companies to give employees their salaries before Eid."
+   ],
+   [
+    "وهنأت الوزارة الجميع بحلول العيد.",
+    "The ministry congratulated everyone on the arrival of Eid."
+   ]
+  ],
+  "questions": [
+   [
+    "When does the holiday start?",
+    [
+     "Next Monday",
+     "Next Friday",
+     "Next Sunday",
+     "Next Tuesday"
+    ],
+    "Next Sunday",
+    [
+     0
+    ]
+   ],
+   [
+    "How long is the break?",
+    [
+     "Three days",
+     "Five days",
+     "Seven days",
+     "Four days"
+    ],
+    "Four days",
+    [
+     2
+    ]
+   ],
+   [
+    "Which places will stay open?",
+    [
+     "Schools and universities",
+     "Banks and post offices",
+     "Hospitals and pharmacies",
+     "Libraries and museums"
+    ],
+    "Hospitals and pharmacies",
+    [
+     4
+    ]
+   ],
+   [
+    "When is Eid prayer?",
+    [
+     "30 minutes after sunrise",
+     "20 minutes after sunrise",
+     "10 minutes after sunrise",
+     "40 minutes after sunrise"
+    ],
+    "20 minutes after sunrise",
+    [
+     5
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r3-11",
+  "level": 3,
+  "stage": 3,
+  "title": "Notice: a funeral prayer",
+  "lines": [
+   [
+    "تُوُفِّي أحد أبناء الحي صباح اليوم رحمه الله.",
+    "One of the sons of the neighbourhood passed away this morning, may God have mercy on him."
+   ],
+   [
+    "وهو أب لثلاثة أبناء وابنتين.",
+    "He was the father of three sons and two daughters."
+   ],
+   [
+    "وكان الجميع يحبه لأنه كان رجلًا طيبًا وكريمًا.",
+    "Everyone loved him because he was a kind and generous man."
+   ],
+   [
+    "وستُقام صلاة الجنازة بعد صلاة الظهر في جامع النهضة.",
+    "The funeral prayer will be held after the noon prayer at Al Nahda Mosque."
+   ],
+   [
+    "ثم يُدفن في المقبرة القريبة من الحي.",
+    "He will then be buried in the cemetery near the neighbourhood."
+   ],
+   [
+    "ويستقبل أهله العزاء لمدة ثلاثة أيام.",
+    "His family will receive condolences for three days."
+   ],
+   [
+    "وسيكون عزاء الرجال في مجلس الحي، وعزاء النساء في المنزل.",
+    "Condolences for men will be at the neighbourhood majlis, and for women at the house."
+   ],
+   [
+    "وسيبدأ العزاء بعد صلاة العصر ويستمر حتى صلاة العشاء.",
+    "Condolences will start after the afternoon prayer and continue until the isha prayer."
+   ],
+   [
+    "وكان قد تقاعد قبل سنتين، وكان يصلي في المسجد كل يوم.",
+    "He had retired two years ago, and he used to pray at the mosque every day."
+   ],
+   [
+    "وتدعو إدارة المسجد الجميع إلى الدعاء له.",
+    "The mosque management invites everyone to pray for him."
+   ],
+   [
+    "وأحسن الله عزاءكم.",
+    "May God give you the best of consolation."
+   ]
+  ],
+  "questions": [
+   [
+    "How many sons did the man have?",
+    [
+     "3",
+     "2",
+     "5",
+     "4"
+    ],
+    "3",
+    [
+     1
+    ]
+   ],
+   [
+    "When is the funeral prayer?",
+    [
+     "After evening prayer",
+     "After noon prayer",
+     "After dawn prayer",
+     "After isha prayer"
+    ],
+    "After noon prayer",
+    [
+     3
+    ]
+   ],
+   [
+    "Where will men offer condolences?",
+    [
+     "At the local mosque",
+     "At the local majlis",
+     "At the family home",
+     "At the community hall"
+    ],
+    "At the local majlis",
+    [
+     6
+    ]
+   ],
+   [
+    "How long ago did the man retire?",
+    [
+     "Two years ago",
+     "Three years ago",
+     "One year ago",
+     "Four years ago"
+    ],
+    "Two years ago",
+    [
+     8
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r3-12",
+  "level": 3,
+  "stage": 3,
+  "title": "Weather: heavy rain expected",
+  "lines": [
+   [
+    "توقعت الأرصاد الجوية أمطارًا غزيرة على عدة مناطق يوم الثلاثاء.",
+    "The weather service forecast heavy rain over several areas on Tuesday."
+   ],
+   [
+    "وقالت إنه سيكون هناك رعد وبرق ورياح شديدة.",
+    "It said there will be thunder, lightning and strong winds."
+   ],
+   [
+    "وحذرت من تشكل السيول في الوديان وعلى الطرق القريبة منها.",
+    "It warned of flash floods forming in the valleys and on the roads near them."
+   ],
+   [
+    "كما سيرتفع الموج في البحر، وسيكون مدى الرؤية منخفضًا.",
+    "Waves at sea will also rise, and visibility will be low."
+   ],
+   [
+    "ودعا الدفاع المدني السكان إلى عدم الخروج من منازلهم إلا إذا كان ذلك ضروريًا.",
+    "Civil defence urged residents not to leave their homes unless it is necessary."
+   ],
+   [
+    "وأعلنت وزارة التعليم أن الدراسة ستكون عن بعد يوم الثلاثاء.",
+    "The Ministry of Education announced that classes will be remote on Tuesday."
+   ],
+   [
+    "وقالت شرطة المرور إن بعض الطرق والأنفاق قد تُغلَق خلال الأمطار.",
+    "The traffic police said that some roads and tunnels may be closed during the rain."
+   ],
+   [
+    "ودعت السائقين إلى القيادة ببطء وترك مسافة بين السيارات.",
+    "They urged drivers to drive slowly and leave a gap between cars."
+   ],
+   [
+    "ويُرجى متابعة أخبار الطقس طوال اليوم.",
+    "Please follow the weather news throughout the day."
+   ]
+  ],
+  "questions": [
+   [
+    "When is the rain due?",
+    [
+     "On Tuesday",
+     "On Thursday",
+     "On Saturday",
+     "On Monday"
+    ],
+    "On Tuesday",
+    [
+     0
+    ]
+   ],
+   [
+    "Where might floods form?",
+    [
+     "On the hills",
+     "In the suburbs",
+     "In the valleys",
+     "On the coast"
+    ],
+    "In the valleys",
+    [
+     2
+    ]
+   ],
+   [
+    "What will happen to classes?",
+    [
+     "They will start late",
+     "They will go online",
+     "They will move rooms",
+     "They will end early"
+    ],
+    "They will go online",
+    [
+     5
+    ]
+   ],
+   [
+    "What might close along with some roads?",
+    [
+     "Bridges",
+     "Stations",
+     "Schools",
+     "Tunnels"
+    ],
+    "Tunnels",
+    [
+     6
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r3-13",
+  "level": 3,
+  "stage": 3,
+  "title": "Weather: rough seas",
+  "lines": [
+   [
+    "أصدرت الأرصاد الجوية تحذيرًا من ارتفاع الموج في الخليج.",
+    "The weather service issued a warning of rising waves in the Gulf."
+   ],
+   [
+    "وستكون الرياح شديدة، وقد تصل سرعتها إلى أربعين كيلومترًا في الساعة.",
+    "Winds will be strong, and their speed may reach forty kilometres per hour."
+   ],
+   [
+    "وسيكون الموج عاليًا بعد الظهر وفي المساء في بعض المناطق.",
+    "The waves will be high in the afternoon and evening in some areas."
+   ],
+   [
+    "ودعت الأرصاد الصيادين وأصحاب القوارب إلى عدم الخروج إلى البحر.",
+    "It urged fishermen and boat owners not to go out to sea."
+   ],
+   [
+    "ونصحت الزوار بعدم السباحة على الشواطئ.",
+    "It advised visitors not to swim on the beaches."
+   ],
+   [
+    "وقالت إن الغبار قد يرتفع وإن مدى الرؤية قد ينخفض في بعض المناطق.",
+    "It said dust may rise and visibility may drop in some areas."
+   ],
+   [
+    "وطلبت من الأسر أن تبقي أطفالها في المنزل.",
+    "It asked families to keep their children at home."
+   ],
+   [
+    "وقالت شرطة المرور إن بعض الطرق القريبة من البحر قد تُغلَق.",
+    "The traffic police said some roads near the sea may be closed."
+   ],
+   [
+    "ويُتوقع أن يتحسن الطقس يوم الأربعاء.",
+    "The weather is expected to improve on Wednesday."
+   ],
+   [
+    "وستنخفض سرعة الرياح مساء الثلاثاء.",
+    "Wind speed will fall on Tuesday evening."
+   ]
+  ],
+  "questions": [
+   [
+    "How fast might the wind blow?",
+    [
+     "40 km an hour",
+     "30 km an hour",
+     "60 km an hour",
+     "50 km an hour"
+    ],
+    "40 km an hour",
+    [
+     1
+    ]
+   ],
+   [
+    "When will the waves be high?",
+    [
+     "Morning and afternoon",
+     "Evening and midnight",
+     "Afternoon and evening",
+     "Midnight and morning"
+    ],
+    "Afternoon and evening",
+    [
+     2
+    ]
+   ],
+   [
+    "What else might rise along with the waves?",
+    [
+     "Mist",
+     "Haze",
+     "Dust",
+     "Heat"
+    ],
+    "Dust",
+    [
+     5
+    ]
+   ],
+   [
+    "When will the wind ease?",
+    [
+     "Tuesday evening",
+     "Tuesday morning",
+     "Monday morning",
+     "Monday evening"
+    ],
+    "Tuesday evening",
+    [
+     9
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r3-14",
+  "level": 3,
+  "stage": 3,
+  "title": "Notice: a planned power cut",
+  "lines": [
+   [
+    "تعلن شركة الكهرباء عن انقطاع التيار في حي النهضة يوم الأربعاء.",
+    "The electricity company announces a power cut in Al Nahda neighbourhood on Wednesday."
+   ],
+   [
+    "وذلك من الساعة التاسعة صباحًا حتى الثانية ظهرًا بسبب أعمال الصيانة.",
+    "This will be from nine in the morning until two in the afternoon because of maintenance work."
+   ],
+   [
+    "وسيكون ذلك في الشوارع القريبة من المسجد والمدرسة والسوق.",
+    "It will be on the streets near the mosque, the school and the market."
+   ],
+   [
+    "ويُرجى من السكان شحن هواتفهم قبل الموعد.",
+    "Residents are kindly asked to charge their phones before the time."
+   ],
+   [
+    "ويُرجى أيضًا إغلاق الأجهزة الكهربائية.",
+    "Please also turn off electrical appliances."
+   ],
+   [
+    "وتعمل فرق الطوارئ في المنطقة طوال الوقت.",
+    "Emergency teams will work in the area throughout."
+   ],
+   [
+    "وسيعود التيار إلى المنازل قبل صلاة العصر إن شاء الله.",
+    "Power will return to the homes before the afternoon prayer, God willing."
+   ],
+   [
+    "وتبقى أبواب المسجد مفتوحة للصلاة في وقتها كالمعتاد.",
+    "The mosque doors stay open for prayer on time as usual."
+   ],
+   [
+    "ولن تعمل المصاعد في المباني خلال هذه الساعات.",
+    "Lifts in buildings will not work during these hours."
+   ],
+   [
+    "وتعتذر الشركة عن أي إزعاج.",
+    "The company apologises for any inconvenience."
+   ]
+  ],
+  "questions": [
+   [
+    "Which area will lose power?",
+    [
+     "Al Salam",
+     "Al Jabal",
+     "Al Nahda",
+     "Al Shams"
+    ],
+    "Al Nahda",
+    [
+     0
+    ]
+   ],
+   [
+    "How long is the planned cut?",
+    [
+     "Nine hours",
+     "Five hours",
+     "Six hours",
+     "Four hours"
+    ],
+    "Five hours",
+    [
+     1
+    ]
+   ],
+   [
+    "Which two places are near the affected streets?",
+    [
+     "Park and station",
+     "School and park",
+     "School and market",
+     "Market and station"
+    ],
+    "School and market",
+    [
+     2
+    ]
+   ],
+   [
+    "What should people charge in advance?",
+    [
+     "Their laptops",
+     "Their tablets",
+     "Their phones",
+     "Their torches"
+    ],
+    "Their phones",
+    [
+     3
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r3-15",
+  "level": 3,
+  "stage": 3,
+  "title": "News: a hospital opens a new department",
+  "lines": [
+   [
+    "افتتح مستشفى المدينة أمس قسمًا جديدًا لمرضى السكري.",
+    "The city hospital opened a new department for diabetes patients yesterday."
+   ],
+   [
+    "ويضم القسم عيادات متخصصة ومختبرًا حديثًا.",
+    "The department includes specialised clinics and a modern laboratory."
+   ],
+   [
+    "وقال مدير المستشفى إن القسم سيستقبل المرضى من الساعة ٨ صباحًا.",
+    "The hospital director said the department will receive patients from 8 in the morning."
+   ],
+   [
+    "وأوضح أن الفحص الأول سيكون مجانًا لجميع المواطنين والمقيمين.",
+    "He explained that the first check-up will be free for all citizens and residents."
+   ],
+   [
+    "وأشار إلى أن الفحص المبكر يساعد في العلاج.",
+    "He pointed out that early testing helps with treatment."
+   ],
+   [
+    "وأضاف أن فيه أطباء وممرضين من عدة دول.",
+    "He added that it has doctors and nurses from several countries."
+   ],
+   [
+    "وقال إن الأطباء سيجيبون عن أسئلة المرضى وأسرهم.",
+    "He said the doctors will answer questions from patients and their families."
+   ],
+   [
+    "وسيقدم القسم أيضًا برامج لتعليم المرضى كيف يأكلون ويشربون وينامون جيدًا.",
+    "The department will also offer programmes to teach patients how to eat, drink and sleep well."
+   ],
+   [
+    "وقال إن القسم سيعمل من الاثنين إلى الجمعة، وإن الطوارئ في المستشفى تعمل في أي وقت.",
+    "He said the department will work from Monday to Friday, and that the hospital's emergency unit works at any time."
+   ],
+   [
+    "ودعا الجميع إلى إجراء فحص كل سنة.",
+    "He called on everyone to have a check-up every year."
+   ]
+  ],
+  "questions": [
+   [
+    "Who is the new department for?",
+    [
+     "People with arthritis",
+     "People with allergies",
+     "People with asthma",
+     "People with diabetes"
+    ],
+    "People with diabetes",
+    [
+     0
+    ]
+   ],
+   [
+    "When will it start seeing patients each day?",
+    [
+     "7 am",
+     "9 am",
+     "8 am",
+     "6 am"
+    ],
+    "8 am",
+    [
+     2
+    ]
+   ],
+   [
+    "Which check-up does the director say is free?",
+    [
+     "The last one",
+     "The first one",
+     "The yearly one",
+     "The second one"
+    ],
+    "The first one",
+    [
+     3
+    ]
+   ],
+   [
+    "When does the department open each week?",
+    [
+     "Tuesday",
+     "Sunday",
+     "Monday",
+     "Friday"
+    ],
+    "Monday",
+    [
+     8
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r3-16",
+  "level": 3,
+  "stage": 3,
+  "title": "Health notice: flu vaccine",
+  "lines": [
+   [
+    "تطلق وزارة الصحة حملة للقاح ضد الإنفلونزا الموسمية.",
+    "The Ministry of Health is launching a vaccine campaign against seasonal flu."
+   ],
+   [
+    "يتوفر اللقاح مجانًا في جميع المستشفيات والعيادات.",
+    "The vaccine is available free of charge in all hospitals and clinics."
+   ],
+   [
+    "وتبدأ يوم الاثنين وتستمر شهرًا كاملًا.",
+    "It starts on Monday and lasts a full month."
+   ],
+   [
+    "وأكدت الوزارة أن اللقاح آمن وفعال.",
+    "The ministry stressed that the vaccine is safe and effective."
+   ],
+   [
+    "وتدعو كبار السن والأطفال إلى أخذ اللقاح هذا الأسبوع.",
+    "It calls on the elderly and children to get the vaccine this week."
+   ],
+   [
+    "وأوضحت أن من أعراض الإنفلونزا السعال والصداع والحمى.",
+    "It explained that the symptoms of flu include cough, headache and fever."
+   ],
+   [
+    "وقالت إن المريض يجب أن يبقى في المنزل ويشرب الماء كثيرًا.",
+    "It said that a sick person should stay at home and drink plenty of water."
+   ],
+   [
+    "ويُرجى إحضار بطاقة الهوية عند الذهاب.",
+    "Please bring your ID card when you go."
+   ],
+   [
+    "ولا داعي لأخذ موعد.",
+    "There is no need to book an appointment."
+   ],
+   [
+    "ويمكن للأسرة كلها أن تأخذ اللقاح في اليوم نفسه.",
+    "The whole family can take the vaccine on the same day."
+   ],
+   [
+    "وستعمل العيادات من الساعة ٨ صباحًا حتى الساعة ٨ مساء.",
+    "The clinics will work from 8 in the morning until 8 in the evening."
+   ]
+  ],
+  "questions": [
+   [
+    "How long will the campaign run?",
+    [
+     "One month",
+     "Six weeks",
+     "Two weeks",
+     "Two months"
+    ],
+    "One month",
+    [
+     2
+    ]
+   ],
+   [
+    "Who does the ministry ask to come this week?",
+    [
+     "Children and their parents",
+     "Teachers and older people",
+     "Children and older people",
+     "Teachers and their families"
+    ],
+    "Children and older people",
+    [
+     4
+    ]
+   ],
+   [
+    "What should you take along?",
+    [
+     "Your work pass",
+     "Your passport",
+     "Your ID card",
+     "Your bus pass"
+    ],
+    "Your ID card",
+    [
+     7
+    ]
+   ],
+   [
+    "When do clinics close?",
+    [
+     "9 pm",
+     "6 pm",
+     "7 pm",
+     "8 pm"
+    ],
+    "8 pm",
+    [
+     10
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r3-17",
+  "level": 3,
+  "stage": 3,
+  "title": "Announcement: school registration",
+  "lines": [
+   [
+    "تعلن وزارة التعليم عن فتح باب التقديم للعام الدراسي الجديد.",
+    "The Ministry of Education announces the opening of applications for the new school year."
+   ],
+   [
+    "يبدأ التقديم يوم ١ مارس وينتهي يوم ١٥ مارس.",
+    "Applications start on 1 March and end on 15 March."
+   ],
+   [
+    "ويتم التقديم من خلال الموقع الإلكتروني للوزارة.",
+    "Applications are made through the ministry's website."
+   ],
+   [
+    "ويجب على ولي الأمر إرفاق المستندات التالية: جواز السفر وشهادة الميلاد وصورة شخصية.",
+    "The parent must attach the following documents: a passport, a birth certificate and a personal photo."
+   ],
+   [
+    "ويجب أن يكون عمر الطفل خمس سنوات على الأقل.",
+    "The child must be at least five years old."
+   ],
+   [
+    "ولن تُقبل الطلبات بعد ١٥ مارس.",
+    "Applications will not be accepted after 15 March."
+   ],
+   [
+    "كما تقدم الوزارة منحًا دراسية للطلاب المتفوقين.",
+    "The ministry also offers scholarships to outstanding students."
+   ],
+   [
+    "وتبدأ الدراسة في الأسبوع الأول من سبتمبر.",
+    "Classes start in the first week of September."
+   ],
+   [
+    "وإذا كانت لديكم أسئلة، فيُرجى زيارة أقرب مدرسة.",
+    "If you have questions, please visit the nearest school."
+   ],
+   [
+    "وسيصل إلى كل أسرة رد من الوزارة خلال أسبوعين.",
+    "Every family will receive a reply from the ministry within two weeks."
+   ]
+  ],
+  "questions": [
+   [
+    "When is the last day to apply?",
+    [
+     "10 March",
+     "15 March",
+     "18 March",
+     "12 March"
+    ],
+    "15 March",
+    [
+     1,
+     5
+    ]
+   ],
+   [
+    "What is the minimum age?",
+    [
+     "Four years",
+     "Five years",
+     "Six years",
+     "Nine years"
+    ],
+    "Five years",
+    [
+     4
+    ]
+   ],
+   [
+    "When do classes begin?",
+    [
+     "Early September",
+     "Late September",
+     "Late October",
+     "Early October"
+    ],
+    "Early September",
+    [
+     7
+    ]
+   ],
+   [
+    "What is the time limit for a reply?",
+    [
+     "Ten days",
+     "Two weeks",
+     "One week",
+     "Five days"
+    ],
+    "Two weeks",
+    [
+     9
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r3-18",
+  "level": 3,
+  "stage": 3,
+  "title": "Announcement: job vacancies",
+  "lines": [
+   [
+    "تعلن شركة في دبي عن حاجتها إلى موظفين جدد في عدة وظائف.",
+    "A company in Dubai announces its need for new employees in several jobs."
+   ],
+   [
+    "وتشمل الوظائف مهندسين ومحاسبين وموظفي استقبال.",
+    "The jobs include engineers, accountants and reception staff."
+   ],
+   [
+    "ويجب أن تكون لدى كل من يتقدم للوظيفة خبرة لا تقل عن سنتين.",
+    "Everyone who applies for the job must have no less than two years of experience."
+   ],
+   [
+    "ويجب أن يكون قد تخرج من الجامعة.",
+    "He or she must have graduated from university."
+   ],
+   [
+    "ويُفضَّل من يتحدث العربية والإنجليزية.",
+    "Those who speak Arabic and English are preferred."
+   ],
+   [
+    "ويُرجى من كل من يريد الوظيفة أن يرسل سيرته الذاتية بالبريد الإلكتروني قبل نهاية الشهر.",
+    "Anyone who wants the job is kindly asked to send their CV by email before the end of the month."
+   ],
+   [
+    "وسيتم الاتصال بمن يناسب الوظيفة لإجراء مقابلة.",
+    "Those who suit the job will be contacted for an interview."
+   ],
+   [
+    "وتقدم الشركة راتبًا جيدًا وتأمينًا صحيًا وإجازة.",
+    "The company offers a good salary, health insurance and leave."
+   ],
+   [
+    "وسيعمل الموظفون الجدد في مكتب الشركة في دبي من الاثنين إلى الجمعة.",
+    "The new employees will work at the company's office in Dubai from Monday to Friday."
+   ],
+   [
+    "وتقول الشركة إن العمل عندها ممتع.",
+    "The company says that working there is enjoyable."
+   ]
+  ],
+  "questions": [
+   [
+    "Which jobs are on offer?",
+    [
+     "Engineers and designers",
+     "Engineers and accountants",
+     "Designers and receptionists",
+     "Accountants and drivers"
+    ],
+    "Engineers and accountants",
+    [
+     1
+    ]
+   ],
+   [
+    "How much experience do applicants need at least?",
+    [
+     "24 months",
+     "12 months",
+     "18 months",
+     "36 months"
+    ],
+    "24 months",
+    [
+     2
+    ]
+   ],
+   [
+    "How should people send their CV?",
+    [
+     "By post",
+     "By text",
+     "By hand",
+     "By email"
+    ],
+    "By email",
+    [
+     5
+    ]
+   ],
+   [
+    "Where will the new staff work?",
+    [
+     "Dubai",
+     "Cairo",
+     "Doha",
+     "Ajman"
+    ],
+    "Dubai",
+    [
+     8
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r3-19",
+  "level": 3,
+  "stage": 3,
+  "title": "News: a university graduation",
+  "lines": [
+   [
+    "احتفلت جامعة المدينة أمس بتخريج دفعة جديدة من الطلاب.",
+    "The city university celebrated the graduation of a new class of students yesterday."
+   ],
+   [
+    "وتخرج هذا العام ثلاثمئة طالب وطالبة.",
+    "This year three hundred male and female students graduated."
+   ],
+   [
+    "وحضر الحفل أولياء الأمور والأساتذة وكثير من الضيوف.",
+    "Parents, professors and many guests attended the ceremony."
+   ],
+   [
+    "وقال رئيس الجامعة إن هؤلاء الشباب هم مستقبل الدولة.",
+    "The university president said these young people are the future of the country."
+   ],
+   [
+    "وأشار إلى أن كثيرًا منهم تقدموا لوظائف قبل أن يتخرجوا.",
+    "He pointed out that many of them had applied for jobs before graduating."
+   ],
+   [
+    "وأعلن أن الجامعة ستقدم منحًا دراسية جديدة للطلاب في العام القادم.",
+    "He announced that the university will offer new scholarships to students next year."
+   ],
+   [
+    "وقال إن الجامعة ستفتح كلية جديدة وقسمًا جديدًا للهندسة.",
+    "He said the university will open a new college and a new engineering department."
+   ],
+   [
+    "وأضاف أن الطلاب الذين نجحوا هذا العام تعلموا كثيرًا، وأن الجامعة سعيدة بهم.",
+    "He added that the students who succeeded this year learned a lot, and that the university is happy with them."
+   ],
+   [
+    "وتسلم الجميع شهاداتهم، وكانوا سعداء جدًا.",
+    "Everyone received their certificates, and they were very happy."
+   ],
+   [
+    "واختُتم الحفل بكلمة شكر.",
+    "The ceremony ended with a word of thanks."
+   ]
+  ],
+  "questions": [
+   [
+    "How many students graduated?",
+    [
+     "300",
+     "500",
+     "400",
+     "200"
+    ],
+    "300",
+    [
+     1
+    ]
+   ],
+   [
+    "When did many students apply for jobs?",
+    [
+     "After graduating",
+     "After the ceremony",
+     "Before graduating",
+     "During the ceremony"
+    ],
+    "Before graduating",
+    [
+     4
+    ]
+   ],
+   [
+    "What will the university offer next year?",
+    [
+     "New scholarships",
+     "New short courses",
+     "New paid courses",
+     "New work schemes"
+    ],
+    "New scholarships",
+    [
+     5
+    ]
+   ],
+   [
+    "Which department will open?",
+    [
+     "Engineering",
+     "Geography",
+     "Accounting",
+     "Languages"
+    ],
+    "Engineering",
+    [
+     6
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r3-20",
+  "level": 3,
+  "stage": 3,
+  "title": "Notice: traffic police reminder for Eid",
+  "lines": [
+   [
+    "دعت شرطة المرور السائقين إلى الالتزام بالسرعة المحددة خلال أيام العيد.",
+    "The traffic police urged drivers to keep to the speed limit during the days of Eid."
+   ],
+   [
+    "وقالت إن السرعة وعدم الانتباه من أهم أسباب الحوادث.",
+    "They said speed and lack of attention are among the main causes of accidents."
+   ],
+   [
+    "وأكدت أن على كل راكب أن يستخدم حزام الأمان.",
+    "They stressed that every passenger must use a seat belt."
+   ],
+   [
+    "وطالبت الأسر بعدم ترك الأطفال وحدهم في السيارة.",
+    "They asked families not to leave children alone in the car."
+   ],
+   [
+    "وستنتشر دوريات الشرطة على الطرق الرئيسية.",
+    "Police patrols will be deployed on the main roads."
+   ],
+   [
+    "وأشارت إلى أن بعض الشوارع ستشهد ازدحامًا قرب المساجد والأسواق.",
+    "They pointed out that some streets will see congestion near the mosques and markets."
+   ],
+   [
+    "ونصحت السائقين بالخروج مبكرًا وترك مسافة كافية بين السيارات.",
+    "They advised drivers to leave early and keep enough distance between cars."
+   ],
+   [
+    "وقالت إن من يريد المساعدة يمكنه أن يتصل بالشرطة في أي وقت.",
+    "They said that anyone who wants help can call the police at any time."
+   ],
+   [
+    "وأوضحت أن الذين يخالفون القانون سيدفعون غرامة كما في الأيام الأخرى.",
+    "They explained that those who break the law will pay a fine, as on other days."
+   ],
+   [
+    "وتتمنى لكم عيدًا سعيدًا وعودة آمنة.",
+    "They wish you a happy Eid and a safe return."
+   ]
+  ],
+  "questions": [
+   [
+    "Where will police patrol?",
+    [
+     "On side roads",
+     "On main roads",
+     "At bus stops",
+     "At crossings"
+    ],
+    "On main roads",
+    [
+     4
+    ]
+   ],
+   [
+    "Where do police expect traffic jams?",
+    [
+     "Near schools and markets",
+     "Near mosques and parks",
+     "Near schools and parks",
+     "Near mosques and markets"
+    ],
+    "Near mosques and markets",
+    [
+     5
+    ]
+   ],
+   [
+    "What does the notice say about calling for help?",
+    [
+     "Call in the evening",
+     "Call before noon",
+     "Call at any time",
+     "Call after sunset"
+    ],
+    "Call at any time",
+    [
+     7
+    ]
+   ],
+   [
+    "What do police tell drivers about leaving?",
+    [
+     "Leave at noon",
+     "Leave at dusk",
+     "Leave early",
+     "Leave at dawn"
+    ],
+    "Leave early",
+    [
+     6
+    ]
+   ]
+  ]
+ }
+]

@@ -1,0 +1,638 @@
+[
+ {
+  "id": "r1-01",
+  "level": 1,
+  "stage": 1,
+  "title": "Car park sign",
+  "lines": [
+   [
+    "موقف السيارات",
+    "Car park"
+   ],
+   [
+    "خاص بِالزُّوَّار فقط",
+    "For visitors only"
+   ],
+   [
+    "المدخل من الشَّارِع الرَّئِيسِيّ",
+    "Entrance from the main street"
+   ],
+   [
+    "ممنوع الانتظار أمام المدخل",
+    "No waiting in front of the entrance"
+   ],
+   [
+    "الدخول مَجَّانِيّ",
+    "Free entry"
+   ],
+   [
+    "ساعات العمل من ٦ صباحا إلى ١٠ مساء",
+    "Opening hours: 6 am to 10 pm"
+   ]
+  ],
+  "questions": [
+   [
+    "Who is the car park for?",
+    [
+     "Visitors",
+     "Workers",
+     "Students",
+     "Shoppers"
+    ],
+    "Visitors",
+    [
+     1
+    ]
+   ],
+   [
+    "Where is the entrance?",
+    [
+     "On the main street",
+     "On the service road",
+     "On the side street",
+     "On the back street"
+    ],
+    "On the main street",
+    [
+     2
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r1-02",
+  "level": 1,
+  "stage": 1,
+  "title": "Pharmacy hours",
+  "lines": [
+   [
+    "صيدلية الْحَيّ",
+    "The neighbourhood pharmacy"
+   ],
+   [
+    "الْأَدْوِيَة وَالْوَصَفَات",
+    "Medicines and prescriptions"
+   ],
+   [
+    "ساعات العمل من الساعة ٩ صباحا إلى الساعة ١٠ مساء",
+    "Opening hours: from 9 am to 10 pm"
+   ],
+   [
+    "مفتوحة طوال الأسبوع",
+    "Open all week"
+   ],
+   [
+    "اِسْأَلِ الصَّيْدَلِيّ",
+    "Ask the pharmacist"
+   ]
+  ],
+  "questions": [
+   [
+    "When does the pharmacy open?",
+    [
+     "7 am",
+     "6 am",
+     "8 am",
+     "9 am"
+    ],
+    "9 am",
+    [
+     2
+    ]
+   ],
+   [
+    "How often is it open?",
+    [
+     "Weekdays",
+     "All week",
+     "Weekends",
+     "Sundays"
+    ],
+    "All week",
+    [
+     3
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r1-03",
+  "level": 1,
+  "stage": 1,
+  "title": "Cafe menu",
+  "lines": [
+   [
+    "الْقَائِمَة",
+    "The menu"
+   ],
+   [
+    "شاي ٣",
+    "Tea 3"
+   ],
+   [
+    "قهوة ٥",
+    "Coffee 5"
+   ],
+   [
+    "عصير ٧",
+    "Juice 7"
+   ],
+   [
+    "الْإِفْطَار ١٥",
+    "Breakfast 15"
+   ],
+   [
+    "ماء ٢",
+    "Water 2"
+   ],
+   [
+    "الْأَسْعَار بالدرهم",
+    "Prices in dirhams"
+   ]
+  ],
+  "questions": [
+   [
+    "How much is coffee in dirhams?",
+    [
+     "5",
+     "7",
+     "2",
+     "3"
+    ],
+    "5",
+    [
+     2
+    ]
+   ],
+   [
+    "What costs 7 dirhams?",
+    [
+     "Coffee",
+     "Water",
+     "Bread",
+     "Juice"
+    ],
+    "Juice",
+    [
+     3
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r1-04",
+  "level": 1,
+  "stage": 1,
+  "title": "Receipt",
+  "lines": [
+   [
+    "المطعم",
+    "The restaurant"
+   ],
+   [
+    "الْإِجْمَالِيّ ٢٠ دِرْهَمًا شَامِل الضَّرِيبَة",
+    "Total: 20 dirhams including tax"
+   ],
+   [
+    "يوم الأحد",
+    "Sunday"
+   ],
+   [
+    "شكرا لِزِيَارَتِكُمْ",
+    "Thank you for your visit"
+   ]
+  ],
+  "questions": [
+   [
+    "Which day is on the bill?",
+    [
+     "Tuesday",
+     "Monday",
+     "Sunday",
+     "Friday"
+    ],
+    "Sunday",
+    [
+     2
+    ]
+   ],
+   [
+    "What is the total in dirhams?",
+    [
+     "30",
+     "15",
+     "25",
+     "20"
+    ],
+    "20",
+    [
+     1
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r1-05",
+  "level": 1,
+  "stage": 1,
+  "title": "Metro platform notice",
+  "lines": [
+   [
+    "الْقِطَار القادم بعد ٥ دَقَائِق",
+    "The next train is in 5 minutes"
+   ],
+   [
+    "يرجى الانتظار خلف الْخَطّ",
+    "Please wait behind the line"
+   ],
+   [
+    "ممنوع التدخين",
+    "No smoking"
+   ]
+  ],
+  "questions": [
+   [
+    "How long until the next train?",
+    [
+     "5 minutes",
+     "10 minutes",
+     "8 minutes",
+     "3 minutes"
+    ],
+    "5 minutes",
+    [
+     0
+    ]
+   ],
+   [
+    "Where should you wait?",
+    [
+     "By the entrance",
+     "Behind the line",
+     "Beside the sign",
+     "Near the stairs"
+    ],
+    "Behind the line",
+    [
+     1
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r1-06",
+  "level": 1,
+  "stage": 1,
+  "title": "Lift notice",
+  "lines": [
+   [
+    "المصعد مُعَطَّل",
+    "The lift is out of order"
+   ],
+   [
+    "يرجى اسْتِخْدَام الدَّرَج",
+    "Please use the stairs"
+   ],
+   [
+    "صيانة",
+    "Maintenance"
+   ],
+   [
+    "نَعْتَذِرُ عن الْإِزْعَاج",
+    "We apologise for the inconvenience"
+   ]
+  ],
+  "questions": [
+   [
+    "Which part of the building is out of order?",
+    [
+     "The gate",
+     "The lift",
+     "The bell",
+     "The door"
+    ],
+    "The lift",
+    [
+     0
+    ]
+   ],
+   [
+    "What does the notice mention by name?",
+    [
+     "Maintenance",
+     "Engineering",
+     "Management",
+     "Housekeeping"
+    ],
+    "Maintenance",
+    [
+     2
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r1-07",
+  "level": 1,
+  "stage": 1,
+  "title": "Mosque notice",
+  "lines": [
+   [
+    "مصلى للنساء في الطابق الأول",
+    "A women's prayer room on the first floor"
+   ],
+   [
+    "صَلَاة الجمعة ١ ظهرا",
+    "Friday prayer at 1 pm"
+   ],
+   [
+    "مَكَان الْوُضُوء في الطابق الْأَرْضِيّ",
+    "The ablution area is on the ground floor"
+   ],
+   [
+    "الرجاء الْهُدُوء",
+    "Please keep quiet"
+   ]
+  ],
+  "questions": [
+   [
+    "Where is the women's prayer room?",
+    [
+     "On the third floor",
+     "On the ground floor",
+     "On the first floor",
+     "On the second floor"
+    ],
+    "On the first floor",
+    [
+     0
+    ]
+   ],
+   [
+    "When is Friday prayer?",
+    [
+     "1 pm",
+     "3 pm",
+     "2 pm",
+     "4 pm"
+    ],
+    "1 pm",
+    [
+     1
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r1-08",
+  "level": 1,
+  "stage": 1,
+  "title": "Milk label",
+  "lines": [
+   [
+    "حليب طَازَج",
+    "Fresh milk"
+   ],
+   [
+    "يُحْفَظ في الثَّلَّاجَة",
+    "Keep in the fridge"
+   ],
+   [
+    "يَنْتَهِي يوم الخميس",
+    "Expires on Thursday"
+   ]
+  ],
+  "questions": [
+   [
+    "Which product is on the label?",
+    [
+     "Fresh juice",
+     "Fresh milk",
+     "Fresh cream",
+     "Fresh soup"
+    ],
+    "Fresh milk",
+    [
+     0
+    ]
+   ],
+   [
+    "Which day does it expire?",
+    [
+     "On Thursday",
+     "On Saturday",
+     "On Wednesday",
+     "On Tuesday"
+    ],
+    "On Thursday",
+    [
+     2
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r1-09",
+  "level": 1,
+  "stage": 1,
+  "title": "Bus stop notice",
+  "lines": [
+   [
+    "الحافلة رَقْم ٨",
+    "Bus number 8"
+   ],
+   [
+    "المغادرة كل ١٠ دَقَائِق من هذه المحطة",
+    "Departures every 10 minutes from this stop"
+   ],
+   [
+    "الصُّعُود من الباب الْأَمَامِيّ",
+    "Board by the front door"
+   ],
+   [
+    "لا تعمل يوم الجمعة",
+    "Does not run on Friday"
+   ]
+  ],
+  "questions": [
+   [
+    "Which bus is this notice about?",
+    [
+     "9",
+     "8",
+     "5",
+     "6"
+    ],
+    "8",
+    [
+     0
+    ]
+   ],
+   [
+    "When does the bus not run?",
+    [
+     "On Sunday",
+     "On Tuesday",
+     "On Friday",
+     "On Monday"
+    ],
+    "On Friday",
+    [
+     3
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r1-10",
+  "level": 1,
+  "stage": 1,
+  "title": "Hotel reception",
+  "lines": [
+   [
+    "الاستقبال في الطابق الْأَرْضِيّ",
+    "Reception is on the ground floor"
+   ],
+   [
+    "مفتوح ٢٤ ساعة",
+    "Open 24 hours"
+   ],
+   [
+    "الْإِفْطَار من ٧ إلى ١٠ صباحا",
+    "Breakfast from 7 to 10 am"
+   ],
+   [
+    "يرجى تَسْلِيم المفتاح عند المغادرة",
+    "Please hand in the key when leaving"
+   ]
+  ],
+  "questions": [
+   [
+    "Where is reception?",
+    [
+     "On the second floor",
+     "On the ground floor",
+     "On the third floor",
+     "On the first floor"
+    ],
+    "On the ground floor",
+    [
+     0
+    ]
+   ],
+   [
+    "When is breakfast?",
+    [
+     "7 to 11 am",
+     "7 to 10 am",
+     "8 to 11 am",
+     "6 to 10 am"
+    ],
+    "7 to 10 am",
+    [
+     2
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r1-11",
+  "level": 1,
+  "stage": 1,
+  "title": "Fire safety sign",
+  "lines": [
+   [
+    "في حَالَة الحريق",
+    "In case of fire"
+   ],
+   [
+    "اضغط الزِّرّ الْأَحْمَر",
+    "Press the red button"
+   ],
+   [
+    "لا تَسْتَخْدِمِ المصعد",
+    "Do not use the lift"
+   ],
+   [
+    "اِتَّجِهْ إلى مخرج الطوارئ",
+    "Head for the emergency exit"
+   ]
+  ],
+  "questions": [
+   [
+    "What colour is the button?",
+    [
+     "It is red",
+     "It is green",
+     "It is blue",
+     "It is grey"
+    ],
+    "It is red",
+    [
+     1
+    ]
+   ],
+   [
+    "Which way does the sign tell you to go?",
+    [
+     "To the main entrance",
+     "To the meeting point",
+     "To the reception area",
+     "To the emergency exit"
+    ],
+    "To the emergency exit",
+    [
+     3
+    ]
+   ]
+  ]
+ },
+ {
+  "id": "r1-12",
+  "level": 1,
+  "stage": 1,
+  "title": "Clinic notice",
+  "lines": [
+   [
+    "الْعِيَادَة مغلقة يوم السبت",
+    "The clinic is closed on Saturday"
+   ],
+   [
+    "لِلْمَوَاعِيد اتَّصِلْ بالاستقبال",
+    "For appointments, call reception"
+   ],
+   [
+    "ساعات العمل من ٨ صباحا إلى ٤ مساء",
+    "Opening hours are from 8 am to 4 pm"
+   ]
+  ],
+  "questions": [
+   [
+    "When is the clinic closed?",
+    [
+     "On Saturday",
+     "On Thursday",
+     "On Wednesday",
+     "On Tuesday"
+    ],
+    "On Saturday",
+    [
+     0
+    ]
+   ],
+   [
+    "Who should you call to book a visit?",
+    [
+     "The doctor",
+     "The office",
+     "Reception",
+     "The nurse"
+    ],
+    "Reception",
+    [
+     1
+    ]
+   ]
+  ]
+ }
+]

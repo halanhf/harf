@@ -1,0 +1,1029 @@
+[
+ {
+  "id": "s2u023",
+  "stage": 2,
+  "title": "Did you get my message?",
+  "goal": "Sort out a WhatsApp message from Sēf on the phone: say it hasn't arrived, ask him to send it again, and confirm you've got it",
+  "tip": "Object endings join the verb: -ni 'me', -ak 'you (m.)', -ich 'you (f.)', -ah 'him, it', -ha 'her, it'. A risāla is feminine, so 'it' is -ha: ṭarrasht-ha 'I sent it', shift-ha 'I saw it'. wiṣlatni 'it reached me' means 'I got it'.",
+  "grammar": "Object endings on verbs: -ni, -ak, -ich, -ah, -ha",
+  "dialogue": [
+   [
+    "A",
+    "ألو، طرشت لك رسالة. شفتها؟",
+    "alō, ṭarrasht-lak risāla. shift-ha?",
+    "Hello? I sent you a message. Have you seen it?",
+    "أَلَوْ، طَرَّشْتْ لَكْ رِسَالَة. شِفْتْهَا؟"
+   ],
+   [
+    "B",
+    "لا، ما وصلتني. متى طرشتها؟",
+    "la, ma wiṣlatni. mita ṭarrasht-ha?",
+    "No, I haven't got it. When did you send it?",
+    "لَا، مَا وِصْلَتْنِي. مِتَى طَرَّشْتْهَا؟"
+   ],
+   [
+    "A",
+    "قبل شوي. فيها العنوان",
+    "gabil shwayy. fīha l-ʿinwān",
+    "A little while ago. The address is in it.",
+    "قَبِلْ شْوَيّْ. فِيهَا الْعِنْوَانْ"
+   ],
+   [
+    "B",
+    "طرشها مرة ثانية، الله يخليك",
+    "ṭarrishha marra thānya, allāh ykhallīk",
+    "Send it again, please.",
+    "طَرِّشْهَا مَرَّة ثَانْيَة، اللّٰهْ يْخَلِّيكْ"
+   ],
+   [
+    "A",
+    "طرشتها. وصلتك؟",
+    "ṭarrasht-ha. wiṣlatak?",
+    "Sent. Did you get it?",
+    "طَرَّشْتْهَا. وِصْلَتَكْ؟"
+   ],
+   [
+    "B",
+    "هيه، وصلتني. وطرش لي صورة المكان بعد",
+    "hē, wiṣlatni. w ṭarrish-li ṣūrat il-makān baʿad",
+    "Yes, I've got it. And send me a photo of the place too.",
+    "هَيْه، وِصْلَتْنِي. وْطَرِّشْ لِي صُورَةْ الْمَكَانْ بَعَدْ"
+   ],
+   [
+    "A",
+    "زين، بطرشها. يلا، أشوفك هناك",
+    "zēn, baṭarrishha. yalla, ashūfak hnāk",
+    "OK, I'll send it. Right, see you there.",
+    "زَيْنْ، بَطَرِّشْهَا. يَلَّا، أَشُوفَكْ هْنَاكْ"
+   ]
+  ],
+  "items": [
+   [
+    "طرشت لك",
+    "ṭarrasht-lak",
+    "I sent you (something), I've sent it to you (to a man)",
+    "أرسلت لك",
+    "to a woman: ṭarrasht-lich (طرشت لج)",
+    "طَرَّشْتْ لَكْ"
+   ],
+   [
+    "رسالة",
+    "risāla",
+    "a message (text, WhatsApp)",
+    "رسالة",
+    "you'll also hear masij (مسج), from English 'message'",
+    "رِسَالَة"
+   ],
+   [
+    "شفتها؟",
+    "shift-ha?",
+    "have you seen it (f.)? (to a man); I saw it, I saw her",
+    "هل رأيتها؟",
+    "to a woman: shiftīha? (شفتيها؟); a masculine thing: shiftah (شفته)",
+    "شِفْتْهَا؟"
+   ],
+   [
+    "ما وصلتني",
+    "ma wiṣlatni",
+    "I haven't got it (f.) (lit. it didn't reach me)",
+    "لم تصلني",
+    "a masculine thing: ma wiṣalni (ما وصلني)",
+    "مَا وِصْلَتْنِي"
+   ],
+   [
+    "طرشتها",
+    "ṭarrasht-ha",
+    "I sent it (f.); you sent it (to a man)",
+    "أرسلتها",
+    "to a woman (you sent it): ṭarrashtīha (طرشتيها); a masculine thing: ṭarrashtah (طرشته)",
+    "طَرَّشْتْهَا"
+   ],
+   [
+    "طرشها",
+    "ṭarrishha",
+    "send it (f.) (to a man)",
+    "أرسلها",
+    "to a woman: ṭarrshīha (طرشيها); a masculine thing: ṭarrshah (طرشه)",
+    "طَرِّشْهَا"
+   ],
+   [
+    "وصلتك؟",
+    "wiṣlatak?",
+    "did you get it (f.)? (to a man)",
+    "هل وصلتك؟",
+    "to a woman: wiṣlatich? (وصلتج؟); a masculine thing: wiṣalak? (وصلك؟)",
+    "وِصْلَتَكْ؟"
+   ],
+   [
+    "أشوفك",
+    "ashūfak",
+    "see you, I'll see you (to a man)",
+    "أراك",
+    "to a woman: ashūfich (أشوفج); to a group: ashūfkum (أشوفكم)",
+    "أَشُوفَكْ"
+   ],
+   [
+    "العنوان",
+    "il-ʿinwān",
+    "the address",
+    "العنوان",
+    "",
+    "الْعِنْوَانْ"
+   ]
+  ]
+ },
+ {
+  "id": "s2u024",
+  "stage": 2,
+  "title": "Tell him I'm on my way",
+  "goal": "Answer Maryam's call when you're running late: ask her to pass a message to the manager and point her to your email",
+  "tip": "For 'to me, to him', join l- and the ending to the verb: gūl-li 'tell me', gilt-lah 'I told him', gilt-lhum 'I told them', agūl-lich 'I tell you (f.)'. Before an object ending, -ūn keeps its n (yabūn + ah → yabūnah 'they want it') and a final vowel gets long (shūfi + h → shūfīh 'look at it').",
+  "grammar": "Dative l- + ending on verbs: gūl-lah, gilt-lah, agūl-lich",
+  "dialogue": [
+   [
+    "A",
+    "ألو، انت وين؟ المدير يبيك",
+    "alō, inta wēn? il-mudīr yabīk",
+    "Hello, where are you? The manager's asking for you.",
+    "أَلَوْ، اِنْتَ وَيْنْ؟ الْمُدِيرْ يَبِيكْ"
+   ],
+   [
+    "B",
+    "في الطريق. قولي له بكون هناك بعد ربع ساعة",
+    "fi ṭ-ṭarīg. gūlī-lah bakūn hnāk baʿd rubʿ sāʿa",
+    "On my way. Tell him I'll be there in a quarter of an hour.",
+    "فِي الطَّرِيقْ. قُولِي لَهْ بَكُونْ هْنَاكْ بَعْدْ رُبْعْ سَاعَة"
+   ],
+   [
+    "A",
+    "زين، بقول له. والملف؟ يبونه حق الاجتماع",
+    "zēn, bagūl-lah. w il-malaff? yabūnah ḥagg il-ijtimāʿ",
+    "OK, I'll tell him. And the file? They want it for the meeting.",
+    "زَيْنْ، بَقُولْ لَهْ. وْالْمَلَفّْ؟ يَبُونَهْ حَقّْ الْاِجْتِمَاعْ"
+   ],
+   [
+    "B",
+    "طرشت لج إيميل البارحة. شوفيه",
+    "ṭarrasht-lich īmēl il-bārḥa. shūfīh",
+    "I sent you an email last night. Have a look at it.",
+    "طَرَّشْتْ لِجْ إِيمَيْلْ الْبَارْحَة. شُوفِيهْ"
+   ],
+   [
+    "A",
+    "هيه، لقيته. وقلت لهم، لا تحاتي",
+    "hē, ligētah. w gilt-lhum, la tḥāti",
+    "Yes, I've found it. And I've told them (you're on your way), don't worry.",
+    "هَيْه، لِقَيْتَهْ. وْقِلْتْ لْهُمْ، لَا تْحَاتِي"
+   ],
+   [
+    "B",
+    "مشكورة، ما قصرتي",
+    "mashkūra, mā gaṣṣarti",
+    "Thanks, that's really kind of you.",
+    "مَشْكُورَة، مَا قَصَّرْتِي"
+   ],
+   [
+    "A",
+    "ما سوينا شي. لا تتأخر!",
+    "mā sawwēna shay. la titʼakhkhar!",
+    "It was nothing. Don't be late!",
+    "مَا سَوَّيْنَا شَيْ. لَا تِتْأَخَّرْ!"
+   ]
+  ],
+  "items": [
+   [
+    "يبيك",
+    "yabīk",
+    "(he) wants you, (he's) asking for you (to a man)",
+    "يريدك",
+    "to a woman: yabīch (يبيج)",
+    "يَبِيكْ"
+   ],
+   [
+    "يبونه",
+    "yabūnah",
+    "they want it (m.)",
+    "يريدونه",
+    "a feminine thing: yabūnha (يبونها); the -n of -ūn stays before the ending",
+    "يَبُونَهْ"
+   ],
+   [
+    "قلت لهم",
+    "gilt-lhum",
+    "I told them; you told them (to a man)",
+    "قلت لهم",
+    "to a woman (you told them): giltī-lhum (قلتي لهم)",
+    "قِلْتْ لْهُمْ"
+   ],
+   [
+    "شوفيه",
+    "shūfīh",
+    "have a look at it (m.) (to a woman)",
+    "انظري إليه",
+    "to a man: shūfah (شوفه)",
+    "شُوفِيهْ"
+   ],
+   [
+    "لقيته",
+    "ligētah",
+    "I found it (m.), I found him; you found it (to a man)",
+    "وجدته",
+    "to a woman (you found it): ligētīh (لقيتيه)",
+    "لِقَيْتَهْ"
+   ],
+   [
+    "قلت له",
+    "gilt-lah",
+    "I told him; you told him (to a man)",
+    "قلت له",
+    "to a woman (you told him): giltī-lah (قلتي له); I told her: gilt-lha (قلت لها)",
+    "قِلْتْ لَهْ"
+   ],
+   [
+    "ما قصرتي",
+    "mā gaṣṣarti",
+    "thank you, that's very kind of you (to a woman)",
+    "شكرًا لكِ",
+    "to a man: mā gaṣṣart; the reply: mā sawwēna shay",
+    "مَا قَصَّرْتِي"
+   ],
+   [
+    "لا تتأخر",
+    "la titʼakhkhar",
+    "don't be late (to a man)",
+    "لا تتأخر",
+    "to a woman: la titʼakhkharīn (لا تتأخرين)",
+    "لَا تِتْأَخَّرْ"
+   ]
+  ],
+  "culture": "A UAE newspaper lists ṭarrish 'send' among the Emirati words to use in the workplace: ṭarrish-li 'send it to me', ṭarrasht-lah 'I sent it to him'. You'll also hear it mixed with English, as in 'ana ṭarrasht-lak risāla yesterday'."
+ },
+ {
+  "id": "s2u025",
+  "stage": 2,
+  "title": "At the phone shop counter",
+  "goal": "Buy a phone charger from a shop worker: ask if they have one, take it, and say no to the bag and the receipt",
+  "tip": "A vowel before an ending gets long: tabi → tabīh 'do you want it (m.)?', abi → abīh, ma abīha 'I don't want it (f.)'; after -a it is -āh: ʿaṭa → ʿaṭāh. With 'me' on the verb, 'it' usually goes on iyyā-: ʿaṭni iyyāh 'give it to me' (you may also hear ʿaṭnīh).",
+  "grammar": "Object endings after a vowel (tabīh, abīha); ʿaṭni iyyāh",
+  "dialogue": [
+   [
+    "B",
+    "السلام عليكم. عندك شاحن حق هالتلفون؟",
+    "as-salāmu ʿalaykum. ʿindak shāḥin ḥagg hat-tilifōn?",
+    "Hello. Have you got a charger for this phone?",
+    "السَّلَامُ عَلَيْكُمْ. عِنْدَكْ شَاحِنْ حَقّْ هَالتِّلِفَوْنْ؟"
+   ],
+   [
+    "A",
+    "وعليكم السلام. هيه، هذا حق هالموبايل. تبيه؟",
+    "wa ʿalaykum is-salām. hē, hādha ḥagg hal-mobāyl. tabīh?",
+    "Hello. Yes, this one's for this phone. Do you want it?",
+    "وَعَلَيْكُمْ السَّلَامْ. هَيْه، هٰذَا حَقّْ هَالْمُوبَايْلْ. تَبِيهْ؟"
+   ],
+   [
+    "B",
+    "هيه، أبيه. بكم؟",
+    "hē, abīh. b-cham?",
+    "Yes, I'll have it. How much?",
+    "هَيْه، أَبِيهْ. بْكَمْ؟"
+   ],
+   [
+    "A",
+    "بخمسين درهم. أحطه في كيس؟",
+    "b-khamsīn dirham. aḥuṭṭah fi kīs?",
+    "Fifty dirhams. Shall I put it in a bag?",
+    "بْخَمْسِينْ دِرْهَمْ. أَحُطَّهْ فِي كِيسْ؟"
+   ],
+   [
+    "B",
+    "لا، مشكور. عطني إياه بس",
+    "la, mashkūr. ʿaṭni iyyāh bas",
+    "No, thanks. Just give it to me.",
+    "لَا، مَشْكُورْ. عَطْنِي إِيَّاهْ بَسْ"
+   ],
+   [
+    "A",
+    "العفو. والفاتورة، تبيها؟",
+    "il-ʿafu. w il-fātūra, tabīha?",
+    "You're welcome. And the receipt, do you want it?",
+    "الْعَفُو. وْالْفَاتُورَة، تَبِيهَا؟"
+   ],
+   [
+    "B",
+    "لا، ما أبيها",
+    "la, ma abīha",
+    "No, I don't need it.",
+    "لَا، مَا أَبِيهَا"
+   ]
+  ],
+  "items": [
+   [
+    "شاحن",
+    "shāḥin",
+    "a (phone) charger",
+    "شاحن",
+    "",
+    "شَاحِنْ"
+   ],
+   [
+    "موبايل",
+    "mobāyl",
+    "mobile (phone)",
+    "هاتف محمول",
+    "recognise: you'll hear it in shops; the course word is tilifōn (تلفون)",
+    "مُوبَايْلْ"
+   ],
+   [
+    "تبيه؟",
+    "tabīh?",
+    "do you want it (m.)? (to a man)",
+    "هل تريده؟",
+    "to a woman: tabīnah? (تبينه؟); a feminine thing: tabīha? (تبيها؟)",
+    "تَبِيهْ؟"
+   ],
+   [
+    "أبيه",
+    "abīh",
+    "I want it (m.), I'll have it",
+    "أريده",
+    "a feminine thing: abīha (أبيها)",
+    "أَبِيهْ"
+   ],
+   [
+    "أحطه",
+    "aḥuṭṭah",
+    "I put it (m.); shall I put it…?",
+    "أضعه",
+    "a feminine thing: aḥuṭṭha (أحطها)",
+    "أَحُطَّهْ"
+   ],
+   [
+    "عطني إياه",
+    "ʿaṭni iyyāh",
+    "give it (m.) to me (to a man)",
+    "أعطني إياه",
+    "to a woman: ʿaṭīni iyyāh (عطيني إياه); a feminine thing: ʿaṭni iyyāha (عطني إياها)",
+    "عَطْنِي إِيَّاهْ"
+   ],
+   [
+    "الفاتورة",
+    "il-fātūra",
+    "the receipt, the bill (in a shop)",
+    "الفاتورة",
+    "at a restaurant: il-ḥsāb",
+    "الْفَاتُورَة"
+   ],
+   [
+    "ما أبيها",
+    "ma abīha",
+    "I don't want it (f.), I don't need it",
+    "لا أريدها",
+    "a masculine thing: ma abīh (ما أبيه)",
+    "مَا أَبِيهَا"
+   ]
+  ]
+ },
+ {
+  "id": "s2u026",
+  "stage": 2,
+  "title": "Did you see the photo?",
+  "goal": "Tell Sēf and the guys where you put the photo from the desert trip, and promise to send them the video",
+  "tip": "A vowel before an ending gets long: shiftu 'you (pl.) saw' → shiftūha 'you saw it', shifna 'we saw' → shifnāha 'we saw it'. 'To you all' is -lkum: baṭarrish-lkum 'I'll send you'. To a group, the imperative ends in -ū before the ending: shūfūha 'look at it'.",
+  "grammar": "Object endings with groups: shiftūha, shifnāha, -lkum",
+  "dialogue": [
+   [
+    "A",
+    "شباب، وين الصورة حق البر؟",
+    "shabāb, wēn iṣ-ṣūra ḥagg il-barr?",
+    "Guys, where's the photo from the desert?",
+    "شَبَابْ، وَيْنْ الصُّورَة حَقّْ الْبَرّْ؟"
+   ],
+   [
+    "B",
+    "حطيتها في القروب. ما شفتوها؟",
+    "ḥaṭṭēt-ha fi l-grūb. ma shiftūha?",
+    "I put it in the group. Haven't you seen it?",
+    "حَطَّيْتْهَا فِي الْقْرُوبْ. مَا شِفْتُوهَا؟"
+   ],
+   [
+    "A",
+    "لا، ما شفناها. وينها؟",
+    "la, ma shifnāha. wēnha?",
+    "No, we haven't. Where is it?",
+    "لَا، مَا شِفْنَاهَا. وَيْنْهَا؟"
+   ],
+   [
+    "B",
+    "في قروب الجامعة. شوفوها الحين",
+    "fi grūb il-jāmʿa. shūfūha l-ḥīn",
+    "In the uni group. Have a look at it now.",
+    "فِي قْرُوبْ الْجَامْعَة. شُوفُوهَا الْحِينْ"
+   ],
+   [
+    "A",
+    "هيه، لقيناها! ما شاء الله، حلوة",
+    "hē, ligēnāha! mā shāʼ allāh, ḥilwa",
+    "Yes, we've found it! Wow, it's lovely.",
+    "هَيْه، لِقَيْنَاهَا! مَا شَاءْ اللّٰهْ، حِلْوَة"
+   ],
+   [
+    "B",
+    "وباكر بطرش لكم الفيديو بعد",
+    "w bāchir baṭarrish-lkum il-fīdyo baʿad",
+    "And tomorrow I'll send you the video too.",
+    "وْبَاكِرْ بَطَرِّشْ لْكُمْ الْفِيدْيُو بَعَدْ"
+   ],
+   [
+    "A",
+    "زين، بنشوفه إن شاء الله",
+    "zēn, binshūfah in shāʼ allāh",
+    "Great, we'll watch it.",
+    "زَيْنْ، بِنْشُوفَهْ إِنْ شَاءْ اللّٰهْ"
+   ]
+  ],
+  "items": [
+   [
+    "حطيتها",
+    "ḥaṭṭēt-ha",
+    "I put it (f.); you put it (to a man)",
+    "وضعتها",
+    "to a woman (you put it): ḥaṭṭētīha (حطيتيها); a masculine thing: ḥaṭṭētah (حطيته)",
+    "حَطَّيْتْهَا"
+   ],
+   [
+    "ما شفتوها؟",
+    "ma shiftūha?",
+    "haven't you seen it (f.)? (to a group)",
+    "ألم تروها؟",
+    "to one man: ma shift-ha?; to one woman: ma shiftīha?",
+    "مَا شِفْتُوهَا؟"
+   ],
+   [
+    "ما شفناها",
+    "ma shifnāha",
+    "we haven't seen it (f.)",
+    "لم نرها",
+    "a masculine thing: ma shifnāh (ما شفناه)",
+    "مَا شِفْنَاهَا"
+   ],
+   [
+    "وينها؟",
+    "wēnha?",
+    "where is it (f.)? where is she?",
+    "أين هي؟",
+    "where is it (m.), where is he?: wēnah? (وينه؟)",
+    "وَيْنْهَا؟"
+   ],
+   [
+    "شوفوها",
+    "shūfūha",
+    "look at it (f.) (to a group)",
+    "انظروا إليها",
+    "to one man: shūfha (شوفها); to one woman: shūfīha (شوفيها)",
+    "شُوفُوهَا"
+   ],
+   [
+    "لقيناها",
+    "ligēnāha",
+    "we found it (f.), we found her",
+    "وجدناها",
+    "a masculine thing: ligēnāh (لقيناه)",
+    "لِقَيْنَاهَا"
+   ],
+   [
+    "بطرش لكم",
+    "baṭarrish-lkum",
+    "I'll send you (something) (to a group)",
+    "سأرسل لكم",
+    "to one man: baṭarrish-lak (بطرش لك); to one woman: baṭarrish-lich (بطرش لج)",
+    "بَطَرِّشْ لْكُمْ"
+   ],
+   [
+    "الفيديو",
+    "il-fīdyo",
+    "the video",
+    "الفيديو",
+    "",
+    "الْفِيدْيُو"
+   ],
+   [
+    "بنشوفه",
+    "binshūfah",
+    "we'll see it, we'll watch it (m.)",
+    "سنراه",
+    "a feminine thing: binshūfha (بنشوفها)",
+    "بِنْشُوفَهْ"
+   ]
+  ]
+ },
+ {
+  "id": "s2u027",
+  "stage": 2,
+  "title": "Meet Fahad from Kuwait",
+  "goal": "Meet Fahad, Sēf's Kuwaiti friend: understand his Kuwaiti 'yes', 'what' and 'not', and ask how long he's staying",
+  "tip": "Fahad speaks Kuwaiti. Three words to catch: ēh 'yes' (close to your ī), shinu 'what' (UAE shu), mū 'not' (UAE mub): mū awwal marra 'it's not the first time'. To a man he says -ik where the UAE says -ak (shlōnik?), though his lines here use -ak. Keep your own shu, mub, ī and hē.",
+  "grammar": "Kuwaiti forms for recognition: ēh, shinu, mū",
+  "dialogue": [
+   [
+    "A",
+    "السلام عليكم. أنا فهد، من ربع سيف",
+    "as-salāmu ʿalaykum. ana Fahad, min rabʿ Sēf",
+    "Hello. I'm Fahad, one of Sēf's mates.",
+    "السَّلَامُ عَلَيْكُمْ. أَنَا فَهَدْ، مِنْ رَبْعْ سَيْفْ"
+   ],
+   [
+    "B",
+    "وعليكم السلام. هلا والله! انت كويتي؟",
+    "wa ʿalaykum is-salām. hala wallāh! inta kwēti?",
+    "Hello! Great to meet you. Are you Kuwaiti?",
+    "وَعَلَيْكُمْ السَّلَامْ. هَلَا وَاللّٰهْ! اِنْتَ كْوَيْتِي؟"
+   ],
+   [
+    "A",
+    "إيه، كويتي. وانت شنو اسمك؟",
+    "ēh, kwēti. w inta shinu ismak?",
+    "Yes, Kuwaiti. And what's your name?",
+    "إَيْهْ، كْوَيْتِي. وْاِنْتَ شِنُو اِسْمَكْ؟"
+   ],
+   [
+    "B",
+    "اسمي سالم. أول مرة في دبي؟",
+    "ismi Sālim. awwal marra fi Dbayy?",
+    "My name's Sālim. Is this your first time in Dubai?",
+    "اِسْمِي سَالِمْ. أَوَّلْ مَرَّة فِي دْبَيّْ؟"
+   ],
+   [
+    "A",
+    "لا، مو أول مرة. أحب دبي وايد",
+    "la, mū awwal marra. aḥibb Dbayy wāyid",
+    "No, it's not my first time. I love Dubai.",
+    "لَا، مُو أَوَّلْ مَرَّة. أَحِبّْ دْبَيّْ وَايِدْ"
+   ],
+   [
+    "B",
+    "حلو! بتقعد كم يوم؟",
+    "ḥilu! bitigʿid cham yōm?",
+    "Nice! How many days are you staying?",
+    "حِلُو! بِتِقْعِدْ كَمْ يَوْمْ؟"
+   ],
+   [
+    "A",
+    "أسبوعين. شنو عندك باكر؟",
+    "usbūʿēn. shinu ʿindak bāchir?",
+    "Two weeks. What have you got on tomorrow?",
+    "أُسْبُوعَيْنْ. شِنُو عِنْدَكْ بَاكِرْ؟"
+   ]
+  ],
+  "items": [
+   [
+    "إيه",
+    "ēh",
+    "yes (Kuwait)",
+    "نعم",
+    "UAE: hē (هيه); like ī (إي)",
+    "إَيْهْ"
+   ],
+   [
+    "شنو؟",
+    "shinu?",
+    "what? (Kuwait)",
+    "ماذا؟ / ما؟",
+    "UAE: shu (شو); shinu ismak? = what's your name?",
+    "شِنُو؟"
+   ],
+   [
+    "مو",
+    "mū",
+    "not (before anything that isn't a verb) (Kuwait)",
+    "ليس",
+    "UAE: mub (مب)",
+    "مُو"
+   ],
+   [
+    "كويتي",
+    "kwēti",
+    "Kuwaiti (a man)",
+    "كويتي",
+    "a woman: kwētiyya (كويتية); the country: il-Kwēt (الكويت)",
+    "كْوَيْتِي"
+   ],
+   [
+    "أول مرة",
+    "awwal marra",
+    "the first time",
+    "أول مرة",
+    "it's not the first time: mub awwal marra (Kuwait: mū awwal marra)",
+    "أَوَّلْ مَرَّة"
+   ],
+   [
+    "بتقعد",
+    "bitigʿid",
+    "will you stay? you'll stay (to a man)",
+    "ستبقى",
+    "to a woman: bitigʿidīn (بتقعدين)",
+    "بِتِقْعِدْ"
+   ],
+   [
+    "كم يوم؟",
+    "cham yōm?",
+    "how many days?",
+    "كم يومًا؟",
+    "",
+    "كَمْ يَوْمْ؟"
+   ],
+   [
+    "أسبوعين",
+    "usbūʿēn",
+    "two weeks",
+    "أسبوعان",
+    "one week: usbūʿ (أسبوع)",
+    "أُسْبُوعَيْنْ"
+   ]
+  ],
+  "culture": "Gulf Arabic is one family with national marks. In dialect novels, Emirati writers use shu about ten times as often as shinu, and Kuwaiti writers do the reverse; Kuwaiti writing also strongly prefers mū to mub. You don't need to switch: recognise Fahad's forms and keep your own."
+ },
+ {
+  "id": "s2u028",
+  "stage": 2,
+  "title": "These are my mates",
+  "goal": "Meet Fahad's friends from Kuwait: catch iḥna, hadhōl and ḥēl, welcome the group and suggest dinner",
+  "tip": "Fahad says iḥna for 'we' (UAE niḥin) and hadhōl for 'these' (UAE hādhēla). ḥēl means 'very, a lot' and goes before or after the word: ḥēl ḥilu, fikra ḥilwa ḥēl. Kuwaitis say wāyid too. To the whole group, use -ūn and -īn: tabūn 'do you want?', sāknīn.",
+  "grammar": "Kuwaiti forms for recognition: iḥna, hadhōl, ḥēl",
+  "dialogue": [
+   [
+    "A",
+    "سالم، تعال! هذول ربعي من الكويت. تعرفهم؟",
+    "Sālim, taʿāl! hadhōl rabʿi min il-Kwēt. taʿarfhum?",
+    "Sālim, come here! These are my mates from Kuwait. Have you met them?",
+    "سَالِمْ، تَعَالْ! هَذَوْلْ رَبْعِي مِنْ الْكْوَيْتْ. تَعَرْفْهُمْ؟"
+   ],
+   [
+    "B",
+    "لا، ما أعرفهم. هلا والله، حياكم الله في دبي",
+    "la, ma aʿarfhum. hala wallāh, ḥayyākum allāh fi Dbayy",
+    "No, I haven't. Hi, welcome to Dubai, all of you.",
+    "لَا، مَا أَعَرْفْهُمْ. هَلَا وَاللّٰهْ، حَيَّاكُمْ اللّٰهْ فِي دْبَيّْ"
+   ],
+   [
+    "A",
+    "الله يحييك. إحنا هني في إجازة، أسبوعين بس",
+    "allāh yḥayyīk. iḥna hni fi ijāza, usbūʿēn bas",
+    "Thank you. We're here on holiday, just for two weeks.",
+    "اللّٰهْ يْحَيِّيكْ. إِحْنَا هْنِي فِي إِجَازَة، أُسْبُوعَيْنْ بَسْ"
+   ],
+   [
+    "B",
+    "وين ساكنين؟ في فندق؟",
+    "wēn sāknīn? fi fundug?",
+    "Where are you staying? In a hotel?",
+    "وَيْنْ سَاكْنِينْ؟ فِي فُنْدُقْ؟"
+   ],
+   [
+    "A",
+    "إيه، في ديرة. حيل حلو، وقريب من كل شي",
+    "ēh, fi Dēra. ḥēl ḥilu, w garīb min kill shay",
+    "Yes, in Deira. It's really nice, and close to everything.",
+    "إَيْهْ، فِي دَيْرَة. حَيْلْ حِلُو، وْقَرِيبْ مِنْ كِلّْ شَيْ"
+   ],
+   [
+    "B",
+    "تبون نتعشى ويا بعض الليلة؟",
+    "tabūn nitʿashsha wiyya baʿaẓ il-lēla?",
+    "Do you want to have dinner together tonight?",
+    "تَبُونْ نِتْعَشَّى وِيَّا بَعَضْ اللَّيْلَة؟"
+   ],
+   [
+    "A",
+    "إيه والله! فكرة حلوة حيل",
+    "ēh wallāh! fikra ḥilwa ḥēl",
+    "Oh yes! That's a really good idea.",
+    "إَيْهْ وَاللّٰهْ! فِكْرَة حِلْوَة حَيْلْ"
+   ]
+  ],
+  "items": [
+   [
+    "هذول",
+    "hadhōl",
+    "these (people or things) (Kuwait)",
+    "هؤلاء",
+    "UAE: hādhēla (هذيلا)",
+    "هَذَوْلْ"
+   ],
+   [
+    "إحنا",
+    "iḥna",
+    "we (Kuwait)",
+    "نحن",
+    "UAE: niḥin (نحن)",
+    "إِحْنَا"
+   ],
+   [
+    "حيل",
+    "ḥēl",
+    "very, really, a lot (Kuwait)",
+    "جدًا / كثيرًا",
+    "UAE: wāyid (وايد); before or after the word: ḥēl ḥilu, fikra ḥilwa ḥēl",
+    "حَيْلْ"
+   ],
+   [
+    "إيه والله",
+    "ēh wallāh",
+    "oh yes, definitely (Kuwait)",
+    "",
+    "UAE: hē wallāh (هيه والله)",
+    "إَيْهْ وَاللّٰهْ"
+   ],
+   [
+    "فندق",
+    "fundug",
+    "a hotel",
+    "فندق",
+    "",
+    "فُنْدُقْ"
+   ],
+   [
+    "كل شي",
+    "kill shay",
+    "everything",
+    "كل شيء",
+    "",
+    "كِلّْ شَيْ"
+   ],
+   [
+    "إجازة",
+    "ijāza",
+    "a holiday, time off",
+    "إجازة",
+    "fi ijāza = on holiday",
+    "إِجَازَة"
+   ],
+   [
+    "الليلة",
+    "il-lēla",
+    "tonight",
+    "الليلة",
+    "il-lēl (الليل) = the night",
+    "اللَّيْلَة"
+   ]
+  ]
+ },
+ {
+  "id": "s2u029",
+  "stage": 2,
+  "title": "Is there a table?",
+  "goal": "Wait for Sēf with Fahad at a busy restaurant: understand aku and māku, and find somewhere to sit",
+  "tip": "Kuwaitis say aku 'there is' and māku 'there isn't' where Emiratis say fī and ma fī (many Kuwaitis say fī and ma fī too): māku ṭāwla 'there are no tables'. shaku? 'what's up?' comes from the same word. Fahad also says mū mushkila for your mub mushkila.",
+  "grammar": "Kuwaiti forms for recognition: aku, māku, shaku",
+  "dialogue": [
+   [
+    "A",
+    "شكو؟ وين سيف؟",
+    "shaku? wēn Sēf?",
+    "What's up? Where's Sēf?",
+    "شَكُو؟ وَيْنْ سَيْفْ؟"
+   ],
+   [
+    "B",
+    "عنده شغل، بيتأخر شوي",
+    "ʿindah shughul, biyitʼakhkhar shwayy",
+    "He's got work, he'll be a bit late.",
+    "عِنْدَهْ شُغُلْ، بِيِتْأَخَّرْ شْوَيّْ"
+   ],
+   [
+    "A",
+    "مو مشكلة. بس اللحين المطعم زحمة، ماكو طاولة",
+    "mū mushkila. bas illaḥīn il-maṭʿam zaḥma, māku ṭāwla",
+    "No problem. But right now the restaurant's packed, there are no tables.",
+    "مُو مُشْكِلَة. بَسْ اللَّحِينْ الْمَطْعَمْ زَحْمَة، مَاكُو طَاوْلَة"
+   ],
+   [
+    "B",
+    "شوف، في طاولة برا",
+    "shūf, fī ṭāwla barra",
+    "Look, there's a table outside.",
+    "شُوفْ، فِي طَاوْلَة بَرَّا"
+   ],
+   [
+    "A",
+    "إيه، أكو! بس الجو حار برا",
+    "ēh, aku! bas il-jaww ḥārr barra",
+    "Oh yes, there is! But it's hot outside.",
+    "إَيْهْ، أَكُو! بَسْ الْجَوّْ حَارّْ بَرَّا"
+   ],
+   [
+    "B",
+    "عادي. نقعد برا؟",
+    "ʿādi. nigʿid barra?",
+    "That's fine. Shall we sit outside?",
+    "عَادِي. نِقْعِدْ بَرَّا؟"
+   ],
+   [
+    "A",
+    "يلا. وقول له إحنا برا، عشان يشوفنا",
+    "yalla. w gūl-lah iḥna barra, ʿashān yshūfna",
+    "OK. And tell him we're outside, so he can see us.",
+    "يَلَّا. وْقُولْ لَهْ إِحْنَا بَرَّا، عَشَانْ يْشُوفْنَا"
+   ]
+  ],
+  "items": [
+   [
+    "شكو؟",
+    "shaku?",
+    "what's up? what's going on? (Kuwait)",
+    "ما الأمر؟",
+    "UAE: shu fīh? (شو فيه؟)",
+    "شَكُو؟"
+   ],
+   [
+    "ماكو",
+    "māku",
+    "there isn't, there aren't (Kuwait)",
+    "لا يوجد",
+    "UAE: ma fī (ما في)",
+    "مَاكُو"
+   ],
+   [
+    "أكو",
+    "aku",
+    "there is, there are (Kuwait)",
+    "يوجد",
+    "UAE: fī (في)",
+    "أَكُو"
+   ],
+   [
+    "مو مشكلة",
+    "mū mushkila",
+    "no problem (Kuwait)",
+    "لا مشكلة",
+    "UAE: mub mushkila (مب مشكلة)",
+    "مُو مُشْكِلَة"
+   ],
+   [
+    "اللحين",
+    "illaḥīn",
+    "now (Kuwait)",
+    "الآن",
+    "Kuwaitis say il-ḥīn (الحين), the UAE default, even more often; you'll hear illaḥīn in the UAE too",
+    "اللَّحِينْ"
+   ],
+   [
+    "بيتأخر",
+    "biyitʼakhkhar",
+    "he'll be late",
+    "سيتأخر",
+    "she'll be late: bititʼakhkhar (بتتأخر)",
+    "بِيِتْأَخَّرْ"
+   ],
+   [
+    "الجو",
+    "il-jaww",
+    "the weather",
+    "الجو",
+    "il-jaww ḥārr = it's hot",
+    "الْجَوّْ"
+   ],
+   [
+    "نقعد",
+    "nigʿid",
+    "shall we sit? we sit",
+    "نجلس",
+    "UAE also: niylis (نيلس)",
+    "نِقْعِدْ"
+   ]
+  ]
+ },
+ {
+  "id": "s2u030",
+  "stage": 2,
+  "title": "Fahad calls home",
+  "goal": "Talk to Fahad while he phones his parents in Kuwait: catch yumma, yuba, ihu and ihi, and send your greetings",
+  "tip": "Fahad calls his mother yumma and his father yuba (Kuwait); you'll hear yumma in the UAE too. For 'he' and 'she' he says ihu and ihi (UAE huwa, hiya). Greetings use the endings: sallim ʿalēha 'say hi to her', and the reply allāh ysallimha 'God keep her'.",
+  "grammar": "Kuwaiti forms for recognition: yumma, yuba, ihu, ihi",
+  "dialogue": [
+   [
+    "A",
+    "هلا يمه! إيه، أنا ويا سالم",
+    "hala yumma! ēh, ana wiyya Sālim",
+    "(on the phone) Hi, Mum! Yes, I'm with Sālim.",
+    "هَلَا يُمَّه! إَيْهْ، أَنَا وِيَّا سَالِمْ"
+   ],
+   [
+    "B",
+    "هذي أمك؟ سلم عليها",
+    "hādhi ummak? sallim ʿalēha",
+    "Is that your mum? Say hi to her from me.",
+    "هٰذِي أُمَّكْ؟ سَلِّمْ عَلَيْهَا"
+   ],
+   [
+    "A",
+    "يمه، سالم يسلم عليج. اهي تسلّم عليك",
+    "yumma, Sālim ysallim ʿalēch. ihi tsallim ʿalēk",
+    "(on the phone) Mum, Sālim says hi. (to you) She says hi to you.",
+    "يُمَّه، سَالِمْ يْسَلِّمْ عَلَيْجْ. اِهِي تْسَلِّمْ عَلَيْكْ"
+   ],
+   [
+    "B",
+    "الله يسلمها. وأبوك؟ عساه بخير",
+    "allāh ysallimha. w ubūk? ʿasāh b-khēr",
+    "God keep her. And your dad? I hope he's well.",
+    "اللّٰهْ يْسَلِّمْهَا. وْأُبُوكْ؟ عَسَاهْ بْخَيْرْ"
+   ],
+   [
+    "A",
+    "الحمد لله، اهو يمها اللحين",
+    "il-ḥamdu lillāh, ihu yammha illaḥīn",
+    "He's fine, thank God. He's right next to her now.",
+    "الْحَمْدُ لِلّٰهْ، اِهُو يَمّْهَا اللَّحِينْ"
+   ],
+   [
+    "B",
+    "زين. سلم عليه بعد",
+    "zēn. sallim ʿalēh baʿad",
+    "Great. Say hi to him too.",
+    "زَيْنْ. سَلِّمْ عَلَيْهْ بَعَدْ"
+   ],
+   [
+    "A",
+    "يبه! سالم يسلم عليك",
+    "yuba! Sālim ysallim ʿalēk",
+    "(on the phone) Dad! Sālim says hi.",
+    "يُبَه! سَالِمْ يْسَلِّمْ عَلَيْكْ"
+   ]
+  ],
+  "items": [
+   [
+    "يمه",
+    "yumma",
+    "Mum! (calling or talking to your mother) (Kuwait)",
+    "يا أمي",
+    "talking about her: ummi (أمي); you'll hear yumma in the UAE too; UAE also: ummāya (أمايه); spelt like yammah (يمه) 'next to him'",
+    "يُمَّه"
+   ],
+   [
+    "يبه",
+    "yuba",
+    "Dad! (calling or talking to your father) (Kuwait)",
+    "يا أبي",
+    "talking about him: ubūy (أبوي); UAE also: ubūya (أبويه)",
+    "يُبَه"
+   ],
+   [
+    "اهي",
+    "ihi",
+    "she (Kuwait)",
+    "هي",
+    "UAE: hiya (هي)",
+    "اِهِي"
+   ],
+   [
+    "اهو",
+    "ihu",
+    "he (Kuwait)",
+    "هو",
+    "UAE: huwa (هو)",
+    "اِهُو"
+   ],
+   [
+    "أمك",
+    "ummak",
+    "your mum (to a man)",
+    "أمك",
+    "to a woman: ummich (أمج); your dad: ubūk (أبوك); you'll also hear il-wālda (الوالدة) 'your mother' (respectful)",
+    "أُمَّكْ"
+   ],
+   [
+    "سلم عليها",
+    "sallim ʿalēha",
+    "say hi to her (from me) (to a man)",
+    "سلم عليها",
+    "to a woman: sallmi ʿalēha (سلمي عليها)",
+    "سَلِّمْ عَلَيْهَا"
+   ],
+   [
+    "تسلّم عليك",
+    "tsallim ʿalēk",
+    "(she) says hi to you (to a man)",
+    "تسلم عليك",
+    "to a woman: tsallim ʿalēch (تسلّم عليج); not tislam (تسلم, 'thank you')",
+    "تْسَلِّمْ عَلَيْكْ"
+   ],
+   [
+    "الله يسلمها",
+    "allāh ysallimha",
+    "God keep her (reply when she sends greetings)",
+    "سلمها الله",
+    "of a man: allāh ysallmah",
+    "اللّٰهْ يْسَلِّمْهَا"
+   ],
+   [
+    "عساه بخير",
+    "ʿasāh b-khēr",
+    "I hope he's well",
+    "أرجو أن يكون بخير",
+    "of a woman: ʿasāha b-khēr (عساها بخير)",
+    "عَسَاهْ بْخَيْرْ"
+   ]
+  ],
+  "culture": "Inside Kuwait, saying y for j marks urban (ḥaẓar) speech: linguists there say Bedouin (badu) speakers don't have it. Even so, Kuwaiti novels write jīt (جيت) more often than yīt (ييت), so expect j from many Kuwaitis where Emiratis say y."
+ }
+]

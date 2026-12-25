@@ -1,0 +1,1025 @@
+[
+ {
+  "id": "s5u082",
+  "stage": 5,
+  "title": "Speaking of the majlis…: building on a point",
+  "goal": "In the university library, plan your group's seminar talk with your classmate Khalfān: do you need Arabic in Dubai? Build on each of his points",
+  "tip": "Take up his point before you add yours: mithil ma gilt… 'as you said…', w ana wiyyāk fi han-nugṭa 'and I'm with you on that'. Then your own angle (min ay zāwiya?). ʿala ṭāri + a word he just used picks it up: ʿala ṭāri l-majālis… 'speaking of majlises…'.",
+  "grammar": "building on a point (mithil ma gilt, ana wiyyāk fi…, ʿala ṭāri)",
+  "dialogue": [
+   [
+    "A",
+    "يلا، خلنا نسوي خطة العرض. موضوعنا: تحتاج العربي في دبي، ولّا يكفيك الإنقليزي؟",
+    "yalla, khallna nsawwi khiṭṭat il-ʿarẓ. mawẓūʿna: tiḥtāj il-ʿarabi fi Dbayy, walla ykaffīk il-ingilīzi?",
+    "Right, let's make a plan for the talk. Our topic: do you need Arabic in Dubai, or is English enough?"
+   ],
+   [
+    "B",
+    "زين. من أي زاوية نبدا؟",
+    "zēn. min ay zāwiya nibda?",
+    "OK. From which angle do we start?"
+   ],
+   [
+    "A",
+    "الشغل. في أغلب الشركات، الشغل كله بالإنقليزي",
+    "ish-shughul. fi aghlab ish-sharikāt, ish-shughul killah bil-ingilīzi",
+    "Work. In most companies, all the work's in English."
+   ],
+   [
+    "B",
+    "مثل ما قلت، وأنا وياك في هالنقطة",
+    "mithil ma gilt, w ana wiyyāk fi han-nugṭa",
+    "As you said, and I'm with you on that point."
+   ],
+   [
+    "A",
+    "بس؟ يعني نقول للناس العربي ما له داعي؟",
+    "bas? yaʿni ngūl lin-nās il-ʿarabi ma lah dāʿi?",
+    "Is that it? So we tell people there's no point in Arabic?"
+   ],
+   [
+    "B",
+    "ما تقدر تتجاهل الناس، والعربي مرتبط بالثقة",
+    "ma tigdar titjāhal in-nās, w il-ʿarabi mirtabiṭ bith-thiga",
+    "You can't leave people out, and Arabic is tied up with trust."
+   ],
+   [
+    "A",
+    "حلو! والمجالس والشعر النبطي؟ ما تقدر تفهمها بالإنقليزي",
+    "ḥilu! w il-majālis w ish-shiʿir in-nabaṭi? ma tigdar tifhamha bil-ingilīzi",
+    "Nice! And majlises and nabaṭi poetry? You can't understand them in English."
+   ],
+   [
+    "B",
+    "على طاري المجالس، أمثال البدو ما لها ترجمة",
+    "ʿala ṭāri l-majālis, amthāl il-badu ma lha tarjama",
+    "Speaking of majlises, Bedouin proverbs don't translate."
+   ],
+   [
+    "A",
+    "يا حظك، عندك بو راشد! وانت المنسق، فالنقطة الثالثة عليك. بس ترا ما خلصت كلامي!",
+    "yā ḥaẓẓak, ʿindak Bū Rāshid! w inta l-munassiq, fa-n-nugṭa th-thālitha ʿalēk. bas tara ma khallaṣt kalāmi!",
+    "Lucky you, having Bū Rāshid! And you're the coordinator, so the third point's yours. But I hadn't finished, you know!"
+   ],
+   [
+    "B",
+    "سوري، كمل. وأنا أكتب الخطة بلا تكرار",
+    "sōri, kammil. w ana aktib il-khiṭṭa bala tikrār",
+    "Sorry, go on. And I'll write up the plan, with nothing said twice."
+   ]
+  ],
+  "items": [
+   [
+    "على طاري",
+    "ʿala ṭāri",
+    "speaking of, talking of (picking up what was just said)",
+    "بمناسبة ذكر",
+    ""
+   ],
+   [
+    "تتجاهل",
+    "titjāhal",
+    "you ignore, you leave out (to a man)",
+    "تتجاهل",
+    "to a woman: titjāhlīn (تتجاهلين)"
+   ],
+   [
+    "الزاوية",
+    "iz-zāwiya",
+    "the angle, the way of looking at it",
+    "الزاوية",
+    "from that angle: min hādhi z-zāwiya"
+   ],
+   [
+    "مرتبط ب",
+    "mirtabiṭ b-",
+    "tied up with, linked to (a masculine thing)",
+    "مرتبط ب",
+    "a feminine thing: mirtabṭa b- (مرتبطة ب)"
+   ],
+   [
+    "المنسق",
+    "il-munassiq",
+    "the coordinator (a man)",
+    "المنسق",
+    "(recognise); a woman: il-munassiqa (المنسقة); q kept, as in fuṣḥā"
+   ]
+  ],
+  "receptive": [
+   4
+  ]
+ },
+ {
+  "id": "s5u083",
+  "stage": 5,
+  "title": "Order, everyone! Chairing a meeting",
+  "goal": "At the office, Bū Saʿīd has asked you to chair the weekly team meeting; take Maryam's report, stop an argument, and keep to time",
+  "tip": "A chair opens the floor (minu yabi yiṭraḥ shay? 'does anyone want to bring something up?'), notes a complaint (il-kill yitdhammar 'everyone's grumbling'), sets the order (nitnāgash fīh ākhir shay 'we'll discuss it last') and calms things down: wāḥid wāḥid, ana muḥāyid.",
+  "grammar": "chairing a meeting (yiṭraḥ, nitnāgash fīh, muḥāyid, wāḥid wāḥid)",
+  "dialogue": [
+   [
+    "A",
+    "صباح الخير. بو سعيد يقول انت بتدير الاجتماع اليوم؟",
+    "ṣabāḥ il-khēr. Bū Saʿīd ygūl inta bitdīr il-ijtimāʿ il-yōm?",
+    "Good morning. Bū Saʿīd says you're chairing the meeting today?"
+   ],
+   [
+    "B",
+    "صباح النور. منو يبي يطرح شي؟",
+    "ṣabāḥ in-nūr. minu yabi yiṭraḥ shay?",
+    "Good morning. Does anyone want to bring something up?"
+   ],
+   [
+    "A",
+    "أنا. النظام اليديد فيه مشكلة، والكل يتذمر",
+    "ana. in-niẓām il-yidīd fīh mushkila, w il-kill yitdhammar",
+    "Me. The new system has a problem, and everyone's grumbling."
+   ],
+   [
+    "B",
+    "على طاري النظام، نتناقش فيه آخر شي",
+    "ʿala ṭāri n-niẓām, nitnāgash fīh ākhir shay",
+    "Speaking of the system, we'll discuss it last."
+   ],
+   [
+    "A",
+    "ماشي. والتقرير خلصته، وطرشته للعميل الصبح",
+    "māshi. w it-taqrīr khallaṣtah, w ṭarrashtah lil-ʿamīl iṣ-ṣubḥ",
+    "OK. And the report: I've finished it, and I sent it to the client this morning."
+   ],
+   [
+    "B",
+    "ممتاز. الموضوع الثاني: حفلة آخر السنة",
+    "mumtāz. il-mawẓūʿ ith-thāni: ḥaflat ākhir is-sana",
+    "Great. Next item: the end-of-year party."
+   ],
+   [
+    "A",
+    "نص الفريق يبي مطعم، والنص الثاني يبي الصحرا بعد المطر. وصار بينهم جدال!",
+    "nuṣṣ il-farīg yabi maṭʿam, w in-nuṣṣ ith-thāni yabi ṣ-ṣaḥra baʿd il-maṭar. w ṣār bēnhum jidāl!",
+    "Half the team want a restaurant, and the other half want the desert after the rain. And they've started arguing!"
+   ],
+   [
+    "B",
+    "شوي هدوء يا جماعة! واحد واحد",
+    "shwayy hudūʼ yā jamāʿa! wāḥid wāḥid",
+    "A bit of quiet, everyone! One at a time."
+   ],
+   [
+    "A",
+    "سوري. بس الوقت ما يكفي نقرر اليوم",
+    "sōri. bas il-wagt ma ykaffi ngarrir il-yōm",
+    "Sorry. But there isn't enough time to decide today."
+   ],
+   [
+    "B",
+    "خلاص، أنا محايد. نأجلها للاجتماع الياي",
+    "khalāṣ, ana muḥāyid. nʼajjilha lil-ijtimāʿ il-yāy",
+    "Fine, I'm not taking sides. We'll put it off to the next meeting."
+   ]
+  ],
+  "items": [
+   [
+    "يطرح",
+    "yiṭraḥ",
+    "(he) raises, (he) brings up (a point, in a meeting); (to) raise",
+    "يطرح",
+    "raise something: yiṭraḥ shay; I raised it: ṭaraḥtah (طرحته)"
+   ],
+   [
+    "نتناقش فيه",
+    "nitnāgash fīh",
+    "we('ll) discuss it (m.), we('ll) talk it over",
+    "نتناقش فيه",
+    "a feminine thing: nitnāgash fīha (نتناقش فيها)"
+   ],
+   [
+    "جدال",
+    "jidāl",
+    "an argument, arguing",
+    "جدال",
+    ""
+   ],
+   [
+    "محايد",
+    "muḥāyid",
+    "neutral, not taking sides (a man)",
+    "محايد",
+    "a woman: muḥāyda (محايدة)"
+   ],
+   [
+    "يتذمر",
+    "yitdhammar",
+    "(he) grumbles, (he) is grumbling",
+    "يتذمر",
+    "everyone's grumbling: il-kill yitdhammar; a woman: titdhammar (تتذمر)"
+   ]
+  ]
+ },
+ {
+  "id": "s5u084",
+  "stage": 5,
+  "title": "In two lines, sir: summarising",
+  "goal": "At the office, Bū Saʿīd missed the team meeting you chaired; give him the main points in short, respectfully, and the one problem still open",
+  "tip": "A senior wants the headline first. Answer shu abraz shay? with the short version (b-ikhtiṣār…), then what's still open (fīh khalal 'there's a fault'), then the bottom line: iz-zubda inn… Keep ṭāl ʿumrak in every second line or so. Recognise his fi saṭrēn and il-jawhar.",
+  "grammar": "summarising for a senior (abraz shay, fīh khalal, iz-zubda inn…)",
+  "dialogue": [
+   [
+    "A",
+    "هلا سالم. ما قدرت أحضر الاجتماع. شو أبرز شي صار؟ عطني إياه في سطرين",
+    "hala Sālim. ma gidart aḥẓar il-ijtimāʿ. shu abraz shay ṣār? ʿaṭni iyyāh fi saṭrēn",
+    "Hello, Sālim. I couldn't make the meeting. What was the main thing that happened? Give it to me in a couple of lines."
+   ],
+   [
+    "B",
+    "هلا بك، طال عمرك. باختصار: التقرير وصل للعميل",
+    "hala bik, ṭāl ʿumrak. b-ikhtiṣār: it-taqrīr wiṣal lil-ʿamīl",
+    "Hello, sir. In short: the report's with the client."
+   ],
+   [
+    "A",
+    "زين. وفي عوايق في النظام اليديد؟ سمعت الكل يتذمر",
+    "zēn. w fī ʿawāyig fi n-niẓām il-yidīd? simaʿt il-kill yitdhammar",
+    "Good. And are there any snags with the new system? I heard everyone's grumbling."
+   ],
+   [
+    "B",
+    "هيه، فيه خلل. ومريم بتكلم الشركة",
+    "hē, fīh khalal. w Maryam bitkallim ish-sharika",
+    "Yes, there's a fault. And Maryam's going to call the company."
+   ],
+   [
+    "A",
+    "والحفلة؟ سمعت إن الشباب مختلفين، وانت كنت محايد",
+    "w il-ḥafla? simaʿt inn ish-shabāb mikhtalfīn, w inta kint muḥāyid",
+    "And the party? I heard the lads can't agree, and you kept out of it."
+   ],
+   [
+    "B",
+    "صح، صار جدال، وأجلناها، طال عمرك",
+    "ṣaḥḥ, ṣār jidāl, w ajjalnāha, ṭāl ʿumrak",
+    "Right, there was an argument, so we've put it off, sir."
+   ],
+   [
+    "A",
+    "يعني شو الجوهر؟",
+    "yaʿni shu l-jawhar?",
+    "So what's the heart of it?"
+   ],
+   [
+    "B",
+    "الزبدة إن الشغل ماشي، بس الخلل لازم ينحل",
+    "iz-zubda inn ish-shughul māshi, bas il-khalal lāzim yinḥall",
+    "The bottom line is that the work's on track, but the fault has to be sorted out."
+   ],
+   [
+    "A",
+    "ما شاء الله، ملخص مرتب، بلا تكرار. يعطيك العافية",
+    "mā shāʼ allāh, mulakhkhaṣ mrattab, bala tikrār. yaʿṭīk il-ʿāfya",
+    "Mā shāʼ allāh, a tidy summary, with nothing said twice. Thanks for your hard work."
+   ],
+   [
+    "B",
+    "الله يعافيك. وأنا متفائل، طال عمرك",
+    "allāh yʿāfīk. w ana mitfāʼil, ṭāl ʿumrak",
+    "Thank you. And I'm optimistic, sir."
+   ]
+  ],
+  "items": [
+   [
+    "أبرز شي",
+    "abraz shay",
+    "the main thing, the biggest thing (that happened)",
+    "أبرز شيء",
+    ""
+   ],
+   [
+    "في سطرين",
+    "fi saṭrēn",
+    "in a couple of lines, in short",
+    "في سطرين",
+    "(recognise); a line: saṭir (سطر)"
+   ],
+   [
+    "عوايق",
+    "ʿawāyig",
+    "snags, obstacles",
+    "عوائق",
+    "(recognise); one: ʿāyig (عايق)"
+   ],
+   [
+    "فيه خلل",
+    "fīh khalal",
+    "there's a fault, something's wrong (with it)",
+    "فيه خلل",
+    ""
+   ],
+   [
+    "الجوهر",
+    "il-jawhar",
+    "the heart of it, the core (of the matter)",
+    "الجوهر",
+    "(recognise)"
+   ],
+   [
+    "متفائل",
+    "mitfāʼil",
+    "optimistic (a man)",
+    "متفائل",
+    "a woman: mitfāʼla (متفائلة)"
+   ]
+  ],
+  "receptive": [
+   1,
+   2,
+   4
+  ]
+ },
+ {
+  "id": "s5u085",
+  "stage": 5,
+  "title": "Prove it! A debate at university",
+  "goal": "In a seminar debate, your classmate Sulṭān argues that English is enough to live in Dubai; take him on point by point",
+  "tip": "Answer the argument, not the man. Concede what's true first (ma ankir inn… 'I don't deny that…'), then name the weak spot (hādha tanāquẓ, ḥijjtak tiḥtāj dalīl), and when he calls it mujarrad kalām ʿāṭifi, answer from your own experience.",
+  "grammar": "debating (ma ankir inn, tanāquẓ, mujarrad kalām)",
+  "dialogue": [
+   [
+    "A",
+    "الإنقليزي لغة العالم. وفي دبي تقدر تعيش سنين بدون ولا كلمة عربي",
+    "il-ingilīzi lughat il-ʿālam. w fi Dbayy tigdar tiʿīsh snīn bidūn wala kilma ʿarabi",
+    "English is the world's language. And in Dubai you can live for years without a single word of Arabic."
+   ],
+   [
+    "B",
+    "ما أنكر إن الإنقليزي مهم، بس عطني دليل",
+    "ma ankir inn il-ingilīzi muhimm, bas ʿaṭni dalīl",
+    "I don't deny that English matters, but give me proof."
+   ],
+   [
+    "A",
+    "عندي إحصائيات: أغلب الموظفين في الشركات يشتغلون بالإنقليزي",
+    "ʿindi iḥṣāʼiyyāt: aghlab il-muwaẓẓafīn fi sh-sharikāt yishtaghlūn bil-ingilīzi",
+    "I've got statistics: most employees in companies work in English."
+   ],
+   [
+    "B",
+    "ممكن، بس الحياة مب مرتبطة بالشغل بس",
+    "mumkin, bas il-ḥayā mub mirtabṭa bish-shughul bas",
+    "Maybe, but life isn't just tied up with work."
+   ],
+   [
+    "A",
+    "ربعي الأجانب كلهم مرتاحين، وما يتكلمون عربي",
+    "rabʿi l-ajānib killhum mirtāḥīn, w ma yitkallamūn ʿarabi",
+    "My foreign friends are all happy, and they don't speak Arabic."
+   ],
+   [
+    "B",
+    "بس أمس قلت إنهم وحيدين. هذا تناقض!",
+    "bas ams gilt innahum waḥīdīn. hādha tanāquẓ!",
+    "But yesterday you said they're lonely. That's a contradiction!"
+   ],
+   [
+    "A",
+    "هذا مجرد كلام عاطفي، مب أرقام. لا تتجاهل الأرقام!",
+    "hādha mujarrad kalām ʿāṭifi, mub argām. la titjāhal il-argām!",
+    "That's just emotional talk, not figures. Don't ignore the figures!"
+   ],
+   [
+    "B",
+    "مب عاطفي. هذي تجربتي، وأنا عشتها!",
+    "mub ʿāṭifi. hādhi tajrubti, w ana ʿisht-ha!",
+    "It's not emotional. It's my own experience; I've lived it!"
+   ],
+   [
+    "A",
+    "صح، ما أقدر أنفي هذا. من هذي الزاوية معك حق، بس انت حالة خاصة",
+    "ṣaḥḥ, ma agdar anfi hādha. min hādhi z-zāwiya maʿak ḥagg, bas inta ḥāla khāṣṣa",
+    "True, I can't deny that. From that angle you're right, but you're a special case."
+   ],
+   [
+    "B",
+    "يمكن. بس الزبدة إن حجتك تحتاج دليل",
+    "yimkin. bas iz-zubda inn ḥijjtak tiḥtāj dalīl",
+    "Maybe. But the bottom line is that your case needs proof."
+   ]
+  ],
+  "items": [
+   [
+    "ما أنكر إن",
+    "ma ankir inn",
+    "I don't deny that, I won't deny that",
+    "لا أنكر أن",
+    ""
+   ],
+   [
+    "إحصائيات",
+    "iḥṣāʼiyyāt",
+    "statistics, figures (formal)",
+    "إحصائيات",
+    "(recognise)"
+   ],
+   [
+    "تناقض",
+    "tanāquẓ",
+    "a contradiction (formal)",
+    "تناقض",
+    "q kept, as in fuṣḥā"
+   ],
+   [
+    "مجرد كلام",
+    "mujarrad kalām",
+    "just talk, mere words",
+    "مجرد كلام",
+    ""
+   ],
+   [
+    "أنفي",
+    "anfi",
+    "I deny",
+    "أنفي",
+    "(recognise); you deny (to a man): tinfi (تنفي); I can't deny that: ma agdar anfi hādha"
+   ]
+  ],
+  "receptive": [
+   1,
+   4
+  ],
+  "task": "This week: with a tutor or exchange partner (search a tutoring site for «Emirati Arabic tutor»), hold a 10-minute debate: they say English is enough in Dubai; you argue for Arabic. Concede once (ma ankir inn…), ask for proof (ʿaṭni dalīl) and name a weak point (mujarrad kalām, tanāquẓ). Then sum up your side in one minute as if to Bū Saʿīd (ṭāl ʿumrak, b-ikhtiṣār)."
+ },
+ {
+  "id": "s5u086",
+  "stage": 5,
+  "title": "Don't back out now! Debating with Fahad",
+  "goal": "On a video call from Kuwait, Fahad hears you won the seminar debate and challenges you: Kuwaiti or Emirati? Hold your ground with a friend",
+  "tip": "With a friend the same moves get playful. Tease back instead of proving: la titfalsaf ʿalay 'don't lecture me', la tishmit 'don't gloat', and la tistafizzni 'don't wind me up'. When he asks tabi tinsiḥib? 'want to back out?', refuse and offer a draw.",
+  "grammar": "debating with a friend (la tishmit, la tistafizzni, tinsiḥib)",
+  "dialogue": [
+   [
+    "A",
+    "سمعت إنك غلبت سلطان! تبي مباراة ثانية؟ الكويتي أحلى من الإماراتي!",
+    "simaʿt innak ghalabt Sulṭān! tabi mubārā thānya? il-kwēti aḥla min il-imārāti!",
+    "I heard you beat Sulṭān! Want another match? Kuwaiti's nicer than Emirati!"
+   ],
+   [
+    "B",
+    "يلا! بس لا تتفلسف علي!",
+    "yalla! bas la titfalsaf ʿalay!",
+    "Bring it on! But don't go lecturing me!"
+   ],
+   [
+    "A",
+    "أنا؟ ما أتفلسف. هذي حجتي: الكويتي عال العال، وكل الخليج يفهمه",
+    "ana? ma atfalsaf. hādhi ḥijjti: il-kwēti ʿāl il-ʿāl, w kill il-khalīj yifhamah",
+    "Me? I'm not lecturing. Here's my case: Kuwaiti's top-notch, and the whole Gulf understands it."
+   ],
+   [
+    "B",
+    "لا تستفزني! على طاري الخليج، الكل يفهم الإماراتي",
+    "la tistafizzni! ʿala ṭāri l-khalīj, il-kill yifham il-imārāti",
+    "Don't wind me up! Speaking of the Gulf, everyone understands Emirati."
+   ],
+   [
+    "A",
+    "إيه، بس شنو هالعنجهية؟ لا تصير مغرور لأنك غلبت سلطان!",
+    "ēh, bas shinu hal-ʿanjahiyya? la tṣīr maghrūr lannak ghalabt Sulṭān!",
+    "Yeah, but what's this arrogance? Don't get big-headed because you beat Sulṭān!"
+   ],
+   [
+    "B",
+    "مب مغرور! بس انت لا تشمت فيني إذا خسرت",
+    "mub maghrūr! bas inta la tishmit fīni idha khisirt",
+    "I'm not big-headed! But don't you gloat if I lose."
+   ],
+   [
+    "A",
+    "زين، هذا مجرد كلام. تبي تنسحب؟",
+    "zēn, hādha mujarrad kalām. tabi tinsiḥib?",
+    "OK, that's just talk. Do you want to back out?"
+   ],
+   [
+    "B",
+    "لا أبد! ما أنكر إن الكويتي حلو",
+    "la abad! ma ankir inn il-kwēti ḥilu",
+    "No way! I don't deny Kuwaiti's nice."
+   ],
+   [
+    "A",
+    "ماشي، تعادلنا. بس لا تعايرني إذا خسرت المباراة الياية!",
+    "māshi, tʿādalna. bas la tʿāyirni idha khisirt il-mubārā l-yāya!",
+    "Fine, it's a draw. But don't rub it in if I lose the next match!"
+   ],
+   [
+    "B",
+    "ماشي، والغدا على حسابي لين تيي دبي!",
+    "māshi, w il-ghada ʿala ḥsābi lēn tiyi Dbayy!",
+    "Deal, and lunch is on me when you come to Dubai!"
+   ]
+  ],
+  "items": [
+   [
+    "لا تشمت",
+    "la tishmit",
+    "don't gloat (to a man)",
+    "لا تشمت",
+    "to a woman: la tishmitīn (لا تشمتين)"
+   ],
+   [
+    "تنسحب",
+    "tinsiḥib",
+    "you back out, you pull out (to a man)",
+    "تنسحب",
+    "to a woman: tinsiḥbīn (تنسحبين)"
+   ],
+   [
+    "لا تستفزني",
+    "la tistafizzni",
+    "don't wind me up, don't provoke me (to a man)",
+    "لا تستفزني",
+    "to a woman: la tistafizzīni (لا تستفزيني)"
+   ],
+   [
+    "تعايرني",
+    "tʿāyirni",
+    "you rub it in, you taunt me (with it) (to a man)",
+    "تعيرني",
+    "to a woman: tʿāyrīni (تعايريني); don't rub it in: la tʿāyirni"
+   ],
+   [
+    "عنجهية",
+    "ʿanjahiyya",
+    "arrogance, showing off",
+    "عنجهية",
+    "(recognise)"
+   ],
+   [
+    "عال العال",
+    "ʿāl il-ʿāl",
+    "top-notch, excellent (Kuwait)",
+    "",
+    "(recognise)"
+   ]
+  ],
+  "receptive": [
+   4,
+   5
+  ]
+ },
+ {
+  "id": "s5u087",
+  "stage": 5,
+  "title": "Three points, five minutes: the rehearsal",
+  "goal": "In the university library, rehearse your seminar talk in front of your classmate Mājid, and take his advice on nerves, voice and the audience",
+  "tip": "Say how nerves hit you, in the past or as a habit: irtabakt 'I got flustered', aḥiss inni atlaʿtham 'I feel I'm stammering', īdi tirtiʿish 'my hand's shaking'. Mājid answers with commands: khudh nafas ʿamīg, irfaʿ ṣōtak.",
+  "grammar": "review: past and present for nerves (irtabakt, atlaʿtham, tirtiʿish); commands for advice",
+  "dialogue": [
+   [
+    "A",
+    "يلا يا منسق، ابدا العرض. تخيل إنك على المسرح والجمهور يطالعك",
+    "yalla yā munassiq, ibda l-ʿarẓ. tkhayyal innak ʿala l-masraḥ w il-jamhūr yṭālʿak",
+    "Go on, coordinator, start the talk. Imagine you're on the stage and the audience is watching you."
+   ],
+   [
+    "B",
+    "بسم الله. عندي ثلاث نقاط… لا، ارتبكت! هذا كابوس!",
+    "bismillāh. ʿindi thalāth nigāṭ… la, irtabakt! hādha kābūs!",
+    "In God's name. I've got three points… no, I've lost my nerve! This is a nightmare!"
+   ],
+   [
+    "A",
+    "عادي، كل واحد يرتبك قدام الجمهور. هذي رهبة المسرح. خذ نفس عميق",
+    "ʿādi, kill wāḥid yirtibik jiddām il-jamhūr. hādhi rahbat il-masraḥ. khudh nafas ʿamīg",
+    "That's normal; everyone gets flustered in front of an audience. It's stage fright. Take a deep breath."
+   ],
+   [
+    "B",
+    "أحس إني أتلعثم، وإيدي ترتعش",
+    "aḥiss inni atlaʿtham, w īdi tirtiʿish",
+    "I feel I'm stammering, and my hand's shaking."
+   ],
+   [
+    "A",
+    "ما بان عليك. بس صوتك واطي، ارفعه شوي. لا تتجاهل الناس",
+    "ma bān ʿalēk. bas ṣōtak wāṭi, irfaʿah shwayy. la titjāhal in-nās",
+    "It didn't show. But your voice is too low; raise it a bit, and don't ignore the audience."
+   ],
+   [
+    "B",
+    "زين. وأطالع الورقة ولّا الجمهور؟",
+    "zēn. w aṭāliʿ il-waraga walla l-jamhūr?",
+    "OK. And do I look at my notes or at the audience?"
+   ],
+   [
+    "A",
+    "الجمهور! الورقة بس للنقاط، بلا تكرار، والباقي من راسك",
+    "il-jamhūr! il-waraga bas lin-nigāṭ, bala tikrār, w il-bāgi min rāsak",
+    "The audience! The notes are just for the points, with no repeating; the rest comes from your head."
+   ],
+   [
+    "B",
+    "فكرة حلوة. وأبرز شي في الآخر، صح؟",
+    "fikra ḥilwa. w abraz shay fi l-ākhir, ṣaḥḥ?",
+    "Good idea. And the main thing at the end, right?"
+   ],
+   [
+    "A",
+    "بالضبط. وكل يوم تمرين، لين يوم الأربعا",
+    "biẓ-ẓabṭ. w kill yōm tamrīn, lēn yōm il-arbaʿa",
+    "Exactly. And practise every day, till Wednesday."
+   ],
+   [
+    "B",
+    "إن شاء الله. ويوم الأربعا ما بتلعثم!",
+    "in shāʼ allāh. w yōm il-arbaʿa ma batlaʿtham!",
+    "God willing. And on Wednesday I won't stammer!"
+   ]
+  ],
+  "items": [
+   [
+    "كابوس",
+    "kābūs",
+    "a nightmare",
+    "كابوس",
+    ""
+   ],
+   [
+    "رهبة",
+    "rahba",
+    "nerves, awe (before an audience or an elder)",
+    "رهبة",
+    "stage fright: rahbat il-masraḥ"
+   ],
+   [
+    "أتلعثم",
+    "atlaʿtham",
+    "I stammer, I stumble over my words",
+    "أتلعثم",
+    ""
+   ],
+   [
+    "ترتعش",
+    "tirtiʿish",
+    "(it, f.) shakes, (it, f.) trembles (a hand)",
+    "ترتعش",
+    "my hand's shaking: īdi tirtiʿish; a masculine thing: yirtiʿish (يرتعش)"
+   ],
+   [
+    "نفس عميق",
+    "nafas ʿamīg",
+    "a deep breath",
+    "نفس عميق",
+    "take a deep breath (to a man): khudh nafas ʿamīg"
+   ],
+   [
+    "على المسرح",
+    "ʿala l-masraḥ",
+    "on the stage, on stage",
+    "على المسرح",
+    ""
+   ]
+  ]
+ },
+ {
+  "id": "s5u088",
+  "stage": 5,
+  "title": "The goat can't see its tail: proverbs II",
+  "goal": "In Bū Rāshid's majlis, with Rāshid there, ask him for Emirati proverbs for the last point of your talk, and work out what each one means",
+  "tip": "Proverbs are for recognising: let Bū Rāshid say them. Your part is to ask for one and check the meaning: abi amthāl shaʿbiyya, then yaʿni l-maghza inn…? 'so the moral is that…?'. A proverb's verb stays as it is: min kabbar il-lugma ghaṣṣ, not ykabbir.",
+  "grammar": "review: illi 'whoever' and yaʿni … inn to check a meaning; proverbs for recognition",
+  "dialogue": [
+   [
+    "A",
+    "سمعت إن عرضك عن العربي في دبي. كيف أقدر أساعدك يا ولدي؟",
+    "simaʿt inn ʿarẓak ʿan il-ʿarabi fi Dbayy. chēf agdar asāʿdak yā wildi?",
+    "I hear your talk's about Arabic in Dubai. How can I help you, son?"
+   ],
+   [
+    "B",
+    "على طاري العرض، أبي أمثال شعبية يا عمي",
+    "ʿala ṭāri l-ʿarẓ, abi amthāl shaʿbiyya yā ʿammi",
+    "Speaking of the talk, I'd like some folk proverbs, uncle."
+   ],
+   [
+    "A",
+    "أول شي لك انت: خير الكلام ما قل ودل. لا تطول عليهم، وبلا تكرار!",
+    "awwal shay lak inta: khēr il-kalām ma gall w dall. la tṭawwil ʿalēhum, w bala tikrār!",
+    "First, one for you: the best words are few and to the point. Don't drag it out for them, and don't repeat yourself!"
+   ],
+   [
+    "B",
+    "صدقت والله! وشي للي يتجاهلون العربي؟",
+    "ṣidagt wallāh! w shay lilli yitjāhalūn il-ʿarabi?",
+    "Too true! And something for people who leave Arabic out?"
+   ],
+   [
+    "A",
+    "اللي ما يعرفك ما يثمنك. واللي ما يكلمك بلهجتك، ما يعرفك صج",
+    "illi ma yaʿarfak ma ythammnak. w illi ma ykallmak b-lahjatak, ma yaʿarfak ṣij",
+    "Whoever doesn't know you can't value you. And whoever doesn't talk to you in your own dialect doesn't really know you."
+   ],
+   [
+    "B",
+    "يعني المغزى إن الناس ما يثمنونك لين يعرفونك؟",
+    "yaʿni l-maghza inn in-nās ma ythammnūnak lēn yaʿarfūnak?",
+    "So the moral is that people don't value you until they know you?"
+   ],
+   [
+    "A",
+    "بالضبط. وخلفان؟ راشد يقول إنه يشوف غلط الكل ويتذمر",
+    "biẓ-ẓabṭ. w Khalfān? Rāshid ygūl innah yshūf ghalaṭ il-kill w yitdhammar",
+    "Exactly. And Khalfān? Rāshid says he sees everyone's mistakes, and he's always grumbling."
+   ],
+   [
+    "B",
+    "هيه، يشوف غلط الكل إلا غلطه!",
+    "hē, yshūf ghalaṭ il-kill illa ghalaṭah!",
+    "Yes, he sees everyone's mistakes except his own!"
+   ],
+   [
+    "A",
+    "العنز ما تشوف ذيلها! بس لا تحط عشرين مثل في العرض: من كبر اللقمة غص",
+    "il-ʿanz ma tshūf dhēlha! bas la tḥuṭṭ ʿishrīn mathal fi l-ʿarẓ: min kabbar il-lugma ghaṣṣ",
+    "The goat can't see its own tail! But don't put twenty proverbs in the talk: whoever takes too big a mouthful chokes."
+   ],
+   [
+    "B",
+    "ما بنسى المغزى يا عمي. بحط ثلاثة بس!",
+    "ma bansa l-maghza yā ʿammi. baḥuṭṭ thalātha bas!",
+    "I won't forget the moral, uncle. I'll only put in three!"
+   ]
+  ],
+  "items": [
+   [
+    "خير الكلام ما قل ودل",
+    "khēr il-kalām ma gall w dall",
+    "the best words are few and to the point (a proverb)",
+    "خير الكلام ما قل ودل",
+    "(recognise) keep it short and clear"
+   ],
+   [
+    "اللي ما يعرفك ما يثمنك",
+    "illi ma yaʿarfak ma ythammnak",
+    "whoever doesn't know you can't value you (a proverb)",
+    "من لا يعرفك لا يقدرك",
+    "(recognise) someone who hasn't dealt with you won't give you your due"
+   ],
+   [
+    "العنز ما تشوف ذيلها",
+    "il-ʿanz ma tshūf dhēlha",
+    "the goat can't see its own tail (a proverb)",
+    "العنز لا ترى ذيلها",
+    "(recognise) said of someone who sees other people's faults but not their own"
+   ],
+   [
+    "من كبر اللقمة غص",
+    "min kabbar il-lugma ghaṣṣ",
+    "whoever takes too big a mouthful chokes (a proverb)",
+    "من كبر اللقمة غص",
+    "(recognise) said of someone who grabs more than his share"
+   ],
+   [
+    "المغزى",
+    "il-maghza",
+    "the moral, the point (of a story or a proverb)",
+    "المغزى",
+    ""
+   ],
+   [
+    "أمثال شعبية",
+    "amthāl shaʿbiyya",
+    "folk proverbs, traditional sayings",
+    "أمثال شعبية",
+    "one: mathal shaʿbi (مثل شعبي)"
+   ]
+  ],
+  "receptive": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "culture": "Emirati proverbs (amthāl) belong to Bedouin and town life alike, and older people use them to say a lot in a few words. Some have reached English only in transliteration, such as ad-dunya jāfla, ḥad yrūḥ w ḥad yidwi, 'life is a caravan: one leaves, one arrives', said of the cycle of birth and death."
+ },
+ {
+  "id": "s5u089",
+  "stage": 5,
+  "title": "End of C1: Do you need Arabic in Dubai?",
+  "goal": "End of C1: at the university seminar, give your five-minute talk on Arabic in Dubai, and answer your classmate Sulṭān, who argues the other side",
+  "tip": "Review, now in one talk: announce your points (ʿindi thalāth nigāṭ), concede and add (ma ankir inn…, bas…), pick up a word (ʿala ṭāri…), answer an objection (khallni arudd) and close with the upshot. New: il-mīza, yaʼaththir ʿala…, jisr, il-fajwa.",
+  "grammar": "End of C1: extended presentation (building on a point, debating, summarising)",
+  "dialogue": [
+   [
+    "A",
+    "يلا يا سالم، تفضل. عندك خمس دقايق بالكثير",
+    "yalla yā Sālim, tfaẓẓal. ʿindak khams digāyig bil-kathīr",
+    "Go on, Sālim, the floor's yours. You've got five minutes at most."
+   ],
+   [
+    "B",
+    "بسم الله. عندي ثلاث نقاط",
+    "bismillāh. ʿindi thalāth nigāṭ",
+    "In God's name. I've got three points."
+   ],
+   [
+    "A",
+    "أول نقطة الشغل. ومن هذي الزاوية، كله بالإنقليزي، صح؟",
+    "awwal nugṭa sh-shughul. w min hādhi z-zāwiya, killah bil-ingilīzi, ṣaḥḥ?",
+    "The first point is work. And from that angle, it's all in English, right?"
+   ],
+   [
+    "B",
+    "ما أنكر إن الإنقليزي مهم، بس الميزة إن العربي يأثر على الثقة",
+    "ma ankir inn il-ingilīzi muhimm, bas il-mīza inn il-ʿarabi yaʼaththir ʿala th-thiga",
+    "I don't deny English matters, but the plus is that Arabic makes a difference to trust."
+   ],
+   [
+    "A",
+    "والناس؟ كلهم يتكلمون إنقليزي",
+    "w in-nās? killhum yitkallamūn ingilīzi",
+    "And people? They all speak English."
+   ],
+   [
+    "B",
+    "على طاري الناس، العربي جسر بيني وبينهم",
+    "ʿala ṭāri n-nās, il-ʿarabi jisr bēni w bēnhum",
+    "Speaking of people, Arabic is a bridge between me and them."
+   ],
+   [
+    "A",
+    "هذا مجرد كلام! ومع العولمة، الفجوة بين الأجانب والمواطنين كل يوم تكبر",
+    "hādha mujarrad kalām! w maʿa l-ʿawlama, il-fajwa bēn il-ajānib w il-muwāṭinīn kill yōm tikbar",
+    "That's just talk! And with globalisation, the gap between foreigners and locals grows every day."
+   ],
+   [
+    "B",
+    "خلني أرد: كلمتين باللهجة تسد الفجوة",
+    "khallni arudd: kilmitēn bil-lahja tsidd il-fajwa",
+    "Let me answer that: a couple of words of dialect close the gap."
+   ],
+   [
+    "A",
+    "زين، والنقطة الثالثة؟",
+    "zēn, w in-nugṭa th-thālitha?",
+    "OK, and the third point?"
+   ],
+   [
+    "B",
+    "اللغة نفسها: أمثالها ما لها ترجمة. والخلاصة: الإنقليزي يفتح الباب، والعربي يفتح المجلس",
+    "il-lugha nafs-ha: amthālha ma lha tarjama. w il-khulāṣa: il-ingilīzi yiftaḥ il-bāb, w il-ʿarabi yiftaḥ il-majlis",
+    "The language itself: its proverbs don't translate. And the upshot: English opens the door, and Arabic opens the majlis."
+   ]
+  ],
+  "items": [
+   [
+    "يأثر على",
+    "yaʼaththir ʿala",
+    "(it) affects, (it) has an effect on",
+    "يؤثر على",
+    "a feminine thing: taʼaththir ʿala (تأثر على)"
+   ],
+   [
+    "جسر",
+    "jisr",
+    "a bridge",
+    "جسر",
+    ""
+   ],
+   [
+    "الفجوة",
+    "il-fajwa",
+    "the gap (between people or groups)",
+    "الفجوة",
+    "close the gap: tsidd il-fajwa"
+   ],
+   [
+    "العولمة",
+    "il-ʿawlama",
+    "globalisation (formal)",
+    "العولمة",
+    "(recognise)"
+   ],
+   [
+    "الميزة",
+    "il-mīza",
+    "the advantage, the good thing (about it)",
+    "الميزة",
+    "an advantage: mīza (ميزة)"
+   ]
+  ],
+  "receptive": [
+   3
+  ]
+ },
+ {
+  "id": "s5u090",
+  "stage": 5,
+  "title": "End of C1: one talk, three voices",
+  "goal": "End of C1: in Bū Rāshid's majlis, with Sēf on a video call from abroad, give your talk to Bū Rāshid as at university, as to your manager and as majlis talk",
+  "tip": "One message, three registers: formal (yisharrifni atkallam ʿan…, il-ʿādāt w it-taqālīd), office (ṭāl ʿumrak, b-ikhtiṣār), majlis (wallāh, short and warm). Then close the way the majlis closes: a blessing and its reply, and thanks to the people who stood by you (intu sanadi).",
+  "grammar": "End of C1: register shifting (formal, office, majlis) on one topic",
+  "dialogue": [
+   [
+    "A",
+    "حياكم الله! وسيف ويانا من الغربة على الفيديو. سالم صار نجم الجامعة!",
+    "ḥayyākum allāh! w Sēf wiyyāna min il-ghurba ʿala l-fīdyo. Sālim ṣār najim il-jāmʿa!",
+    "Welcome! And Sēf's with us from abroad on video. Sālim's become the star of the university!"
+   ],
+   [
+    "B",
+    "الله يحييك. عرض صغير، وكان كابوس!",
+    "allāh yḥayyīk. ʿarẓ ṣghayyir, w kān kābūs!",
+    "Thank you. Just a little talk, and it was a nightmare!"
+   ],
+   [
+    "A",
+    "لا تتواضع! قوله لنا مثل ما قلته في الجامعة",
+    "la titwāẓaʿ! gūlah lana mithil ma giltah fi l-jāmʿa",
+    "Don't be modest! Say it for us the way you said it at the university."
+   ],
+   [
+    "B",
+    "يشرفني أتكلم عن العربي، لأنه جزء من العادات والتقاليد والحياة في دبي",
+    "yisharrifni atkallam ʿan il-ʿarabi, lannah juzʼ min il-ʿādāt w it-taqālīd w il-ḥayā fi Dbayy",
+    "It's my honour to speak about Arabic, because it's part of the customs, the traditions and the life of Dubai. (formal)"
+   ],
+   [
+    "A",
+    "ما شاء الله، كنك في الإذاعة! ما أنكر إنه حلو. وكيف تقولها لمديرك؟",
+    "mā shāʼ allāh, chinnak fi l-idhāʿa! ma ankir innah ḥilu. w chēf tgūlha l-mudīrak?",
+    "Mā shāʼ allāh, it's as if you're on the radio! I won't deny it's good. And how would you say it to your manager?"
+   ],
+   [
+    "B",
+    "طال عمرك، باختصار: العربي يساعدنا ويا العملاء",
+    "ṭāl ʿumrak, b-ikhtiṣār: il-ʿarabi ysāʿidna wiyya l-ʿumala",
+    "Sir, in short: Arabic helps us with clients. (respectful)"
+   ],
+   [
+    "A",
+    "والحين مثل ما نسولف هني في المجلس، يا ولدي! وكيف اندمجت ويانا؟",
+    "w il-ḥīn mithil ma nsōlif hni fi l-majlis, yā wildi! w chēf indamajt wiyyāna?",
+    "And now the way we talk here in the majlis, son! And how did you fit in with us so well?"
+   ],
+   [
+    "B",
+    "والله، اندمجت لأن العربي جسر! وهاللمة سوت الباقي",
+    "wallāh, indamajt lann il-ʿarabi jisr! w hal-lamma sawwat il-bāgi",
+    "Honestly, I fitted in because Arabic is a bridge! And gatherings like this one did the rest."
+   ],
+   [
+    "A",
+    "هذا الكلام! مجلسنا عريق، وانت صرت واحد منا وعزوة لنا. الله يحفظك",
+    "hādha l-kalām! majlisna ʿarīg, w inta ṣirt wāḥid minna w ʿizwa lana. allāh yiḥfaẓak",
+    "Now that's talking! Ours is an old majlis, and you've become one of us, someone we're proud of. God keep you."
+   ],
+   [
+    "B",
+    "الله يحفظك يا عمي. انتو سندي، انت وسيف، ولولاكم جان ما تعلمت ولا كلمة!",
+    "allāh yiḥfaẓak yā ʿammi. intu sanadi, inta w Sēf, w lōlākum chān ma tʿallamt wala kilma!",
+    "God keep you, uncle. You've been my support, you and Sēf, and if it weren't for you I wouldn't have learnt a single word!"
+   ]
+  ],
+  "items": [
+   [
+    "اندمجت",
+    "indamajt",
+    "you fitted in, you settled in (to a man); I fitted in",
+    "اندمجت",
+    "to a woman: indamajti (اندمجتي)"
+   ],
+   [
+    "هاللمة",
+    "hal-lamma",
+    "this gathering, a get-together like this (of family and friends)",
+    "هذا التجمع",
+    ""
+   ],
+   [
+    "عريق",
+    "ʿarīg",
+    "old and respected, long-established (a family, a majlis)",
+    "عريق",
+    "(recognise); feminine: ʿarīga (عريقة)"
+   ],
+   [
+    "عزوة",
+    "ʿizwa",
+    "someone the family is proud of and can lean on",
+    "عزوة",
+    "(recognise)"
+   ],
+   [
+    "سندي",
+    "sanadi",
+    "my support, the people I lean on",
+    "سندي",
+    "a support: sanad (سند)"
+   ]
+  ],
+  "receptive": [
+   2,
+   3
+  ],
+  "task": "This week: pick a topic you care about and record it three times, 2 minutes each: as a short formal talk (yisharrifni atkallam ʿan…), as a summary for a manager (ṭāl ʿumrak, b-ikhtiṣār), and as majlis talk. Then, with a tutor or exchange partner, give the majlis version live and let them argue back for 10 minutes."
+ }
+]
