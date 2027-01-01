@@ -108,6 +108,7 @@ The course follows **the published spelling convention** for written Gulf Arabic
 - مستعيل mistaʿyil "in a hurry" (woman mistaʿyla) follows the y-word rule (AE 417 vs مستعجل 135); note "you'll see written مستعجل".
 - أبوظبي Abu Dhabi is Abuẓabi (short u, one word; the published UAE grammar has 'abu ẓabi, fast bu ẓabi).
 - دفع "paid" is difaʿ (difaʿt, difaʿt-ha), as the published UAE grammar writes difa9; حسب "counted" is ḥasab (ḥasabt, ḥasabt-ha).
+- تفرق tafrig, يفرق yafrig "makes a difference" (not tfarrig). يييب yiyīb "he brings" keeps its prefix, like ييي yiyi "he comes"; ييب yīb is only the command "bring".
 - أقل aqall "less" and قليل qalīl "few, little" keep q in UAE speech (the published UAE grammar writes only 'aqall and qaliil); everyday "a little" is still shwayy.
 - أكل "ate" and أخذ "took" conjugate like defective verbs before a person ending: kalēt, kalēti, kalēna, kalētu (كليت …) and khadhēt, khadhēti, khadhēna, khadhētu (خذيت …). He, she and they are kal, kalat, kalaw and khadh, khadhat, khadhaw. The short kalt, khadht (كلت, خذت) and akalt (أكلت) go in notes only, as "you'll also hear …". "Minute" is digīga, digīgtēn, digāyig (not dagīga, dagāyig).
 - صج ṣij "really" keeps ج (natives write صج 2476/3162 vs صق 3/0): a deliberate exception to the ق rule, like الفريج.
